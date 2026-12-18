@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -21,8 +21,7 @@ using AdminShellNS;
 using AnyUi;
 using Extensions;
 using MQTTnet;
-using MQTTnet.Client;
-using MQTTnet.Client.Options;
+using MQTTnet.Server;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -205,7 +204,7 @@ namespace AasxMqttClient
 
             //create MQTT Client and Connect using options above
 
-            _mqttClient = new MqttFactory().CreateMqttClient();
+            _mqttClient = new MqttClientFactory().CreateMqttClient();
             await _mqttClient.ConnectAsync(options);
             if (_mqttClient.IsConnected)
                 _logger?.Info("### CONNECTED WITH SERVER ###");

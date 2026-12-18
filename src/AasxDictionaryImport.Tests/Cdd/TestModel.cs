@@ -27,8 +27,8 @@ namespace AasxDictionaryImport.Cdd.Tests
         [Test]
         public void Name()
         {
-            Assert.AreEqual(new DataProvider().Name, "IEC CDD");
-            Assert.AreEqual(new DataProvider().ToString(), "IEC CDD");
+            ClassicAssertExtensions.AreEqual(new DataProvider().Name, "IEC CDD");
+            ClassicAssertExtensions.AreEqual(new DataProvider().ToString(), "IEC CDD");
         }
 
         public class IsValidPath

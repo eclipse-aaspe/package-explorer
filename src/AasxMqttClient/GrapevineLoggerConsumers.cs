@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -13,7 +13,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AasxIntegrationBase;
-using Grapevine.Interfaces.Shared;
 using JetBrains.Annotations;
 
 /*
@@ -24,9 +23,12 @@ The hereby stated approach is solely the opinion of its author(s).
 
 namespace AasxMqttClient
 {
-    public class GrapevineLoggerSuper : IGrapevineLogger
+    public class GrapevineLoggerSuper
     {
+        // TODO: Former IGrapevineLogger, realize append?
         // IGrapevineLogger side
+
+        public enum LogLevel { Fatal, Error, Warn, Info, Debug, Trace }
 
         private LogLevel level = LogLevel.Trace;
 
@@ -69,7 +71,7 @@ namespace AasxMqttClient
         }
         public void Info(string message) { if (this.level >= LogLevel.Info) this.Append("INF: {0}", message); }
         public void Info(object obj) { if (this.level >= LogLevel.Info) this.Append("INF: {0}", obj); }
-        public void Log(LogEvent evt) { if (this.level >= evt.Level) this.Append("{0}", evt.Message); }
+        // public void Log(LogEvent evt) { if (this.level >= evt.Level) this.Append("{0}", evt.Message); }
         public void Trace(string message, Exception ex)
         {
             if (this.level >= LogLevel.Debug) this.Append("TRC: Exception when {0}: {1}", message, ex.ToString());

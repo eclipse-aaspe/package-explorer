@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -27,17 +27,17 @@ namespace AasxMqttServer
 {
     class MqttServer
     {
-        IMqttServer mqttServer;
+        MQTTnet.Server.MqttServer mqttServer;
 
         public MqttServer()
         {
-            mqttServer = new MqttFactory().CreateMqttServer();
+            mqttServer = new MqttServerFactory().CreateMqttServer(new MqttServerOptions());
         }
 
         public async Task MqttSeverStartAsync()
         {
             //Start a MQTT server.
-            await mqttServer.StartAsync(new MqttServerOptions());
+            await mqttServer.StartAsync();
         }
 
         public async Task MqttSeverStopAsync()

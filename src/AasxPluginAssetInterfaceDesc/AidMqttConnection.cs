@@ -24,14 +24,13 @@ using System.Text.RegularExpressions;
 using System.Globalization;
 using System.Net.Http;
 using MQTTnet;
-using MQTTnet.Client;
 using System.Web.Services.Description;
 
 namespace AasxPluginAssetInterfaceDescription
 {
     public class AidMqttConnection : AidBaseConnection
     {
-        protected static MqttFactory _factory = new MqttFactory();
+        protected static MqttClientFactory _factory = new MqttClientFactory();
 
         public IMqttClient Client;
 
