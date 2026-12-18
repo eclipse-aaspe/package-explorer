@@ -9,6 +9,7 @@
 		<ProjectReference Include="..\AasxIntegrationBase\AasxIntegrationBase.csproj" />
 	</ItemGroup>
 	<ItemGroup>
+		<PackageReference Include="AngleSharp" Version="1.11.1" />
 		<PackageReference Include="dotNetRDF" Version="3.5.2" />
 		<PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />

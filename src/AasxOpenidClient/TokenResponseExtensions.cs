@@ -1,7 +1,7 @@
-﻿using System;
+using System;
 using System.Text;
-using IdentityModel;
-using IdentityModel.Client;
+using Duende.IdentityModel;
+using Duende.IdentityModel.Client;
 using Newtonsoft.Json.Linq;
 
 /*
@@ -29,8 +29,8 @@ namespace AasxOpenIdClient
                     var header = parts[0];
                     var claims = parts[1];
 
-                    Console.WriteLine(JObject.Parse(Encoding.UTF8.GetString(Base64Url.Decode(header))));
-                    Console.WriteLine(JObject.Parse(Encoding.UTF8.GetString(Base64Url.Decode(claims))));
+                    Console.WriteLine(JObject.Parse(Encoding.UTF8.GetString(Jose.Base64Url.Decode(header))));
+                    Console.WriteLine(JObject.Parse(Encoding.UTF8.GetString(Jose.Base64Url.Decode(claims))));
                 }
             }
             else

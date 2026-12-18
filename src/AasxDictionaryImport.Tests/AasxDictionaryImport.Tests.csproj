@@ -17,7 +17,6 @@
     <PackageReference Include="NUnit" Version="5.0.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
     <PackageReference Include="RestSharp" Version="114.1.0" />
-    <PackageReference Include="System.Text.Json" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AasxDictionaryImport\AasxDictionaryImport.csproj" />
