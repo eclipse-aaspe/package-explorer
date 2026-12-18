@@ -37,7 +37,7 @@
     <PackageReference Include="jose-jwt" Version="5.3.0" />
     <PackageReference Include="Microsoft.Identity.Client" Version="4.94.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <PackageReference Include="RestSharp" Version="112.1.0" />
+    <PackageReference Include="RestSharp" Version="114.1.0" />
     <PackageReference Include="SSharp.Net" Version="1.0.1" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
   </ItemGroup>
