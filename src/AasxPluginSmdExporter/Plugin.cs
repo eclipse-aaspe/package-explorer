@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2021 KEB Automation KG <https://www.keb.de/>,
 Copyright (c) 2021 Lenze SE <https://www.lenze.com/en-de/>,
 author: Jonas Grote, Denis Göllner, Sebastian Bischof
@@ -13,12 +13,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using AasxPackageExplorer;
 using AasxPluginSmdExporter;
 using AasxPluginSmdExporter.View;
 using AdminShellNS;
 using AnyUi;
 using JetBrains.Annotations;
+
+// TODO: Remove TextBoxFlyout dependency!
+using AasxPackageExplorer;
 
 namespace AasxIntegrationBase // the namespace has to be: AasxIntegrationBase
 {

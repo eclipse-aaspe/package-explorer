@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2021 KEB Automation KG <https://www.keb.de/>,
 Copyright (c) 2021 Lenze SE <https://www.lenze.com/en-de/>,
 author: Jonas Grote, Denis Göllner, Sebastian Bischof
@@ -18,7 +18,6 @@ using Newtonsoft.Json.Linq;
 using Aas = AasCore.Aas3_1;
 using AdminShellNS;
 using Extensions;
-using System.IdentityModel.Tokens.Jwt;
 using AasCore.Aas3_1;
 
 namespace AasxPluginSmdExporter
