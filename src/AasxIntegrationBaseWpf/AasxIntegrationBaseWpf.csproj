@@ -27,8 +27,6 @@
     <PackageReference Include="ExhaustiveMatching.Analyzer" Version="0.5.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="Microsoft.Windows.Compatibility" Version="9.0.10" />
-    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
-    <PackageReference Include="System.Formats.Asn1" Version="9.0.10" />
   </ItemGroup>
   <ItemGroup>
     <Page Remove="OriginalResources\FormSmaller.xaml" />
