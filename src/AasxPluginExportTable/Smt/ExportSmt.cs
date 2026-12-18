@@ -468,42 +468,49 @@ namespace AasxPluginExportTable.Smt
             _adoc.AppendLine("");
         }
 
-        protected void ProcessPlaceholder(string st, Action<string> setLambda, string itemA, string itemB)
+        protected void ProcessPlaceholder(string st, Action<string> setLambda, string itemA, string itemB, string itemC)
         {
             if (st == null || setLambda == null)
                 return;
 
+            var origSt = st;
+
             if (st.Contains("%ITEMA%"))
-                setLambda(st.Replace("%ITEMA%", itemA));
+                st = st.Replace("%ITEMA%", itemA);
             if (st.Contains("%ITEMB%"))
-                setLambda(st.Replace("%ITEMB%", itemB));
+                st = st.Replace("%ITEMB%", itemB);
+            if (st.Contains("%ITEMC%"))
+                st = st.Replace("%ITEMC%", itemC);
+
+            if (origSt != st)
+                setLambda(st);
         }
 
         protected Aas.ISubmodelElement CopyWithItemPlaceholders(
             Aas.ISubmodelElement origSme,
-            string itemA, string itemB)
+            string itemA, string itemB, string itemC)
         {
             // create
             var sme = origSme.Copy();
 
             // some attributes
-            ProcessPlaceholder(sme.IdShort, (s) => sme.IdShort = s, itemA, itemB);
+            ProcessPlaceholder(sme.IdShort, (s) => sme.IdShort = s, itemA, itemB, itemC);
 
             if (sme.Description != null)
                 foreach (var x in sme.Description)
-                    ProcessPlaceholder(x.Text, (s) => x.Text = s, itemA, itemB);
+                    ProcessPlaceholder(x.Text, (s) => x.Text = s, itemA, itemB, itemC);
 
             if (sme.DisplayName != null)
                 foreach (var x in sme.DisplayName)
-                    ProcessPlaceholder(x.Text, (s) => x.Text = s, itemA, itemB);
+                    ProcessPlaceholder(x.Text, (s) => x.Text = s, itemA, itemB, itemC);
 
             if (sme is Aas.Blob smeBlob)
-                ProcessPlaceholder(smeBlob.ValueAsText(), (s) => smeBlob.ValueFromText(s), itemA, itemB);
+                ProcessPlaceholder(smeBlob.ValueAsText(), (s) => smeBlob.ValueFromText(s), itemA, itemB, itemC);
 
             if (sme is Aas.IReferenceElement smeRefel)
                 if (smeRefel?.Value?.IsValid() == true)
                     foreach (var k in smeRefel.Value.Keys)
-                        ProcessPlaceholder(k.Value, (s) => k.Value = s, itemA, itemB);
+                        ProcessPlaceholder(k.Value, (s) => k.Value = s, itemA, itemB, itemC);
 
             // return the modified copy
             return sme;
@@ -616,6 +623,7 @@ namespace AasxPluginExportTable.Smt
                         // items
                         var itemA = args.itemsA[i];
                         var itemB = (args.itemsB != null && args.itemsB.Length > i) ? args.itemsB[i] : "";
+                        var itemC = (args.itemsC != null && args.itemsC.Length > i) ? args.itemsC[i] : "";
 
                         // do our own version of recursion!
                         iterSmc.RecurseOnReferables(null, (o, parents, rf) =>
@@ -633,7 +641,7 @@ namespace AasxPluginExportTable.Smt
                             linearSmes.Add(new SmeLinearItem()
                             {
                                 SemId = semId,
-                                Sme = CopyWithItemPlaceholders(sme2, itemA, itemB),
+                                Sme = CopyWithItemPlaceholders(sme2, itemA, itemB, itemC),
                                 Parents = parents.ToList()
                             });
                             return true;

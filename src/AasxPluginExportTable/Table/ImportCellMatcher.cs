@@ -234,23 +234,46 @@ namespace AasxPluginExportTable.Table
 
             if (preset == "category")
                 elem.Category = commit(cell);
-            // dead-csharp off
-            // TODO (???, 0000-00-00): check remove
-            //if (preset == "kind")
-            //    elem.Kind = Aas.Stringification.ModelingKindFromString(commit(cell));
-            // dead-csharp on
+
+            // check if the table preset directly gives a language
+            var presetStub = "" + preset;
+            var langCode = ExtendLangStringSet.GetOneTrailingLanguageTag(ref presetStub);
+
+            if (langCode != null)
+            {
+                // the whole cell gives one language string
+                if (presetStub == "description")
+                {
+                    elem.Description = elem.Description
+                        ?? new List<Aas.ILangStringTextType>();
+                    elem.Description.Add(
+                        new Aas.LangStringTextType(langCode, commit(cell)));
+                }
+
+                if (presetStub == "displayName")
+                {
+                    elem.DisplayName = elem.DisplayName
+                        ?? new List<Aas.ILangStringNameType>();
+                    elem.DisplayName.Add(
+                        new Aas.LangStringNameType(langCode, commit(cell)));
+                }
+            }
+            else
+            {
+                // parse into individual language strings
+                if (preset == "description")
+                    elem.Description = ExtendLangStringSet.Parse<Aas.LangStringTextType>(
+                         commit(cell), (lng, txt) => new Aas.LangStringTextType(lng, txt))
+                         .Cast<Aas.ILangStringTextType>().ToList();
+
+                if (preset == "displayName")
+                    elem.DisplayName = ExtendLangStringSet.Parse<Aas.LangStringNameType>(
+                        commit(cell), (lng, txt) => new Aas.LangStringNameType(lng, txt))
+                        .Cast<Aas.ILangStringNameType>().ToList();
+            }
+
             if (preset == "semanticId")
                 elem.SemanticId = CreateSemanticId(commit(cell));
-
-            if (preset == "description")
-                elem.Description = ExtendLangStringSet.Parse<Aas.LangStringTextType>(
-                    commit(cell), (lng, txt) => new Aas.LangStringTextType(lng, txt))
-                    .Cast<Aas.ILangStringTextType>().ToList();
-
-            if (preset == "displayName")
-                elem.DisplayName = ExtendLangStringSet.Parse<Aas.LangStringNameType>(
-                    commit(cell), (lng, txt) => new Aas.LangStringNameType(lng, txt))
-                    .Cast<Aas.ILangStringNameType>().ToList();
 
             if (preset == "value")
                 valueStr = commit(cell);
@@ -398,6 +421,11 @@ namespace AasxPluginExportTable.Table
                 {
                     cd.GetIEC61360().PreferredName = cd.GetIEC61360().PreferredName
                         ?? new List<Aas.ILangStringPreferredNameTypeIec61360>();
+
+                    if (cd.GetIEC61360().PreferredName.Count == 1
+                        && cd.GetIEC61360().PreferredName[0].Text == "")
+                        cd.GetIEC61360().PreferredName.RemoveAt(0);
+
                     cd.GetIEC61360().PreferredName.Add(
                         new Aas.LangStringPreferredNameTypeIec61360(langCode, commit(cell)));
                 }

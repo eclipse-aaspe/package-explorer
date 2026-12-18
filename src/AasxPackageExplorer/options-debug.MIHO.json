@@ -10,7 +10,8 @@
   //"AasxToLoad": "C:\\HOMI\\Develop\\Aasx\\SMT\\IDTA 02036-1-0_Submodel_ProductChangeNotification\\IDTA_02036-1-0_SMT_ProductChangeNotification_Draft_v40_add_podman.aasx"
   // "AasxToLoad": "http://localhost:8081/shells/aHR0cHM6Ly9hZG1pbi1zaGVsbC1pby9pZHRhL2Fhcy9Qcm9kdWN0Q2hhbmdlTm90aWZpY2F0aW9ucy8xLzA"
   // "AasxToLoad": "C:\\Users\\Micha\\Downloads\\IDTA 02004-2-0_Example_HandoverDocumentation.aasx",
-  "AasxToLoad": "C:\\HOMI\\Develop\\Aasx\\namur\\Namur_SMT_FloatTypeFlowMeters\\import_round_01\\import01_01.aasx",
+  // "AasxToLoad": "C:\\HOMI\\Develop\\Aasx\\namur\\Namur_SMT_FloatTypeFlowMeters\\import_round_01\\import01_01.aasx",
+  "AasxToLoad": "C:\\HOMI\\Develop\\Aasx\\namur\\Namur_SMT_FloatTypeFlowMeters\\Namur_SMT_VariableAreaFlowMeters_v10_inc_feedback.aasx",
   /* This file shall be loaded as aux package at start of application | Arg: <path> */
   "AuxToLoad": null
   /* List of pathes to a JSON, defining a set of AasxPackage-Files, which serve as repository. | Arg: <path> */,
@@ -22,7 +23,8 @@
     "C:\\HOMI\\Develop\\Aasx\\repo\\phoenix-api-key.json",
     "C:\\HOMI\\Develop\\Aasx\\repo\\local-basyx.json",
     "C:\\HOMI\\Develop\\Aasx\\repo\\reg-of-reg-voyager.json",
-    "C:\\HOMI\\Develop\\Aasx\\repo\\phoenix-big.json"
+    "C:\\HOMI\\Develop\\Aasx\\repo\\phoenix-big.json",
+    "C:\\HOMI\\Develop\\Aasx\\repo_Festo_demo_case_V3_new\\Festo-DemoCase-repo-V3-local.json"
   ]
   /* When connecting to given URIs, auto-authenticate by matching with known endpoints. */,
   "AutoAuthenticateUris": true
@@ -425,6 +427,12 @@
     },
     {
       "Path": "..\\..\\..\\..\\..\\..\\AasxPluginWebBrowser\\bin\\x64\\Debug\\AasxPluginWebBrowser.dll",
+      "Args": [],
+      "Options": null,
+      "DefaultOptions": null
+    },
+    {
+      "Path": "C:\\HOMI\\Develop\\Aasx\\AasxFesto31\\AasxFesto\\AasxPluginFluiddrawViewer\\bin\\Debug\\net8.0-windows\\AasxPluginFluiddrawViewer.dll",
       "Args": [],
       "Options": null,
       "DefaultOptions": null

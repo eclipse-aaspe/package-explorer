@@ -74,6 +74,11 @@ namespace AasxPluginExportTable
         public string[] itemsB = null;
 
         /// <summary>
+        /// List of items to be iterated. Will provide placeholder %ITEMC%
+        /// </summary>
+        public string[] itemsC = null;
+
+        /// <summary>
         /// List of element names (idShort) for various informations
         /// </summary>
         public string[] idShorts = null;

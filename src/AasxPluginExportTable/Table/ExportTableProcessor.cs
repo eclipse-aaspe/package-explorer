@@ -626,8 +626,20 @@ namespace AasxPluginExportTable.Table
                 var value = "";
                 if (rf is Aas.ISubmodelElement rfSme)
                 {
+                    // which value text?
+                    var valTxt = rfSme.ValueAsText();
+                    var ellipsesLen = 80;
+                    if (rfSme is Aas.IReferenceElement smeRef)
+                    {
+                        if (valTxt.HasContent() == false && smeRef.Value?.IsValid() == true)
+                        {
+                            valTxt = smeRef.Value.ToStringExtended(1);
+                            ellipsesLen = 320;
+                        }
+                    }
+
                     // idea: protect length
-                    value = "" + AdminShellUtil.ShortenWithEllipses(rfSme.ValueAsText(), 80);
+                    value = "" + AdminShellUtil.ShortenWithEllipses(valTxt, ellipsesLen);
 
                     var q = rfSme.FindQualifierOfType(
                                     AasxPredefinedConcepts.Qualifiers.AasSmtQualifiers.CreateQualifierSmtExampleValue("").Type);
@@ -645,7 +657,7 @@ namespace AasxPluginExportTable.Table
                     if (q?.Value?.HasContent() == true)
                         unit = "(" + q.Value + ")";
                 }
-                if (cd?.GetIEC61360()?.Unit != null)
+                if (cd?.GetIEC61360()?.Unit?.HasContent() == true)
                 {
                     unit = "(" + cd.GetIEC61360().Unit + ")";
                 }
