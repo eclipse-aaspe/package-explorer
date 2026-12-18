@@ -17,12 +17,10 @@
         <ProjectReference Include="..\AasxIntegrationBase\AasxIntegrationBase.csproj" />
         <ProjectReference Include="..\AasxIntegrationBaseWpf\AasxIntegrationBaseWpf.csproj" />
         <ProjectReference Include="..\AasxPredefinedConcepts\AasxPredefinedConcepts.csproj" />
-        <ProjectReference Include="..\AasxWpfControlLibrary\AasxWpfControlLibrary.csproj" />
     </ItemGroup>
 
     <ItemGroup>
         <Resource Include="LICENSE.TXT">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </Resource>
     </ItemGroup>
     <ItemGroup>

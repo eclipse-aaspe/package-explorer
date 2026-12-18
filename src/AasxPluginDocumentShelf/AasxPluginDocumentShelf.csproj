@@ -30,7 +30,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="LICENSE.TXT">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
   <ItemGroup>

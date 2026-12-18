@@ -19,8 +19,8 @@ using AdminShellNS;
 using AnyUi;
 using JetBrains.Annotations;
 
-// TODO: Remove TextBoxFlyout dependency!
-using AasxPackageExplorer;
+// for the Flyout
+using AasxIntegrationBase;
 
 namespace AasxIntegrationBase // the namespace has to be: AasxIntegrationBase
 {

@@ -1,4 +1,4 @@
-  <Project Sdk="Microsoft.NET.Sdk">
+﻿  <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0-windows</TargetFramework>
     <OutputType>Library</OutputType>
@@ -16,17 +16,15 @@
 	<ItemGroup>
 		<Using Include="AasCore.Aas3_1" />
 	</ItemGroup>
+
   <ItemGroup>
     <None Remove="LICENSE.txt" />
-    <None Remove="Resources\BuildDate.txt" />
     <None Remove="Resources\i4AASCS.xml" />
     <None Remove="Resources\PackageContainerFakeAnswers.json" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="LICENSE.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Resources\BuildDate.txt" />
     <EmbeddedResource Include="Resources\PackageContainerFakeAnswers.json" />
     <EmbeddedResource Include="Resources\i4AASCS.xml" />
   </ItemGroup>
@@ -65,7 +63,24 @@
     -->
   </ItemGroup>
 
-  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-    <Exec Command="echo %25date%25 &gt; &quot;$(ProjectDir)\Resources\BuildDate.txt&quot;" />
+    <!-- Without this, the generation of the build date always triggers a recompile of the project -->  
+  <Target Name="GenerateBuildDate" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <_BuildDateFile>$(IntermediateOutputPath)BuildDate.txt</_BuildDateFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <!-- Register the file in obj\ as an EmbeddedResource with the exact same logical name -->
+      <EmbeddedResource Include="$(_BuildDateFile)">
+        <LogicalName>$(RootNamespace).Resources.BuildDate.txt</LogicalName>
+      </EmbeddedResource>
+      <!-- Tell FUTDC not to track this generated file as a source input -->
+      <UpToDateCheckInput Remove="$(_BuildDateFile)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Only update the date when the compiler actually runs -->
+  <Target Name="WriteBuildDate" BeforeTargets="CoreCompile" DependsOnTargets="GenerateBuildDate">
+    <WriteLinesToFile File="$(_BuildDateFile)" Lines="$([System.DateTime]::Now.ToShortDateString())" Overwrite="true" />
   </Target>
 </Project>

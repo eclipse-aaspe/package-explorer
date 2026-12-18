@@ -26,7 +26,7 @@ using AasxIntegrationBase;
 using AnyUi;
 using Newtonsoft.Json;
 
-namespace AasxPackageExplorer
+namespace AasxIntegrationBase
 {
     public partial class TextBoxFlyout : UserControl, IFlyoutControl
     {
