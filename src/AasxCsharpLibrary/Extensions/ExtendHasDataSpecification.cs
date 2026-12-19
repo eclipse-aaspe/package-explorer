@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -10,6 +10,7 @@ namespace Extensions
 {
     public static class ExtendHasDataSpecification
     {
+#if !DoNotUseAasxCompatibilityModels
         public static IHasDataSpecification ConvertFromV20(this IHasDataSpecification embeddedDataSpecifications, AasxCompatibilityModels.AdminShellV20.HasDataSpecification sourceSpecification)
         {
             foreach (var sourceSpec in sourceSpecification)
@@ -21,5 +22,6 @@ namespace Extensions
 
             return embeddedDataSpecifications;
         }
+#endif
     }
 }

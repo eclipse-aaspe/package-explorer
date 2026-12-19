@@ -128,6 +128,7 @@ namespace Extensions
             }
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static Submodel ConvertFromV10(this Submodel submodel, AasxCompatibilityModels.AdminShellV10.Submodel sourceSubmodel, bool shallowCopy = false)
         {
             if (sourceSubmodel == null)
@@ -307,6 +308,7 @@ namespace Extensions
 
             return sm;
         }
+#endif
 
         public static T FindFirstIdShortAs<T>(this ISubmodel submodel, string idShort) where T : ISubmodelElement
         {

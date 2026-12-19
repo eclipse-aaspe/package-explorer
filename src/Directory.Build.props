@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Appends your custom symbols to any existing project-specific defines -->
+    <DefineConstants>$(DefineConstants);DoNotUseAasxCompatibilityModels</DefineConstants>
+  </PropertyGroup>
+</Project>

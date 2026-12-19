@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -26,6 +26,7 @@ namespace Extensions
         }
 
         #endregion
+#if !DoNotUseAasxCompatibilityModels
         public static AssetInformation ConvertFromV10(this AssetInformation assetInformation, AasxCompatibilityModels.AdminShellV10.Asset sourceAsset)
         {
             //Determine AssetKind
@@ -61,5 +62,6 @@ namespace Extensions
 
             return assetInformation;
         }
+#endif
     }
 }

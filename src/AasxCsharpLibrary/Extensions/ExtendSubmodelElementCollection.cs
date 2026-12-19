@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -82,6 +82,7 @@ namespace Extensions
             return (T)submodelElement;
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static SubmodelElementCollection ConvertFromV10(this SubmodelElementCollection submodelElementCollection, AasxCompatibilityModels.AdminShellV10.SubmodelElementCollection sourceSmeCollection, bool shallowCopy = false)
         {
             if (sourceSmeCollection == null)
@@ -137,6 +138,7 @@ namespace Extensions
 
             return submodelElementCollection;
         }
+#endif
 
         public static void Add(this SubmodelElementCollection submodelElementCollection, ISubmodelElement submodelElement)
         {

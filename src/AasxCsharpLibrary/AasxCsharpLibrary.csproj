@@ -5,9 +5,8 @@
     <RootNamespace>AdminShellNS</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DefineConstants>TRACE;UseAasxCompatibilityModels</DefineConstants>
-  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' " />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'" />
 	<ItemGroup>
 		<Using Include="AasCore.Aas3_2" />
 	</ItemGroup>
@@ -41,7 +40,6 @@
     <PackageReference Include="System.IO.Packaging" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\AasCore.Aas3_1\AasCore.Aas3_1.csproj" />
     <ProjectReference Include="..\AasCore.Aas3_2\AasCore.Aas3_2.csproj" />
   </ItemGroup>
 </Project>

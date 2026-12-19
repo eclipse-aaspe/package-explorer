@@ -158,6 +158,7 @@ namespace Extensions
                     yield return cd;
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static IEnvironment ConvertFromV30(this IEnvironment environment, AasCore.Aas3_0.IEnvironment sourceEnvironment)
         {
             // access
@@ -174,6 +175,9 @@ namespace Extensions
             // ok
             return environment;
         }
+#endif
+
+#if !DoNotUseAasxCompatibilityModels
 
         public static IEnvironment ConvertFromV31(this IEnvironment environment, AasCore.Aas3_1.IEnvironment sourceEnvironment)
         {
@@ -192,6 +196,7 @@ namespace Extensions
             return environment;
         }
 
+#endif
 
 #if !DoNotUseAasxCompatibilityModels
 

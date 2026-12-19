@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -61,6 +61,7 @@ namespace Extensions
         public const string UriDataSpecificationIEC61360 =
             "https://admin-shell.io/DataSpecificationTemplates/DataSpecificationIec61360/3/0";
 
+#if !DoNotUseAasxCompatibilityModels
         public static EmbeddedDataSpecification ConvertFromV20(this EmbeddedDataSpecification embeddedDataSpecification, AasxCompatibilityModels.AdminShellV20.EmbeddedDataSpecification sourceEmbeddedSpec)
         {
             if (sourceEmbeddedSpec != null)
@@ -99,6 +100,7 @@ namespace Extensions
             
             return embeddedDataSpecification;
         }
+#endif
 
         public static EmbeddedDataSpecification CreateIec61360WithContent(DataSpecificationIec61360 content = null)
         {

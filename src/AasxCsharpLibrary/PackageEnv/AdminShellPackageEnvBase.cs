@@ -183,6 +183,7 @@ namespace AdminShellNS
             }
 
             //read 3.0
+#if !DoNotUseAasxCompatibilityModels
             if (nsuri != null && nsuri.Trim() == "https://admin-shell.io/aas/3/0")
             {
                 using (var xmlReader = XmlReader.Create(s))
@@ -195,8 +196,10 @@ namespace AdminShellNS
                     return output;
                 }
             }
+#endif
 
             //read 3.1
+#if !DoNotUseAasxCompatibilityModels
             if (nsuri != null && nsuri.Trim() == "https://admin-shell.io/aas/3/1")
             {
                 using (var xmlReader = XmlReader.Create(s))
@@ -209,6 +212,7 @@ namespace AdminShellNS
                     return output;
                 }
             }
+#endif
 
             // read latest version (V3.2?)
             if (nsuri != null && nsuri.Trim() == Xmlization.NS)

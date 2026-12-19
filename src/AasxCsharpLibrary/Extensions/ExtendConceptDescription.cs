@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -173,6 +173,7 @@ namespace Extensions
             return new Key(KeyTypes.ConceptDescription, conceptDescription.Id);
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static ConceptDescription ConvertFromV10(
             this ConceptDescription conceptDescription, AasxCompatibilityModels.AdminShellV10.ConceptDescription sourceConceptDescription)
         {
@@ -267,6 +268,7 @@ namespace Extensions
 
             return cd;
         }
+#endif
 
         public static EmbeddedDataSpecification AddEmbeddedDataSpecification(
             this IConceptDescription cd, EmbeddedDataSpecification eds)

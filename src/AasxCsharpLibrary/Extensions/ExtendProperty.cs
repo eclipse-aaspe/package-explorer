@@ -58,6 +58,8 @@ namespace Extensions
             // no
             return null;
         }
+
+#if !DoNotUseAasxCompatibilityModels
         public static Property ConvertFromV10(this Property property, AasxCompatibilityModels.AdminShellV10.Property sourceProperty)
         {
             if (sourceProperty == null)
@@ -135,6 +137,7 @@ namespace Extensions
 
             return property;
         }
+#endif
 
         public static Property UpdateFrom(this Property elem, ISubmodelElement source)
         {

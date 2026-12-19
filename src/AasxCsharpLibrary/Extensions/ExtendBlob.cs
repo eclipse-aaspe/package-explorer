@@ -19,6 +19,7 @@ namespace Extensions
             blob.Value = value;
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static Blob ConvertFromV10(this Blob blob, AasxCompatibilityModels.AdminShellV10.Blob sourceBlob)
         {
             blob.ContentType = sourceBlob.mimeType;
@@ -35,6 +36,7 @@ namespace Extensions
             }            
             return blob;
         }
+#endif
 
         public static Blob UpdateFrom(this Blob elem, ISubmodelElement source)
         {

@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -146,6 +146,7 @@ namespace Extensions
             return Regex.Replace(assetAdministrationShell.IdShort, @"[^a-zA-Z0-9\-_]", "_");
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static AssetAdministrationShell ConvertFromV10(this AssetAdministrationShell assetAdministrationShell, AasxCompatibilityModels.AdminShellV10.AdministrationShell sourceAas)
         {
             if (sourceAas == null)
@@ -325,5 +326,6 @@ namespace Extensions
 
             return assetAdministrationShell;
         }
+#endif
     }
 }

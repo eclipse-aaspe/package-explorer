@@ -15,6 +15,7 @@ namespace Extensions
 {
     public static class ExtendQualifier
     {
+#if !DoNotUseAasxCompatibilityModels
         public static Qualifier ConvertFromV10(this Qualifier qualifier, AasxCompatibilityModels.AdminShellV10.Qualifier sourceQualifier)
         {
             if (sourceQualifier.semanticId != null && !sourceQualifier.semanticId.IsEmpty)
@@ -103,6 +104,7 @@ namespace Extensions
 
             return qualifier;
         }
+#endif
 
         // ReSharper disable MethodOverloadWithOptionalParameter .. this seems to work, anyhow
         // ReSharper disable RedundantArgumentDefaultValue

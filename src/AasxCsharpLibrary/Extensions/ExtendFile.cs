@@ -22,6 +22,7 @@ namespace Extensions
             file.Value = value;
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static File ConvertFromV10(this File file, AasxCompatibilityModels.AdminShellV10.File sourceFile)
         {
             file.ContentType = sourceFile.mimeType;
@@ -34,6 +35,7 @@ namespace Extensions
             file.Value = sourceFile.value;
             return file;
         }
+#endif
 
         public static File UpdateFrom(this File elem, ISubmodelElement source)
         {

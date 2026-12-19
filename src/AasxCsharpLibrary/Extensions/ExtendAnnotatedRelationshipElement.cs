@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -68,6 +68,7 @@ namespace Extensions
         }
 
         #endregion
+#if !DoNotUseAasxCompatibilityModels
         public static AnnotatedRelationshipElement ConvertAnnotationsFromV20(this AnnotatedRelationshipElement annotatedRelationshipElement, AasxCompatibilityModels.AdminShellV20.AnnotatedRelationshipElement sourceAnnotedRelElement)
         {
             if (sourceAnnotedRelElement == null)
@@ -92,6 +93,7 @@ namespace Extensions
 
             return annotatedRelationshipElement;
         }
+#endif
 
         public static T FindFirstIdShortAs<T>(this AnnotatedRelationshipElement annotedRelationshipElement, string idShort) where T : ISubmodelElement
         {

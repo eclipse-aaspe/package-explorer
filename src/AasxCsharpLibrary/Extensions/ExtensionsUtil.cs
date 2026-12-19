@@ -14,7 +14,7 @@ namespace Extensions
 {
     public static class ExtensionsUtil
     {
-
+#if !DoNotUseAasxCompatibilityModels
         public static Reference ConvertReferenceFromV10(AdminShellV10.Reference sourceReference, ReferenceTypes referenceTypes)
         {
             Reference outputReference = null;
@@ -66,7 +66,9 @@ namespace Extensions
 
             return outputReference;
         }
+#endif
 
+#if !DoNotUseAasxCompatibilityModels
         internal static List<ILangStringTextType> ConvertDescriptionFromV10(AdminShellV10.Description sourceDescription)
         {
             var newLangStrList = new List<ILangStringTextType>();
@@ -88,6 +90,7 @@ namespace Extensions
 
             return new List<ILangStringTextType>(newLangStrList);
         }
+#endif
 
         internal static KeyTypes GetKeyType(IClass aasElement)
         {

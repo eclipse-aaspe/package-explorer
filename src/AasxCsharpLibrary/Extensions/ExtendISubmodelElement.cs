@@ -253,6 +253,7 @@ namespace Extensions
                 yield return x;
         }
 
+#if !DoNotUseAasxCompatibilityModels
         public static ISubmodelElement ConvertFromV10(this ISubmodelElement submodelElement, AdminShellV10.SubmodelElement sourceSubmodelElement, bool shallowCopy = false)
         {
             ISubmodelElement outputSubmodelElement = null;
@@ -404,7 +405,9 @@ namespace Extensions
                 }
             }
         }
+#endif
 
+#if !DoNotUseAasxCompatibilityModels
         public static ISubmodelElement ConvertFromV20(this ISubmodelElement submodelElement, AdminShellV20.SubmodelElement sourceSubmodelElement, bool shallowCopy = false)
         {
             ISubmodelElement outputSubmodelElement = null;
@@ -615,6 +618,7 @@ namespace Extensions
             // move Qualifiers to Extensions
             submodelElement.MigrateV20QualifiersToExtensions();
         }
+#endif
 
         #region List<ISubmodelElement>
 

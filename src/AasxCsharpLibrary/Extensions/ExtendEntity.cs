@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -63,6 +63,7 @@ namespace Extensions
         }
 
         #endregion
+#if !DoNotUseAasxCompatibilityModels
         public static Entity ConvertFromV20(this Entity entity, AasxCompatibilityModels.AdminShellV20.Entity sourceEntity)
         {
             if (sourceEntity == null)
@@ -97,6 +98,7 @@ namespace Extensions
 
             return entity;
         }
+#endif
 
         public static T FindFirstIdShortAs<T>(this Entity entity, string idShort) where T : ISubmodelElement
         {
