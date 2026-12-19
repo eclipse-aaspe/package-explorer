@@ -9,7 +9,7 @@
     <DefineConstants>TRACE;UseAasxCompatibilityModels</DefineConstants>
   </PropertyGroup>
 	<ItemGroup>
-		<Using Include="AasCore.Aas3_1" />
+		<Using Include="AasCore.Aas3_2" />
 	</ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="LICENSE.txt">
@@ -41,6 +41,6 @@
     <PackageReference Include="System.IO.Packaging" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\AasCore.Aas3_1\AasCore.Aas3_1.csproj" />
+    <ProjectReference Include="..\AasCore.Aas3_2\AasCore.Aas3_2.csproj" />
   </ItemGroup>
 </Project>

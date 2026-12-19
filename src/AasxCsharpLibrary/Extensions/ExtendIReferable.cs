@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -292,7 +292,7 @@ namespace Extensions
                 return new AasElementSelfDescription("MultiLanguageProperty", "MLP",
                     KeyTypes.MultiLanguageProperty, AasSubmodelElements.MultiLanguageProperty);
             }
-            else if (referable is AasCore.Aas3_1.Range)
+            else if (referable is AasCore.Aas3_2.Range)
             {
                 return new AasElementSelfDescription("Range", "Range",
                     KeyTypes.Range, AasSubmodelElements.Range);
@@ -302,7 +302,7 @@ namespace Extensions
                 return new AasElementSelfDescription("Blob", "Blob",
                     KeyTypes.Blob, AasSubmodelElements.Blob);
             }
-            else if (referable is AasCore.Aas3_1.File)
+            else if (referable is AasCore.Aas3_2.File)
             {
                 return new AasElementSelfDescription("File", "File",
                     KeyTypes.File, AasSubmodelElements.File);

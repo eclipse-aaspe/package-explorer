@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -10,7 +10,7 @@ This source code may use other Open Source software components (see LICENSE.txt)
 using Extensions;
 using Newtonsoft.Json;
 using System.Collections.Generic;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxIntegrationBase.AasForms
 {
@@ -696,7 +696,7 @@ namespace AasxIntegrationBase.AasForms
 
         public Aas.ISubmodelElement GenerateDefault()
         {
-            var res = new Aas.File("");
+            var res = new Aas.File(contentType:"");
             this.InitSme(res);
             if (this.presetMimeType != null)
                 res.ContentType = this.presetMimeType;

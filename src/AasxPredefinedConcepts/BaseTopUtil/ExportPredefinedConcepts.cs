@@ -14,7 +14,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPredefinedConcepts
 {

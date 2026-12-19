@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -10,7 +10,7 @@ using Extensions;
 using System.Collections.Generic;
 using System.Linq;
 using AdminShellNS;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace Extensions
 {

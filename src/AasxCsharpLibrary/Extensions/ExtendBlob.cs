@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -49,7 +49,7 @@ namespace Extensions
                     elem.Value = Encoding.Default.GetBytes(srcProp.Value);
             }
 
-            if (source is AasCore.Aas3_1.Range srcRng)
+            if (source is AasCore.Aas3_2.Range srcRng)
             {
                 if (srcRng.Min != null)
                     elem.Value = Encoding.Default.GetBytes(srcRng.Min);

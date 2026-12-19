@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -349,9 +349,9 @@ namespace AdminShellNS
                 return AasSubmodelElements.Property;
             if (typeof(T) == typeof(MultiLanguageProperty))
                 return AasSubmodelElements.MultiLanguageProperty;
-            if (typeof(T) == typeof(AasCore.Aas3_1.Range))
+            if (typeof(T) == typeof(AasCore.Aas3_2.Range))
                 return AasSubmodelElements.Range;
-            if (typeof(T) == typeof(AasCore.Aas3_1.File))
+            if (typeof(T) == typeof(AasCore.Aas3_2.File))
                 return AasSubmodelElements.File;
             if (typeof(T) == typeof(Blob))
                 return AasSubmodelElements.Blob;
@@ -399,15 +399,15 @@ namespace AdminShellNS
                     }
                 case AasSubmodelElements.Range:
                     {
-                        return new AasCore.Aas3_1.Range(DataTypeDefXsd.String).UpdateFrom(sourceSme);
+                        return new AasCore.Aas3_2.Range(DataTypeDefXsd.String).UpdateFrom(sourceSme);
                     }
                 case AasSubmodelElements.File:
                     {
-                        return new AasCore.Aas3_1.File("").UpdateFrom(sourceSme);
+                        return new AasCore.Aas3_2.File(contentType: "").UpdateFrom(sourceSme);
                     }
                 case AasSubmodelElements.Blob:
                     {
-                        return new Blob("").UpdateFrom(sourceSme);
+                        return new Blob(contentType: "").UpdateFrom(sourceSme);
                     }
                 case AasSubmodelElements.ReferenceElement:
                     {
@@ -429,8 +429,8 @@ namespace AdminShellNS
                 case AasSubmodelElements.AnnotatedRelationshipElement:
                     {
                         return new AnnotatedRelationshipElement(
-                            crDefRef(),
-                            crDefRef())
+                            first: crDefRef(),
+                            second: crDefRef())
                             .UpdateFrom(sourceSme);
                     }
                 case AasSubmodelElements.Capability:
@@ -457,7 +457,7 @@ namespace AdminShellNS
                     }
                 case AasSubmodelElements.Entity:
                     {
-                        return new Entity(EntityType.SelfManagedEntity).UpdateFrom(sourceSme);
+                        return new Entity(entityType: EntityType.SelfManagedEntity).UpdateFrom(sourceSme);
                     }
                 default:
                     {

@@ -13,7 +13,7 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<Using Include="AasCore.Aas3_1" />
+		<Using Include="AasCore.Aas3_2" />
 	</ItemGroup>
 
   <ItemGroup>

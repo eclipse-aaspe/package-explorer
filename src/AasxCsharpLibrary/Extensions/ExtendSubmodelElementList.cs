@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -203,7 +203,7 @@ namespace Extensions
 
                 if (valueTypeToCheck.HasValue
                     && res.AllChildValueTypeMatch
-                    && sme is AasCore.Aas3_1.Range range
+                    && sme is AasCore.Aas3_2.Range range
                     && range.ValueType != valueTypeToCheck.Value)
                     res.AllChildValueTypeMatch = false;
             }

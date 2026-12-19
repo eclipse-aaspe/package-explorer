@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -13,7 +13,7 @@ namespace Extensions
         public static bool IsSME(this KeyTypes keyType)
         {
             foreach (var kt in Constants.AasSubmodelElementsAsKeys)
-                if (kt.HasValue && kt.Value == keyType)
+                if (kt == keyType)
                     return true;
             return false;
         }

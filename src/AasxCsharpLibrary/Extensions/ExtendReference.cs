@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -347,7 +347,7 @@ namespace Extensions
 
         public static ReferenceTypes GuessType(this IReference reference)
         {
-            var setAasRefs = Constants.AasReferables.Where((kt) => kt != null).Select(kt => kt.Value).ToArray();
+            var setAasRefs = Constants.AasReferables.ToArray();
             var allAasRefs = true;
             foreach (var k in reference.Keys)
                 if (!k.MatchesSetOfTypes(setAasRefs))

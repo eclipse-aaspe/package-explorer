@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -7,7 +7,6 @@ This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
 This source code may use other Open Source software components (see LICENSE.txt).
 */
 
-using AdminShellNS.DiaryData;
 using Extensions;
 using Newtonsoft.Json;
 using System;
@@ -18,7 +17,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
+using AdminShellNS.DiaryData;
 
 namespace AdminShellNS
 {
@@ -122,7 +122,7 @@ namespace AdminShellNS
                 }
         }
 
-        private static AasCore.Aas3_1.Environment LoadXml(string fn)
+        private static AasCore.Aas3_2.Environment LoadXml(string fn)
         {
             try
             {
@@ -144,7 +144,7 @@ namespace AdminShellNS
             }
         }
 
-        private static AasCore.Aas3_1.Environment LoadJson(string fn)
+        private static AasCore.Aas3_2.Environment LoadJson(string fn)
         {
             try
             {
@@ -174,9 +174,9 @@ namespace AdminShellNS
         }
 
         /// <remarks><paramref name="fn"/> is unequal <paramref name="fnToLoad"/> if indirectLoadSave is used.</remarks>
-        private static (AasCore.Aas3_1.Environment, Package) LoadPackageAasx(string fn, string fnToLoad)
+        private static (AasCore.Aas3_2.Environment, Package) LoadPackageAasx(string fn, string fnToLoad)
         {
-            AasCore.Aas3_1.Environment aasEnv;
+            AasCore.Aas3_2.Environment aasEnv;
             Package openPackage = null;
 
             Package package;

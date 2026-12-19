@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -14,7 +14,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 /*
  * The Instances are organized in a different schema than the Descriptions!
@@ -1754,7 +1754,7 @@ namespace AasxIntegrationBase.AasForms
             this.desc = parentDesc;
 
             // initialize Refwrable
-            var file = new Aas.File("");
+            var file = new Aas.File(contentType: "");
             this.sme = file;
             InitReferable(parentDesc, source);
 

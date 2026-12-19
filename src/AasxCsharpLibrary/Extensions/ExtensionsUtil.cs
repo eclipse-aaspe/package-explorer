@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -105,7 +105,7 @@ namespace Extensions
                 MultiLanguageProperty => KeyTypes.MultiLanguageProperty,
                 Property => KeyTypes.Property,
                 Operation => KeyTypes.Operation,
-                AasCore.Aas3_1.Range => KeyTypes.Range,
+                AasCore.Aas3_2.Range => KeyTypes.Range,
                 ReferenceElement => KeyTypes.ReferenceElement,
                 RelationshipElement => KeyTypes.RelationshipElement,
                 AnnotatedRelationshipElement => KeyTypes.AnnotatedRelationshipElement,

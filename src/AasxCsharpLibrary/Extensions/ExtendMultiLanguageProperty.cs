@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -97,7 +97,7 @@ namespace Extensions
                     elem.ValueId = srcMlp.ValueId.Copy();
             }
 
-            if (source is AasCore.Aas3_1.Range srcRng)
+            if (source is AasCore.Aas3_2.Range srcRng)
             {
                 if (srcRng.Min != null)
                     elem.Value = new List<ILangStringTextType> {

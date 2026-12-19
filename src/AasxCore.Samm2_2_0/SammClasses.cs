@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -17,12 +17,12 @@ using System.Reflection;
 using System.Reflection.PortableExecutable;
 using System.Runtime.Serialization;
 using System.Security.Cryptography;
-using AasCore.Aas3_1;
+using AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using Microsoft.VisualBasic;
 using Newtonsoft.Json;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 // Note: Nice regex for searching prefix in .ttl files:
 // @prefix\s+([^:]*)\:\s+<([^>]+)>.

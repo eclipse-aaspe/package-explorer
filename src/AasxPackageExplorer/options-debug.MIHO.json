@@ -11,10 +11,10 @@
   // "AasxToLoad": "http://localhost:8081/shells/aHR0cHM6Ly9hZG1pbi1zaGVsbC1pby9pZHRhL2Fhcy9Qcm9kdWN0Q2hhbmdlTm90aWZpY2F0aW9ucy8xLzA"
   // "AasxToLoad": "C:\\Users\\Micha\\Downloads\\IDTA 02004-2-0_Example_HandoverDocumentation.aasx",
   // "AasxToLoad": "C:\\HOMI\\Develop\\Aasx\\namur\\Namur_SMT_FloatTypeFlowMeters\\import_round_01\\import01_01.aasx",
-  "AasxToLoad": "C:\\HOMI\\Develop\\Aasx\\namur\\Namur_SMT_FloatTypeFlowMeters\\Namur_SMT_VariableAreaFlowMeters_v10_inc_feedback.aasx",
+  /* "AasxToLoad": "C:\\HOMI\\Develop\\Aasx\\namur\\Namur_SMT_FloatTypeFlowMeters\\Namur_SMT_VariableAreaFlowMeters_v10_inc_feedback.aasx", */
   /* This file shall be loaded as aux package at start of application | Arg: <path> */
   "AuxToLoad": null
-  /* List of pathes to a JSON, defining a set of AasxPackage-Files, which serve as repository. | Arg: <path> */,
+  /* List of pathes to a JSON, defining a set of AasxPackage-Files, which serve as repository. | Arg: <path> */ /*,
   "AasxRepositoryFns": [
     "C:\\HOMI\\Develop\\Aasx\\repo\\local-5001.json",
     "C:\\HOMI\\Develop\\Aasx\\repo\\eis-voyager.json",
@@ -25,7 +25,7 @@
     "C:\\HOMI\\Develop\\Aasx\\repo\\reg-of-reg-voyager.json",
     "C:\\HOMI\\Develop\\Aasx\\repo\\phoenix-big.json",
     "C:\\HOMI\\Develop\\Aasx\\repo_Festo_demo_case_V3_new\\Festo-DemoCase-repo-V3-local.json"
-  ]
+  ] */
   /* When connecting to given URIs, auto-authenticate by matching with known endpoints. */,
   "AutoAuthenticateUris": true
   /* When matching with known endpoints and finding no match, ask for a authetication approach or assume no authentication. */,

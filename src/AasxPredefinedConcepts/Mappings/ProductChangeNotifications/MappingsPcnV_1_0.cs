@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2019 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -11,12 +11,12 @@ This source code may use other Open Source software components (see LICENSE.txt)
 */
 
 
-using AasCore.Aas3_1;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using PCNPRE = AasxPredefinedConcepts.ProductChangeNotifications.V_1_0_pre2;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
 {
@@ -67,7 +67,7 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
         public CD_AffectedPartNumbers AffectedPartNumbers = null;
 
         [AasConcept(Cd = "0173-1#02-ABF814#002", Card = AasxPredefinedCardinality.ZeroToOne)]
-        public List<ILangStringTextType> PcnReasonComment = null;
+        public List<Aas.ILangStringTextType> PcnReasonComment = null;
 
         [AasConcept(Cd = "http://admin-shell.io/VDMA/Fluidics/ProductChangeNotification/PcnChangeInformation/1/0", Card = AasxPredefinedCardinality.One)]
         public CD_PcnChangeInformation PcnChangeInformation = new CD_PcnChangeInformation();
@@ -102,7 +102,7 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
             ReasonsOfChange = new CD_ReasonsOfChange(other.ReasonsOfChange);
             ItemCategories = new CD_ItemCategories(other.ItemCategories);
             AffectedPartNumbers = (other.AffectedPartNumbers == null) ? null : new CD_AffectedPartNumbers(other.AffectedPartNumbers);
-            PcnReasonComment = (other.PcnReasonComment == null) ? null : new List<ILangStringTextType>(other.PcnReasonComment);
+            PcnReasonComment = (other.PcnReasonComment == null) ? null : new List<Aas.ILangStringTextType>(other.PcnReasonComment);
             PcnChangeInformation = new CD_PcnChangeInformation(other.PcnChangeInformation);
             AdditionalInformation = (other.AdditionalInformation == null) ? null : new CD_AdditionalInformations(other.AdditionalInformation);
 
@@ -119,7 +119,7 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
     public class CD_Manufacturer
     {
         [AasConcept(Cd = "0173-1#02-AAO677#004", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> ManufacturerName = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> ManufacturerName = new List<Aas.ILangStringTextType>();
 
         [AasConcept(Cd = "0112/2///61360_7#AAS034", Card = AasxPredefinedCardinality.One)]
         public CD_Address_IEC Address = new CD_Address_IEC();
@@ -135,7 +135,7 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
         // upgrade constructor (from PCNPRE namespace)
         public CD_Manufacturer(PCNPRE.CD_Manufacturer other)
         {
-            ManufacturerName = new List<ILangStringTextType>(other.ManufacturerName);
+            ManufacturerName = new List<Aas.ILangStringTextType>(other.ManufacturerName);
             Address = new CD_Address_IEC(other.AdressInformation);
         }
     }
@@ -336,10 +336,10 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
     public class CD_PcnChangeInformation
     {
         [AasConcept(Cd = "http://admin-shell.io/VDMA/Fluidics/ProductChangeNotification/PcnChangeInformation/ChangeTitle/1/0", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> ChangeTitle = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> ChangeTitle = new List<Aas.ILangStringTextType>();
 
         [AasConcept(Cd = "http://admin-shell.io/VDMA/Fluidics/ProductChangeNotification/PcnChangeInformation/ChangeDetail/1/0", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> ChangeDetail = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> ChangeDetail = new List<Aas.ILangStringTextType>();
 
         // auto-generated informations
         public AasClassMapperInfo __Info__ = null;
@@ -352,8 +352,8 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
         // upgrade constructor (from PCNPRE namespace)
         public CD_PcnChangeInformation(PCNPRE.CD_PcnChangeInformation other)
         {
-            ChangeTitle = new List<ILangStringTextType>(other.ChangeTitle);
-            ChangeDetail = new List<ILangStringTextType>(other.ChangeDetail);
+            ChangeTitle = new List<Aas.ILangStringTextType>(other.ChangeTitle);
+            ChangeDetail = new List<Aas.ILangStringTextType>(other.ChangeDetail);
         }
     }
 
@@ -383,13 +383,13 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
     public class CD_ItemOfChange
     {
         [AasConcept(Cd = "0173-1#02-AAU731#003", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> ManufacturerProductFamily = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> ManufacturerProductFamily = new List<Aas.ILangStringTextType>();
 
         [AasConcept(Cd = "0173-1#02-AAW338#002", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> ManufacturerProductDesignation = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> ManufacturerProductDesignation = new List<Aas.ILangStringTextType>();
 
         [AasConcept(Cd = "0173-1#02-AAO227#004", Card = AasxPredefinedCardinality.ZeroToOne)]
-        public List<ILangStringTextType> OrderCodeOfManufacturer = null;
+        public List<Aas.ILangStringTextType> OrderCodeOfManufacturer = null;
 
         [AasConcept(Cd = "0173-1#02-ABG775#002", Card = AasxPredefinedCardinality.ZeroToOne)]
         public AasClassMapperHintedReference ManufacturerAssetID = null;
@@ -420,9 +420,9 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
         // upgrade constructor (from PCNPRE namespace)
         public CD_ItemOfChange(PCNPRE.CD_ItemOfChange other)
         {
-            ManufacturerProductFamily = new List<ILangStringTextType>(other.ManufacturerProductFamily);
-            ManufacturerProductDesignation = new List<ILangStringTextType>(other.ManufacturerProductDesignation);
-            OrderCodeOfManufacturer = (other.OrderCodeOfManufacturer == null) ? null : new List<ILangStringTextType>(other.OrderCodeOfManufacturer);
+            ManufacturerProductFamily = new List<Aas.ILangStringTextType>(other.ManufacturerProductFamily);
+            ManufacturerProductDesignation = new List<Aas.ILangStringTextType>(other.ManufacturerProductDesignation);
+            OrderCodeOfManufacturer = (other.OrderCodeOfManufacturer == null) ? null : new List<Aas.ILangStringTextType>(other.OrderCodeOfManufacturer);
             ManufacturerAssetID = (other.ManufacturerAssetID == null) ? null : new AasClassMapperHintedReference(other.ManufacturerAssetID);
             ProductClassifications = (other.ProductClassifications == null) ? null : new CD_ProductClassifications(other.ProductClassifications);
             HardwareVersion = other.HardwareVersion;
@@ -579,13 +579,13 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
     public class CD_RecommendedItem
     {
         [AasConcept(Cd = "0173-1#02-AAU731#003", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> ManufacturerProductFamily = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> ManufacturerProductFamily = new List<Aas.ILangStringTextType>();
 
         [AasConcept(Cd = "0173-1#02-AAW338#002", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> ManufacturerProductDesignation = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> ManufacturerProductDesignation = new List<Aas.ILangStringTextType>();
 
         [AasConcept(Cd = "0173-1#02-AAO227#004", Card = AasxPredefinedCardinality.One)]
-        public List<ILangStringTextType> OrderCodeOfManufacturer = new List<ILangStringTextType>();
+        public List<Aas.ILangStringTextType> OrderCodeOfManufacturer = new List<Aas.ILangStringTextType>();
 
         [AasConcept(Cd = "0173-1#02-ABI298#002", Card = AasxPredefinedCardinality.ZeroToOne)]
         public CD_ProductClassifications ProductClassifications = null;
@@ -625,9 +625,9 @@ namespace AasxPredefinedConcepts.ProductChangeNotifications.V_1_0
         // upgrade constructor (from PCNPRE namespace)
         public CD_RecommendedItem(PCNPRE.CD_RecommendedItem other)
         {
-            ManufacturerProductFamily = new List<ILangStringTextType>(other.ManufacturerProductFamily);
-            ManufacturerProductDesignation = new List<ILangStringTextType>(other.ManufacturerProductDesignation);
-            OrderCodeOfManufacturer = new List<ILangStringTextType>(other.OrderCodeOfManufacturer);
+            ManufacturerProductFamily = new List<Aas.ILangStringTextType>(other.ManufacturerProductFamily);
+            ManufacturerProductDesignation = new List<Aas.ILangStringTextType>(other.ManufacturerProductDesignation);
+            OrderCodeOfManufacturer = new List<Aas.ILangStringTextType>(other.OrderCodeOfManufacturer);
             ProductClassifications = (other.ProductClassifications == null) ? null : new CD_ProductClassifications(other.ProductClassifications);
             TechnicalData_Fit = (other.TechnicalData_Fit == null) ? null : new CD_TechnicalData_Fit(other.TechnicalData_Fit);
             TechnicalData_Form = (other.TechnicalData_Form == null) ? null : new CD_TechnicalData_Form(other.TechnicalData_Form);

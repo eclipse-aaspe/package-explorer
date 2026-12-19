@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Library</OutputType>
@@ -7,7 +7,7 @@
     <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
   </PropertyGroup>
 	<ItemGroup>
-		<Using Include="AasCore.Aas3_1" />
+		<Using Include="AasCore.Aas3_2" />
 	</ItemGroup>
   <ItemGroup>
     <PackageReference Include="JsonSubTypes" Version="2.2.0" />

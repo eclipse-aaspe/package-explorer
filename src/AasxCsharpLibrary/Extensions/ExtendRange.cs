@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -7,18 +7,18 @@ This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
 This source code may use other Open Source software components (see LICENSE.txt).
 */
 using System;
-using AAS = AasCore.Aas3_1;
+using AAS = AasCore.Aas3_2;
 
 namespace Extensions
 {
     public static class ExtendRange
     {
-        public static string ValueAsText(this AasCore.Aas3_1.Range range)
+        public static string ValueAsText(this AAS.Range range)
         {
             return "" + range.Min + " .. " + range.Max;
         }
 
-        public static AasCore.Aas3_1.Range ConvertFromV20(this AasCore.Aas3_1.Range range, AasxCompatibilityModels.AdminShellV20.Range sourceRange)
+        public static AAS.Range ConvertFromV20(this AAS.Range range, AasxCompatibilityModels.AdminShellV20.Range sourceRange)
         {
             if (sourceRange == null)
             {

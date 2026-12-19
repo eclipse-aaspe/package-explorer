@@ -8,7 +8,7 @@ This source code may use other Open Source software components (see LICENSE.txt)
 */
 
 using System.Reflection;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 // ReSharper disable UnassignedField.Global
 // (working by reflection)

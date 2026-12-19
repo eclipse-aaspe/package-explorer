@@ -7,7 +7,6 @@ This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
 This source code may use other Open Source software components (see LICENSE.txt).
 */
 
-using AasCore.Aas3_1;
 using AasxIntegrationBase;
 using AdminShellNS;
 using Extensions;
@@ -16,7 +15,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 // reSharper disable UnusedType.Global
 // reSharper disable ClassNeverInstantiated.Global
@@ -64,105 +63,105 @@ namespace AasxPredefinedConcepts.Qualifiers
             ReadOnly
         };
 
-        public static IQualifier CreateQualifierSmtCardinality(SmtCardinality card)
+        public static Aas.IQualifier CreateQualifierSmtCardinality(SmtCardinality card)
         {
-            return new Qualifier(
+            return new Aas.Qualifier(
                 type: "SMT/Cardinality",
-                valueType: DataTypeDefXsd.String,
-                kind: QualifierKind.TemplateQualifier,
-                semanticId: new Reference(ReferenceTypes.ExternalReference,
-                    (new IKey[] {
-                        new Key(KeyTypes.GlobalReference,
+                valueType: Aas.DataTypeDefXsd.String,
+                kind: Aas.QualifierKind.TemplateQualifier,
+                semanticId: new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    (new Aas.IKey[] {
+                        new Aas.Key(Aas.KeyTypes.GlobalReference,
                             "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0")
                     }).ToList()),
                 value: "" + card);
         }
 
-        public static IQualifier CreateQualifierSmtAllowedValue(string regex)
+        public static Aas.IQualifier CreateQualifierSmtAllowedValue(string regex)
         {
-            return new Qualifier(
+            return new Aas.Qualifier(
                 type: "SMT/AllowedValue",
-                valueType: DataTypeDefXsd.String,
-                kind: QualifierKind.TemplateQualifier,
-                semanticId: new Reference(ReferenceTypes.ExternalReference,
-                    (new IKey[] {
-                        new Key(KeyTypes.GlobalReference,
+                valueType: Aas.DataTypeDefXsd.String,
+                kind: Aas.QualifierKind.TemplateQualifier,
+                semanticId: new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    (new Aas.IKey[] {
+                        new Aas.Key(Aas.KeyTypes.GlobalReference,
                             "https://admin-shell.io/SubmodelTemplates/AllowedValue/1/0")
                     }).ToList()),
                 value: "" + regex);
         }
 
-        public static IQualifier CreateQualifierSmtExampleValue(string exampleValue)
+        public static Aas.IQualifier CreateQualifierSmtExampleValue(string exampleValue)
         {
-            return new Qualifier(
+            return new Aas.Qualifier(
                 type: "SMT/ExampleValue",
-                valueType: DataTypeDefXsd.String,
-                kind: QualifierKind.TemplateQualifier,
-                semanticId: new Reference(ReferenceTypes.ExternalReference,
-                    (new IKey[] {
-                        new Key(KeyTypes.GlobalReference,
+                valueType: Aas.DataTypeDefXsd.String,
+                kind: Aas.QualifierKind.TemplateQualifier,
+                semanticId: new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    (new Aas.IKey[] {
+                        new Aas.Key(Aas.KeyTypes.GlobalReference,
                             "https://admin-shell.io/SubmodelTemplates/ExampleValue/1/0")
                     }).ToList()),
                 value: "" + exampleValue);
         }
 
-        public static IQualifier CreateQualifierSmtDefaultValue(string defaultValue)
+        public static Aas.IQualifier CreateQualifierSmtDefaultValue(string defaultValue)
         {
-            return new Qualifier(
+            return new Aas.Qualifier(
                 type: "SMT/DefaultValue",
-                valueType: DataTypeDefXsd.String,
-                kind: QualifierKind.TemplateQualifier,
-                semanticId: new Reference(ReferenceTypes.ExternalReference,
-                    (new IKey[] {
-                        new Key(KeyTypes.GlobalReference,
+                valueType: Aas.DataTypeDefXsd.String,
+                kind: Aas.QualifierKind.TemplateQualifier,
+                semanticId: new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    (new Aas.IKey[] {
+                        new Aas.Key(Aas.KeyTypes.GlobalReference,
                             "https://admin-shell.io/SubmodelTemplates/DefaultValue/1/0")
                     }).ToList()),
                 value: "" + defaultValue);
         }
 
-        public static IQualifier CreateQualifierSmtEitherOr(string equivalencyClass)
+        public static Aas.IQualifier CreateQualifierSmtEitherOr(string equivalencyClass)
         {
-            return new Qualifier(
+            return new Aas.Qualifier(
                 type: "SMT/EitherOr",
-                valueType: DataTypeDefXsd.String,
-                kind: QualifierKind.TemplateQualifier,
-                semanticId: new Reference(ReferenceTypes.ExternalReference,
-                    (new IKey[] {
-                        new Key(KeyTypes.GlobalReference,
+                valueType: Aas.DataTypeDefXsd.String,
+                kind: Aas.QualifierKind.TemplateQualifier,
+                semanticId: new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    (new Aas.IKey[] {
+                        new Aas.Key(Aas.KeyTypes.GlobalReference,
                             "https://admin-shell.io/SubmodelTemplates/Cardinality/1/0")
                     }).ToList()),
                 value: "" + equivalencyClass);
         }
 
-        public static IQualifier CreateQualifierSmtRequiredLang(string reqLang)
+        public static Aas.IQualifier CreateQualifierSmtRequiredLang(string reqLang)
         {
-            return new Qualifier(
+            return new Aas.Qualifier(
                 type: "SMT/RequiredLang",
-                valueType: DataTypeDefXsd.String,
-                kind: QualifierKind.TemplateQualifier,
-                semanticId: new Reference(ReferenceTypes.ExternalReference,
-                    (new IKey[] {
-                        new Key(KeyTypes.GlobalReference,
+                valueType: Aas.DataTypeDefXsd.String,
+                kind: Aas.QualifierKind.TemplateQualifier,
+                semanticId: new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    (new Aas.IKey[] {
+                        new Aas.Key(Aas.KeyTypes.GlobalReference,
                             "https://admin-shell.io/SubmodelTemplates/RequiredLang/1/0")
                     }).ToList()),
                 value: "" + reqLang);
         }
 
-        public static IQualifier CreateQualifierSmtAccessMode(AccessMode mode)
+        public static Aas.IQualifier CreateQualifierSmtAccessMode(AccessMode mode)
         {
-            return new Qualifier(
+            return new Aas.Qualifier(
                 type: "SMT/AccessMode",
-                valueType: DataTypeDefXsd.String,
-                kind: QualifierKind.TemplateQualifier,
-                semanticId: new Reference(ReferenceTypes.ExternalReference,
-                    (new IKey[] {
-                        new Key(KeyTypes.GlobalReference,
+                valueType: Aas.DataTypeDefXsd.String,
+                kind: Aas.QualifierKind.TemplateQualifier,
+                semanticId: new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    (new Aas.IKey[] {
+                        new Aas.Key(Aas.KeyTypes.GlobalReference,
                             "https://admin-shell.io/SubmodelTemplates/AccessMode/1/0")
                     }).ToList()),
                 value: "" + mode);
         }
 
-        public static IQualifier[] AllSmtQualifiers =
+        public static Aas.IQualifier[] AllSmtQualifiers =
         {
             CreateQualifierSmtCardinality(SmtCardinality.One),
             CreateQualifierSmtAllowedValue(""),
@@ -177,11 +176,11 @@ namespace AasxPredefinedConcepts.Qualifiers
         /// Find either <c>type</c> or <c>semanticId</c> and returns the link
         /// to a STATIC IQualifier (not to be changed!).
         /// </summary>
-        public static IQualifier FindQualifierTypeInst(
-            string type, IReference semanticId, bool relaxed = true)
+        public static Aas.IQualifier FindQualifierTypeInst(
+            string type, Aas.IReference semanticId, bool relaxed = true)
         {
             // at best: tries to find semanticId
-            IQualifier res = null;
+            Aas.IQualifier res = null;
             foreach (var qti in AllSmtQualifiers)
                 if (semanticId?.IsValid() == true && semanticId.Matches(qti.SemanticId, MatchMode.Relaxed))
                     res = qti;
@@ -210,7 +209,7 @@ namespace AasxPredefinedConcepts.Qualifiers
         /// <summary>
         /// Ask for different Qualifier names for cardinality and give a match back.
         /// </summary>
-        public static IQualifier FindSmtCardinalityQualfier(IEnumerable<IQualifier> qualifiers)
+        public static Aas.IQualifier FindSmtCardinalityQualfier(IEnumerable<Aas.IQualifier> qualifiers)
         {
             // TODO (MIHO, 2024-02-20): In future, check semanticIds as well?
 

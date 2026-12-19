@@ -160,7 +160,7 @@ namespace Extensions
                 return multiLanguageProperty.ValueAsText(defaultLang);
             }
 
-            if (submodelElement is AasCore.Aas3_1.Range range)
+            if (submodelElement is AasCore.Aas3_2.Range range)
             {
                 return range.ValueAsText();
             }
@@ -270,12 +270,12 @@ namespace Extensions
                 }
                 else if (sourceSubmodelElement is AdminShellV10.File sourceFile)
                 {
-                    var newFile = new File("");
+                    var newFile = new File(contentType: "");
                     outputSubmodelElement = newFile.ConvertFromV10(sourceFile);
                 }
                 else if (sourceSubmodelElement is AdminShellV10.Blob blob)
                 {
-                    var newBlob = new Blob("");
+                    var newBlob = new Blob(contentType: "");
                     outputSubmodelElement = newBlob.ConvertFromV10(blob);
                 }
                 else if (sourceSubmodelElement is AdminShellV10.ReferenceElement sourceReferenceElement)
@@ -286,7 +286,7 @@ namespace Extensions
                 {
                     var newFirst = ExtensionsUtil.ConvertReferenceFromV10(sourceRelationshipElement.first, ReferenceTypes.ModelReference);
                     var newSecond = ExtensionsUtil.ConvertReferenceFromV10(sourceRelationshipElement.second, ReferenceTypes.ModelReference);
-                    outputSubmodelElement = new RelationshipElement(newFirst, newSecond);
+                    outputSubmodelElement = new RelationshipElement(first: newFirst, second: newSecond);
                 }
                 else if (sourceSubmodelElement is AdminShellV10.Operation sourceOperation)
                 {
@@ -427,17 +427,17 @@ namespace Extensions
                 }
                 else if (sourceSubmodelElement is AdminShellV20.Range sourceRange)
                 {
-                    var newRange = new AasCore.Aas3_1.Range(DataTypeDefXsd.String);
+                    var newRange = new AasCore.Aas3_2.Range(DataTypeDefXsd.String);
                     outputSubmodelElement = newRange.ConvertFromV20(sourceRange);
                 }
                 else if (sourceSubmodelElement is AdminShellV20.File sourceFile)
                 {
-                    var newFile = new File("");
+                    var newFile = new File(contentType: "");
                     outputSubmodelElement = newFile.ConvertFromV20(sourceFile);
                 }
                 else if (sourceSubmodelElement is AdminShellV20.Blob blob)
                 {
-                    var newBlob = new Blob("");
+                    var newBlob = new Blob(contentType: "");
                     outputSubmodelElement = newBlob.ConvertFromV20(blob);
                 }
                 else if (sourceSubmodelElement is AdminShellV20.ReferenceElement sourceReferenceElement)
@@ -449,7 +449,7 @@ namespace Extensions
                 {
                     var newFirst = ExtensionsUtil.ConvertReferenceFromV20(sourceAnnotedRelationshipElement.first, ReferenceTypes.ModelReference);
                     var newSecond = ExtensionsUtil.ConvertReferenceFromV20(sourceAnnotedRelationshipElement.second, ReferenceTypes.ModelReference);
-                    var newAnnotedRelElement = new AnnotatedRelationshipElement(newFirst, newSecond);
+                    var newAnnotedRelElement = new AnnotatedRelationshipElement(first: newFirst, second: newSecond);
                     outputSubmodelElement = newAnnotedRelElement.ConvertAnnotationsFromV20(sourceAnnotedRelationshipElement);
                 }
                 else if (sourceSubmodelElement is AdminShellV20.RelationshipElement sourceRelationshipElement)
@@ -465,7 +465,7 @@ namespace Extensions
                         newSecond = ExtensionsUtil.ConvertReferenceFromV20(sourceRelationshipElement.second, ReferenceTypes.ModelReference);
 
                     }                    
-                    outputSubmodelElement = new RelationshipElement(newFirst, newSecond);
+                    outputSubmodelElement = new RelationshipElement(first: newFirst, second: newSecond);
                 }
                 else if (sourceSubmodelElement is AdminShellV20.BasicEvent sourceBasicEvent)
                 {
@@ -477,7 +477,7 @@ namespace Extensions
                 else if (sourceSubmodelElement is AdminShellV20.Entity sourceEntity)
                 {
                     var entityType = Stringification.EntityTypeFromString(sourceEntity.entityType);
-                    var newEntity = new Entity(entityType ?? EntityType.CoManagedEntity);
+                    var newEntity = new Entity(entityType: entityType ?? EntityType.CoManagedEntity);
                     outputSubmodelElement = newEntity.ConvertFromV20(sourceEntity);
                 }
                 else if (sourceSubmodelElement is AdminShellV20.Operation sourceOperation)

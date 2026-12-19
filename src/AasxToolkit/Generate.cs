@@ -14,7 +14,8 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Environment = AasCore.Aas3_1.Environment;
+using Environment = AasCore.Aas3_2.Environment;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxToolkit
 {
@@ -282,7 +283,7 @@ namespace AasxToolkit
                 sub1.Add(propGroup);
 
                 // FILE
-                var propFile = new AasCore.Aas3_1.File("", idShort: "File", category: "PARAMETER", semanticId: cdFile.GetCdReference());
+                var propFile = new AasCore.Aas3_2.File(contentType: "", idShort: "File", category: "PARAMETER", semanticId: cdFile.GetCdReference());
                 propGroup.Add(propFile);
                 propFile.ContentType = AdminShellPackageFileBasedEnv.GuessMimeType(fr.fn);
                 propFile.Value = "" + fr.targetdir.Trim() + Path.GetFileName(fr.fn);
@@ -483,7 +484,7 @@ namespace AasxToolkit
                         {
                             // physical file
                             cd = preDefs.CD_VDI2770_DigitalFile;
-                            var file = new AasCore.Aas3_1.File("", idShort: cd.GetDefaultPreferredName(), category: "CONSTANT", semanticId: cd.GetReference());
+                            var file = new Aas.File(contentType: "", idShort: cd.GetDefaultPreferredName(), category: "CONSTANT", semanticId: cd.GetReference());
                             {
                                 p1.Add(file);
                                 file.ContentType = AdminShellPackageFileBasedEnv.GuessMimeType(fn);
@@ -494,7 +495,7 @@ namespace AasxToolkit
                         {
                             // URL
                             cd = preDefs.CD_VDI2770_DigitalFile;
-                            var file = new AasCore.Aas3_1.File("", idShort: cd.GetDefaultPreferredName(), category: "CONSTANT", semanticId: cd.GetReference());
+                            var file = new Aas.File(contentType: "", idShort: cd.GetDefaultPreferredName(), category: "CONSTANT", semanticId: cd.GetReference());
                             {
                                 p1.Add(file);
                                 file.ContentType = AdminShellPackageFileBasedEnv.GuessMimeType(url);
@@ -748,7 +749,7 @@ namespace AasxToolkit
 
                 //var p = Range.CreateNew(cd.GetDefaultPreferredName(), "PARAMETER",
                 //            Key.GetFromRef(cd.GetReference()));
-                var p = new AasCore.Aas3_1.Range(DataTypeDefXsd.String, idShort: cd.GetDefaultPreferredName(), category: "PARAMETER", semanticId: cd.GetReference());
+                var p = new Aas.Range(DataTypeDefXsd.String, idShort: cd.GetDefaultPreferredName(), category: "PARAMETER", semanticId: cd.GetReference());
                 sub1.Add(p);
                 p.Min = "11.5";
                 p.Max = "13.8";
@@ -777,7 +778,10 @@ namespace AasxToolkit
                 //var ar = AnnotatedRelationshipElement.CreateNew(
                 //    cd.GetDefaultPreferredName(), "PARAMETER",
                 //    Key.GetFromRef(cd.GetReference()));
-                var ar = new AnnotatedRelationshipElement(sme1.GetModelReference(), sme2.GetModelReference(), idShort: cd.GetDefaultPreferredName(), category: "PARAMETER", semanticId: cd.GetReference());
+                var ar = new AnnotatedRelationshipElement(
+                    first: sme1.GetModelReference(),
+                    second: sme2.GetModelReference(),
+                    idShort: cd.GetDefaultPreferredName(), category: "PARAMETER", semanticId: cd.GetReference());
                 sub1.Add(ar);
 
                 ar.Annotations = new List<IDataElement>();
@@ -886,7 +890,7 @@ namespace AasxToolkit
             // ENTITIES
 
             var ps001 = new Entity(
-                EntityType.CoManagedEntity, idShort: "PowerSource001");
+                entityType: EntityType.CoManagedEntity, idShort: "PowerSource001");
             sub1.Add(ps001);
             var ps001_1 = new Property(DataTypeDefXsd.String, idShort: "1", category: "CONSTANT", semanticId: cdContact1.GetCdReference());
             var ps001_2 = new Property(DataTypeDefXsd.String, idShort: "2", category: "CONSTANT", semanticId: cdContact2.GetCdReference());
@@ -898,7 +902,7 @@ namespace AasxToolkit
             ps001.Statements.Add(ps001_2);
 
             var sw001 = new Entity(
-                EntityType.CoManagedEntity, idShort: "Switch001");
+                entityType: EntityType.CoManagedEntity, idShort: "Switch001");
             sub1.Add(sw001);
             var sw001_1 = new Property(DataTypeDefXsd.String, idShort: "1", category: "CONSTANT", semanticId: cdContact1.GetCdReference());
             var sw001_2 = new Property(DataTypeDefXsd.String, idShort: "2", category: "CONSTANT", semanticId: cdContact2.GetCdReference());
@@ -911,7 +915,7 @@ namespace AasxToolkit
 
             //TODO (jtikekar, 0000-00-00): keyType should be AssetInformation
             var la001 = new Entity(
-                EntityType.SelfManagedEntity, idShort: "Lamp001", globalAssetId: "example.com/assets/23224234234232342343234");
+                entityType: EntityType.SelfManagedEntity, idShort: "Lamp001", globalAssetId: "example.com/assets/23224234234232342343234");
             sub1.Add(la001);
             var la001_1 = new Property(DataTypeDefXsd.String, idShort: "1", category: "CONSTANT", semanticId: cdContact1.GetCdReference());
             var la001_2 = new Property(DataTypeDefXsd.String, idShort: "2", category: "CONSTANT", semanticId: cdContact2.GetCdReference());
@@ -928,9 +932,9 @@ namespace AasxToolkit
             smec1.Value = new List<ISubmodelElement>();
             sub1.Add(smec1);
 
-            smec1.Value.Add(new RelationshipElement(ps001_1.GetModelReference(), sw001_1.GetModelReference(), idShort: "w001", semanticId: cdRelElCon.GetCdReference()));
-            smec1.Value.Add(new RelationshipElement(sw001_2.GetModelReference(), la001_1.GetModelReference(), idShort: "w002", semanticId: cdRelElCon.GetCdReference()));
-            smec1.Value.Add(new RelationshipElement(la001_2.GetModelReference(), ps001_2.GetModelReference(), idShort: "w003", semanticId: cdRelElCon.GetCdReference()));
+            smec1.Value.Add(new RelationshipElement(first: ps001_1.GetModelReference(), second: sw001_1.GetModelReference(), idShort: "w001", semanticId: cdRelElCon.GetCdReference()));
+            smec1.Value.Add(new RelationshipElement(first: sw001_2.GetModelReference(), second: la001_1.GetModelReference(), idShort: "w002", semanticId: cdRelElCon.GetCdReference()));
+            smec1.Value.Add(new RelationshipElement(first: la001_2.GetModelReference(), second: ps001_2.GetModelReference(), idShort: "w003", semanticId: cdRelElCon.GetCdReference()));
 
             // Nice
             return sub1;
@@ -968,23 +972,23 @@ namespace AasxToolkit
             // ENTITIES
 
             var axisGroup = new Entity(
-                EntityType.CoManagedEntity, idShort: "AxisGroup001");
+                entityType: EntityType.CoManagedEntity, idShort: "AxisGroup001");
             sub1.Add(axisGroup);
 
             var motor = new Entity(
-                EntityType.CoManagedEntity, idShort: "Motor002");
+                entityType: EntityType.CoManagedEntity, idShort: "Motor002");
             sub1.Add(motor);
 
             var encoder = new Entity(
-                EntityType.CoManagedEntity, idShort: "Encoder003");
+                entityType: EntityType.CoManagedEntity, idShort: "Encoder003");
             sub1.Add(encoder);
 
             var gearbox = new Entity(
-                EntityType.CoManagedEntity, idShort: "Gearbox003");
+                entityType: EntityType.CoManagedEntity, idShort: "Gearbox003");
             sub1.Add(gearbox);
 
             var amp = new Entity(
-                EntityType.CoManagedEntity, idShort: "ServoAmplifier004");
+                entityType: EntityType.CoManagedEntity, idShort: "ServoAmplifier004");
             sub1.Add(amp);
 
             // RELATIONS
@@ -994,10 +998,10 @@ namespace AasxToolkit
                 sub1.SubmodelElements = new List<ISubmodelElement>();
             }
 
-            sub1.SubmodelElements.Add(new RelationshipElement(axisGroup.GetModelReference(), motor.GetModelReference(), idShort: "rel001", semanticId: cdIsPartOf.GetCdReference()));
-            sub1.SubmodelElements.Add(new RelationshipElement(axisGroup.GetModelReference(), encoder.GetModelReference(), idShort: "rel002", semanticId: cdIsPartOf.GetCdReference()));
-            sub1.SubmodelElements.Add(new RelationshipElement(axisGroup.GetModelReference(), gearbox.GetModelReference(), idShort: "rel003", semanticId: cdIsPartOf.GetCdReference()));
-            sub1.SubmodelElements.Add(new RelationshipElement(axisGroup.GetModelReference(), amp.GetModelReference(), idShort: "rel004", semanticId: cdIsPartOf.GetCdReference()));
+            sub1.SubmodelElements.Add(new RelationshipElement(first: axisGroup.GetModelReference(), second: motor.GetModelReference(), idShort: "rel001", semanticId: cdIsPartOf.GetCdReference()));
+            sub1.SubmodelElements.Add(new RelationshipElement(first: axisGroup.GetModelReference(), second: encoder.GetModelReference(), idShort: "rel002", semanticId: cdIsPartOf.GetCdReference()));
+            sub1.SubmodelElements.Add(new RelationshipElement(first: axisGroup.GetModelReference(), second: gearbox.GetModelReference(), idShort: "rel003", semanticId: cdIsPartOf.GetCdReference()));
+            sub1.SubmodelElements.Add(new RelationshipElement(first: axisGroup.GetModelReference(), second: amp.GetModelReference(), idShort: "rel004", semanticId: cdIsPartOf.GetCdReference()));
 
             // Nice
             return sub1;

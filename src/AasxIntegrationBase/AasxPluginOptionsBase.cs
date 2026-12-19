@@ -15,9 +15,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
-using Aas = AasCore.Aas3_1;
-//TODO (jtikekar, 0000-00-00): remove
-using AAS = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 // ReSharper disable AssignNullToNotNullAttribute .. a bit unclear, why issues here
 
@@ -226,7 +224,7 @@ namespace AasxIntegrationBase
         /// This keyword is used by the plugin options to code allowed semantic ids for
         /// a Submodel sensitive plugin
         /// </summary>
-        public List<AAS.Key> AllowSubmodelSemanticId = new List<AAS.Key>();
+        public List<Aas.Key> AllowSubmodelSemanticId = new List<Aas.Key>();
 
         // Constructors
 
@@ -240,7 +238,7 @@ namespace AasxIntegrationBase
             if (src.AllowSubmodelSemanticId != null)
                 foreach (var assi in src.AllowSubmodelSemanticId)
                     AllowSubmodelSemanticId.Add(
-                        new AAS.Key(Aas.Stringification.KeyTypesFromString(assi?.type)
+                        new Aas.Key(Aas.Stringification.KeyTypesFromString(assi?.type)
                             ?? Aas.KeyTypes.GlobalReference, assi.value));
         }
 #endif

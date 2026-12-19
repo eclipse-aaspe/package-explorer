@@ -7,7 +7,6 @@ This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
 This source code may use other Open Source software components (see LICENSE.txt).
 */
 
-using AasCore.Aas3_1;
 using AasxIntegrationBase;
 using AasxIntegrationBase.AasForms;
 using AdminShellNS;
@@ -21,7 +20,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.Intrinsics.X86;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPredefinedConcepts
 {
@@ -825,7 +824,7 @@ namespace AasxPredefinedConcepts
                 using Extensions;
                 using System;
                 using System.Collections.Generic;
-                using Aas = AasCore.Aas3_1;");
+                using Aas = AasCore.Aas3_2;");
             snippets.WriteLine(head);
             snippets.WriteLine("");
 
@@ -982,7 +981,7 @@ namespace AasxPredefinedConcepts
             if (t.IsGenericType
                 && t.GetGenericTypeDefinition() == typeof(List<>)
                 && t.GenericTypeArguments.Count() > 0
-                && t.GenericTypeArguments[0].IsAssignableTo(typeof(IAbstractLangString))
+                && t.GenericTypeArguments[0].IsAssignableTo(typeof(Aas.IAbstractLangString))
                 && sme is Aas.IMultiLanguageProperty mlp
                 && mlp.Value != null)
             {
@@ -1141,7 +1140,7 @@ namespace AasxPredefinedConcepts
             if (t.IsGenericType
                 && t.GetGenericTypeDefinition() == typeof(List<>)
                 && t.GenericTypeArguments.Count() > 0
-                && t.GenericTypeArguments[0].IsAssignableTo(typeof(IAbstractLangString))
+                && t.GenericTypeArguments[0].IsAssignableTo(typeof(Aas.IAbstractLangString))
                 && sme is Aas.IMultiLanguageProperty mlp)
             {
                 /* TODO (MIHO, 2024-02-28): check if this case could happen:
@@ -1372,8 +1371,8 @@ namespace AasxPredefinedConcepts
                 : t.GetCustomAttribute<AasConceptAttribute>();
             if (attrCd == null)
                 return null;
-            var semId = new Aas.Reference(ReferenceTypes.ExternalReference,
-                        (new[] { new Aas.Key(KeyTypes.GlobalReference, attrCd.Cd) })
+            var semId = new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                        (new[] { new Aas.Key(Aas.KeyTypes.GlobalReference, attrCd.Cd) })
                         .Cast<Aas.IKey>().ToList());
 
             //
@@ -1387,7 +1386,7 @@ namespace AasxPredefinedConcepts
                 var prop = new Aas.Property(
                     idShort: nameIdShort,
                     semanticId: semId,
-                    valueType: DataTypeDefXsd.String,
+                    valueType: Aas.DataTypeDefXsd.String,
                     value: "" + System.Convert.ToString(obj, CultureInfo.InvariantCulture));
                 return prop;
             }
@@ -1399,7 +1398,7 @@ namespace AasxPredefinedConcepts
             if (t.IsGenericType
                 && t.GetGenericTypeDefinition() == typeof(List<>)
                 && t.GenericTypeArguments.Count() > 0
-                && t.GenericTypeArguments[0].IsAssignableTo(typeof(IAbstractLangString)))
+                && t.GenericTypeArguments[0].IsAssignableTo(typeof(Aas.IAbstractLangString)))
             {
                 var mlp = new Aas.MultiLanguageProperty(
                     idShort: nameIdShort,
@@ -1420,8 +1419,8 @@ namespace AasxPredefinedConcepts
                 var sml = new Aas.SubmodelElementList(
                     idShort: nameIdShort,
                     semanticId: semId,
-                    typeValueListElement: AasSubmodelElements.SubmodelElementCollection,
-                    value: new List<ISubmodelElement>());
+                    typeValueListElement: Aas.AasSubmodelElements.SubmodelElementCollection,
+                    value: new List<Aas.ISubmodelElement>());
 
                 // can cast to IEnumerable
                 var ie = obj as IEnumerable;
@@ -1512,7 +1511,7 @@ namespace AasxPredefinedConcepts
                     var smc = new Aas.SubmodelElementCollection(
                         idShort: nameIdShort,
                         semanticId: semId,
-                        value: new List<ISubmodelElement>());
+                        value: new List<Aas.ISubmodelElement>());
 
                     // identify fields of the obj
                     l = t.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
