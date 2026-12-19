@@ -7,7 +7,6 @@ This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
 This source code may use other Open Source software components (see LICENSE.txt).
 */
 
-using AasCore.Aas3_1;
 using AasxIntegrationBase;
 using AasxIntegrationBase.AdminShellEvents;
 using AasxPackageLogic;
@@ -1969,7 +1968,7 @@ namespace AasxPackageExplorer
             if (workRef?.IsValid() == true)
             {
                 // search for AAS?
-                if (workRef.Count() >= 1 && workRef.Keys[0].Type == KeyTypes.AssetAdministrationShell)
+                if (workRef.Count() >= 1 && workRef.Keys[0].Type == Aas.KeyTypes.AssetAdministrationShell)
                 {
                     // want to search for an AAS
                     record.SetQueryChoices(ConnectExtendedRecord.QueryChoice.SingleAas);
@@ -1982,7 +1981,7 @@ namespace AasxPackageExplorer
                 }
 
                 // search for Asset?
-                if (workRef.Count() >= 1 && workRef.Keys[0].Type == KeyTypes.GlobalReference)
+                if (workRef.Count() >= 1 && workRef.Keys[0].Type == Aas.KeyTypes.GlobalReference)
                 {
                     // want to search for an Asset?
                     record.SetQueryChoices(ConnectExtendedRecord.QueryChoice.AasByAssetLink);
@@ -1995,8 +1994,8 @@ namespace AasxPackageExplorer
                 }
 
                 // search for Submodel?
-                if (workRef.Count() >= 1 && (workRef.Keys[0].Type == KeyTypes.GlobalReference
-                                          || workRef.Keys[0].Type == KeyTypes.Submodel))
+                if (workRef.Count() >= 1 && (workRef.Keys[0].Type == Aas.KeyTypes.GlobalReference
+                                          || workRef.Keys[0].Type == Aas.KeyTypes.Submodel))
                 {
                     record.SetQueryChoices(ConnectExtendedRecord.QueryChoice.SingleSM);
                     record.SmId = workRef.Keys[0].Value;
@@ -2008,8 +2007,8 @@ namespace AasxPackageExplorer
                 }
 
                 // search for CD?
-                if (workRef.Count() >= 1 && (workRef.Keys[0].Type == KeyTypes.GlobalReference
-                                          || workRef.Keys[0].Type == KeyTypes.ConceptDescription))
+                if (workRef.Count() >= 1 && (workRef.Keys[0].Type == Aas.KeyTypes.GlobalReference
+                                          || workRef.Keys[0].Type == Aas.KeyTypes.ConceptDescription))
                 {
                     // want to search for an CD?
                     record.SetQueryChoices(ConnectExtendedRecord.QueryChoice.SingleCD);
@@ -2739,7 +2738,7 @@ namespace AasxPackageExplorer
                         //observableSemanticId: (observable as IGetSemanticId)?.GetSemanticId());
                         // dead-csharp on
                         // TODO (jtikekar, 0000-00-00): IDiaryData support
-                        observableSemanticId: (observable as IHasSemantics)?.SemanticId);
+                        observableSemanticId: (observable as Aas.IHasSemantics)?.SemanticId);
 
                     if (plStruct.Changes.Count >= 1)
                         ev.PayloadItems.Add(plStruct);
