@@ -16,7 +16,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPackageExplorer
 {

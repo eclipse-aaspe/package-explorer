@@ -20,7 +20,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Web;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 // ReSharper disable UnassignedField.Global
 

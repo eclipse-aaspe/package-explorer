@@ -30,7 +30,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPackageExplorer
 {   

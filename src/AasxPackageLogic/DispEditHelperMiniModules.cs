@@ -21,7 +21,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using Samm = AasCore.Samm2_2_0;
 
 namespace AasxPackageLogic
@@ -2217,8 +2217,7 @@ namespace AasxPackageLogic
                                 includeValues: includes,
                                 excludeValues: new[] {
                                     Aas.AasSubmodelElements.DataElement,
-                                    Aas.AasSubmodelElements.EventElement,
-                                    Aas.AasSubmodelElements.ContainerElement
+                                    Aas.AasSubmodelElements.EventElement
                                 } );
                         }
 

@@ -21,7 +21,7 @@ using System.Linq;
 using System.Runtime.Intrinsics.X86;
 using System.Runtime.Serialization;
 using System.Windows;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using Samm = AasCore.Samm2_2_0;
 
 // ReSharper disable VirtualMemberCallInConstructor

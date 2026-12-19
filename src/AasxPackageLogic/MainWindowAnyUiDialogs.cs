@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2022 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -27,7 +27,7 @@ using System.Security.Cryptography.Pkcs;
 using System.Text;
 using System.Threading.Tasks;
 using static AasxPackageLogic.PackageCentral.PackageContainerHttpRepoSubset;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 // ReSharper disable MethodHasAsyncOverload
 

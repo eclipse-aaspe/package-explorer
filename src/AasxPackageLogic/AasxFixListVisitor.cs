@@ -2151,6 +2151,536 @@ namespace AasxPackageLogic
             return that;
         }
 
+        public override IClass TransformLangStringUom(ILangStringUom that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDefinitionTypeUom(IDefinitionTypeUom that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDataSpecificationUom(IDataSpecificationUom that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAssetAdministrationShellDescriptor(IAssetAdministrationShellDescriptor that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformSubmodelDescriptor(ISubmodelDescriptor that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformEndpoint(IEndpoint that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformProtocolInformation(IProtocolInformation that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformSecurityAttributeObject(ISecurityAttributeObject that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAssetLink(IAssetLink that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformServiceDescription(IServiceDescription that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAssetAdministrationShellRecentChange(IAssetAdministrationShellRecentChange that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformConceptDescriptionRecentChange(IConceptDescriptionRecentChange that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformSubmodelRecentChange(ISubmodelRecentChange that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformResult(IResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformMessage(IMessage that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationRequest(IOperationRequest that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationRequestAsync(IOperationRequestAsync that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationRequestValueOnly(IOperationRequestValueOnly that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationRequestAsyncValueOnly(IOperationRequestAsyncValueOnly that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformBaseOperationResult(IBaseOperationResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationResult(IOperationResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationResultValueOnly(IOperationResultValueOnly that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationHandle(IOperationHandle that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformPagedResult(IPagedResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformPagingMetadata(IPagingMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformPackageDescription(IPackageDescription that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformPropertyMetadata(IPropertyMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformRangeMetadata(IRangeMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformBlobMetadata(IBlobMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformFileMetadata(IFileMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformMultiLanguagePropertyMetadata(IMultiLanguagePropertyMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformReferenceElementMetadata(IReferenceElementMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformRelationshipElementMetadata(IRelationshipElementMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAnnotatedRelationshipElementMetadata(IAnnotatedRelationshipElementMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformEntityMetadata(IEntityMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformCapabilityMetadata(ICapabilityMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOperationMetadata(IOperationMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformSubmodelElementCollectionMetadata(ISubmodelElementCollectionMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformBasicEventElementMetadata(IBasicEventElementMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformSubmodelElementListMetadata(ISubmodelElementListMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformSubmodelMetadata(ISubmodelMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAssetAdministrationShellMetadata(IAssetAdministrationShellMetadata that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformReferenceElementValue(IReferenceElementValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformBlobValue(IBlobValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformFileValue(IFileValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformRangeValue(IRangeValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformRelationshipElementValue(IRelationshipElementValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformBasicEventElementValue(IBasicEventElementValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAnnotatedRelationshipElementValue(IAnnotatedRelationshipElementValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformEntityValue(IEntityValue that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetAssetAdministrationShellsResult(IGetAssetAdministrationShellsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetAssetAdministrationShellsMetadataResult(IGetAssetAdministrationShellsMetadataResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetAllAssetAdministrationShellsRecentChangesResult(IGetAllAssetAdministrationShellsRecentChangesResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetAssetAdministrationShellDescriptorsResult(IGetAssetAdministrationShellDescriptorsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetConceptDescriptionsResult(IGetConceptDescriptionsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetAllConceptDescriptionsRecentChangesResult(IGetAllConceptDescriptionsRecentChangesResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetPackageDescriptionsResult(IGetPackageDescriptionsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetPathItemsResult(IGetPathItemsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetReferencesResult(IGetReferencesResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetSubmodelDescriptorsResult(IGetSubmodelDescriptorsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetSubmodelElementsMetadataResult(IGetSubmodelElementsMetadataResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetSubmodelElementsResult(IGetSubmodelElementsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetSubmodelElementsValueResult(IGetSubmodelElementsValueResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetAllSubmodelsRecentChangesResult(IGetAllSubmodelsRecentChangesResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetSubmodelsMetadataResult(IGetSubmodelsMetadataResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetSubmodelsResult(IGetSubmodelsResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGetSubmodelsValueResult(IGetSubmodelsValueResult that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformClaimAttribute(IClaimAttribute that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGlobalAttribute(IGlobalAttribute that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformReferenceAttribute(IReferenceAttribute that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDateTimeAttributeItem(IDateTimeAttributeItem that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformFieldOperand(IFieldOperand that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformStringLiteral(IStringLiteral that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAttributeOperand(IAttributeOperand that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformNumberLiteral(INumberLiteral that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformHexLiteral(IHexLiteral that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDateTimeLiteral(IDateTimeLiteral that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformTimeLiteral(ITimeLiteral that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformBooleanLiteral(IBooleanLiteral that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformStringCast(IStringCast that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformNumberCast(INumberCast that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformHexCast(IHexCast that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformBooleanCast(IBooleanCast that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDateTimeCast(IDateTimeCast that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformTimeCast(ITimeCast that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDayOfWeek(IDayOfWeek that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDayOfMonth(IDayOfMonth that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformMonth(IMonth that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformYear(IYear that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformDateTimeAttributeOperand(IDateTimeAttributeOperand that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformEqualComparison(IEqualComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformNotEqualComparison(INotEqualComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGreaterThanComparison(IGreaterThanComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformGreaterThanOrEqualComparison(IGreaterThanOrEqualComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformLessThanComparison(ILessThanComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformLessThanOrEqualComparison(ILessThanOrEqualComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformContainsComparison(IContainsComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformStartsWithComparison(IStartsWithComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformEndsWithComparison(IEndsWithComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformRegexComparison(IRegexComparison that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformMatchClause(IMatchClause that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformAndExpression(IAndExpression that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformOrExpression(IOrExpression that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformNotExpression(INotExpression that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformQueryFilter(IQueryFilter that)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override IClass TransformQuery(IQuery that)
+        {
+            throw new NotImplementedException();
+        }
+
         #endregion
 
     }

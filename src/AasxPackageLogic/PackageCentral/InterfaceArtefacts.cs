@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -20,7 +20,7 @@ using AasxOpenIdClient;
 using AdminShellNS;
 using IO.Swagger.Model;
 using Newtonsoft.Json;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using Extensions;
 
 namespace AasxPackageLogic.PackageCentral

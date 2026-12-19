@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2021-2022 Otto-von-Guericke-Universität Magdeburg, Lehrstuhl Integrierte Automation
 harish.pakala@ovgu.de, Author: Harish Kumar Pakala
 
@@ -11,7 +11,7 @@ using Extensions;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPackageExplorer
 {

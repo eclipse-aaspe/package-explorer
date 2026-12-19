@@ -39,7 +39,7 @@ using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using static AasxPackageLogic.PackageCentral.PackageContainerHttpRepoSubset;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using ExhaustiveMatch = ExhaustiveMatching.ExhaustiveMatch;
 
 namespace AasxPackageExplorer

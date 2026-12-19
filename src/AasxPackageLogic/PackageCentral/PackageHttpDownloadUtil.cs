@@ -22,7 +22,7 @@ using AasxOpenIdClient;
 using AdminShellNS;
 using Namotion.Reflection;
 using Newtonsoft.Json;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPackageLogic.PackageCentral
 {

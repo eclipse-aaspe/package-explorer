@@ -19,7 +19,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPackageExplorer
 {
@@ -183,7 +183,7 @@ namespace AasxPackageExplorer
                 worker.DoWork += (sender, args) =>
                 {
                     SetProgressBar.Invoke(0.0, "Searching");
-                    Log.Singleton.Info("Searching for »{0}«", TheSearchOptions.FindText);
+                    Log.Singleton.Info("Searching for Â»{0}Â«", TheSearchOptions.FindText);
                     progressCount = 0;
                     TheSearchOptions.CompileOptions();
                     foreach (var sm in TheAasEnv.AllSubmodels())
@@ -437,7 +437,7 @@ namespace AasxPackageExplorer
                     var fwd = sender == ButtonToolsReplaceForward;
 
                     DoReplace(sri, TheSearchOptions.ReplaceText);
-                    Log.Singleton.Info("In {0}, replaced »{1}« with »{2}« and {3}.",
+                    Log.Singleton.Info("In {0}, replaced Â»{1}Â« with Â»{2}Â« and {3}.",
                         sri?.ToString(),
                         TheSearchOptions.FindText, TheSearchOptions.ReplaceText,
                         (fwd) ? "forwarding" : "staying");
@@ -485,7 +485,7 @@ namespace AasxPackageExplorer
                         foreach (var sri in TheSearchResults.foundResults)
                         {
                             AasxSearchUtil.ReplaceInSearchableNew(TheSearchOptions, sri, rt);
-                            Log.Singleton.Info("In {0}, replaced (all) »{1}« with »{2}«.",
+                            Log.Singleton.Info("In {0}, replaced (all) Â»{1}Â« with Â»{2}Â«.",
                                 sri?.ToString(),
                                 TheSearchOptions.FindText, rt);
 
@@ -499,7 +499,7 @@ namespace AasxPackageExplorer
                     }
 
                     // finally
-                    Log.Singleton.Info("Replaced {0} occurences of »{1}« with »{2}«.",
+                    Log.Singleton.Info("Replaced {0} occurences of Â»{1}Â« with Â»{2}Â«.",
                         "" + replacements, TheSearchOptions.FindText, rt);
                     if (foundSri != null)
                         ResultSelected(foundSri);

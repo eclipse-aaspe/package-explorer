@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 
 
 This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
@@ -193,7 +193,7 @@ namespace AasxPackageLogic.PackageCentral.AasxFileServerInterface
             }
         }
 
-        internal List<PackageDescription> GetAllAASXPackageIds()
+        internal List<Models.PackageDescription> GetAllAASXPackageIds()
         {
             var response = _httpClient.GetAsync("packages").Result;
             response.EnsureSuccessStatusCode();

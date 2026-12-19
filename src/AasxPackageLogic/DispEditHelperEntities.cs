@@ -22,7 +22,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static AasxPackageLogic.PackageCentral.PackageContainerHttpRepoSubset;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPackageLogic
 {
@@ -3970,8 +3970,7 @@ namespace AasxPackageLogic
                                             excludeValues: new[] {
                                                 Aas.AasSubmodelElements.DataElement,
                                                 Aas.AasSubmodelElements.EventElement,
-                                                Aas.AasSubmodelElements.Operation,
-                                                Aas.AasSubmodelElements.ContainerElement
+                                                Aas.AasSubmodelElements.Operation
                                             });
 
                                     // ok?
@@ -4617,8 +4616,7 @@ namespace AasxPackageLogic
                                         excludeValues: new[] {
                                             Aas.AasSubmodelElements.DataElement,
                                             Aas.AasSubmodelElements.EventElement,
-                                            Aas.AasSubmodelElements.Operation,
-                                            Aas.AasSubmodelElements.ContainerElement
+                                            Aas.AasSubmodelElements.Operation
                                         });
 
                                 // ok?

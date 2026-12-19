@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -10,7 +10,7 @@ This source code may use other Open Source software components (see LICENSE.txt)
 using AasxIntegrationBase;
 using AdminShellNS;
 using AdminShellNS.DiaryData;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using Extensions;
 using System;
 using System.IO;
@@ -50,13 +50,13 @@ namespace AasxPackageLogic.PackageCentral
     /// <summary>
     /// Test
     /// </summary>
-    public class OnDemandList<T,V> : IList<T> 
+    public class OnDemandList<T,V> : List<T> 
         where V : OnDemandSideInfoBase 
         where T : Aas.IIdentifiable
     {
         protected List<OnDemandListItem<T>> _items = new List<OnDemandListItem<T>>();
 
-        public T this[int index] { 
+        public new T this[int index] { 
             get => _items[index].Data; 
             set {
                 _items[index] = new OnDemandListItem<T>() { Data = value };
@@ -71,11 +71,9 @@ namespace AasxPackageLogic.PackageCentral
             _items[index].Data = value;
         }
 
-        int ICollection<T>.Count => _items.Count;
+        public new int Count => _items.Count;
 
-        bool ICollection<T>.IsReadOnly => false;
-
-        void ICollection<T>.Add(T item)
+        public new void Add(T item)
         {
             _items.Add(new OnDemandListItem<T>() { Data = item });
         }
@@ -95,12 +93,12 @@ namespace AasxPackageLogic.PackageCentral
             return true;
         }
 
-        void ICollection<T>.Clear()
+        public new void Clear()
         {
             _items.Clear();
         }
 
-        bool ICollection<T>.Contains(T item)
+        public new bool Contains(T item)
         {
             foreach (var x in _items)
                 if ((object) x.Data == (object) item)
@@ -108,25 +106,19 @@ namespace AasxPackageLogic.PackageCentral
             return false;
         }
 
-        void ICollection<T>.CopyTo(T[] array, int arrayIndex)
+        public new void CopyTo(T[] array, int arrayIndex)
         {
             for (int i = 0; i < _items.Count; i++)
                 array[arrayIndex + i] = _items[i].Data.Copy();
         }
 
-        IEnumerator<T> IEnumerable<T>.GetEnumerator()
+        public new IEnumerator<T> GetEnumerator()
         {
             foreach (var it in _items)
                 yield return it.Data;
         }
 
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            foreach (var it in _items)
-                yield return it.Data;
-        }
-
-        int IList<T>.IndexOf(T item)
+        public new int IndexOf(T item)
         {
             for (int i = 0; i < _items.Count; i++)
                 if ((object)item == (object)_items[i].Data)
@@ -152,12 +144,12 @@ namespace AasxPackageLogic.PackageCentral
             return -1;
         }
 
-        void IList<T>.Insert(int index, T item)
+        public new void Insert(int index, T item)
         {
             _items.Insert(index, new OnDemandListItem<T>() { Data = item });
         }
 
-        bool ICollection<T>.Remove(T item)
+        public new bool Remove(T item)
         {
             for (int i = 0; i < _items.Count; i++)
                 if ((object)item == (object)_items[i].Data)
@@ -168,7 +160,7 @@ namespace AasxPackageLogic.PackageCentral
             return false;
         }
 
-        void IList<T>.RemoveAt(int index)
+        public new void RemoveAt(int index)
         {
             _items.RemoveAt(index);
         }

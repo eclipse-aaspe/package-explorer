@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -21,7 +21,7 @@ using AdminShellNS;
 using AnyUi;
 using static AasxPackageLogic.DispEditHelperBasics;
 using static AnyUi.AnyUiDisplayContextWpf;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPackageExplorer
 {

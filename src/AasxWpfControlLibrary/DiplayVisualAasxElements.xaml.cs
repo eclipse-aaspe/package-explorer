@@ -22,7 +22,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Shapes;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using Key = System.Windows.Input.Key;
 
 namespace AasxPackageExplorer

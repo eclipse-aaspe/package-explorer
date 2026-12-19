@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -30,7 +30,7 @@ using System.Windows;
 using System.Xaml;
 using static AasxPackageLogic.AasSmtQualifiers;
 using static AasxPackageLogic.DispEditHelperMiniModules;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using Samm = AasCore.Samm2_2_0;
 
 

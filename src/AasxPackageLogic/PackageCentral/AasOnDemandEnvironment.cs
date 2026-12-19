@@ -163,17 +163,17 @@ namespace AasxPackageLogic.PackageCentral
         /// <summary>
         /// Asset administration shell
         /// </summary>
-        public IList<IAssetAdministrationShell> AssetAdministrationShells { get; set; }
+        public List<IAssetAdministrationShell> AssetAdministrationShells { get; set; }
 
         /// <summary>
         /// Submodel
         /// </summary>
-        public IList<ISubmodel> Submodels { get; set; }
+        public List<ISubmodel> Submodels { get; set; }
 
         /// <summary>
         /// Concept description
         /// </summary>
-        public IList<IConceptDescription> ConceptDescriptions { get; set; }
+        public List<IConceptDescription> ConceptDescriptions { get; set; }
 
         /// <summary>
         /// Iterate over AssetAdministrationShells, if set, and otherwise return an empty enumerable.
@@ -328,9 +328,9 @@ namespace AasxPackageLogic.PackageCentral
         }
 
         public AasOnDemandEnvironment(
-            IList<IAssetAdministrationShell> assetAdministrationShells = null,
-            IList<ISubmodel> submodels = null,
-            IList<IConceptDescription> conceptDescriptions = null)
+            List<IAssetAdministrationShell> assetAdministrationShells = null,
+            List<ISubmodel> submodels = null,
+            List<IConceptDescription> conceptDescriptions = null)
         {
             AssetAdministrationShells = assetAdministrationShells;
             Submodels = submodels;
