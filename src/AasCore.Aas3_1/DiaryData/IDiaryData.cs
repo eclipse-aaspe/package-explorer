@@ -1,4 +1,4 @@
-﻿/********************************************************************************
+/********************************************************************************
 * Copyright (c) {2019 - 2024} Contributors to the Eclipse Foundation
 *
 * See the NOTICE file(s) distributed with this work for additional
@@ -17,7 +17,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AdminShellNS.DiaryData
+namespace AdminShellNS.Aas3_1.DiaryData
 {
     public interface IDiaryData
     {

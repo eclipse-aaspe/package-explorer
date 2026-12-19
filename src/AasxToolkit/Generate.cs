@@ -68,18 +68,26 @@ namespace AasxToolkit
                 else
                 {
                     Log.WriteLine(2, "Using built-in default preferences ..");
+//                    var init = @"
+//{ 'filerecs' : [ 
+//    { 'fn' : 'data\\MotorI40.JPG',                          'submodel' : 'thumb',   'targetdir' : '/',                      'args' : [ ] },
+//    { 'fn' : 'data\\USB_Hexagon.stp',                       'submodel' : 'cad',     'targetdir' : '/aasx/cad/',             'args' : [ '0173-1#02-ZBQ121#003' ] },
+//    { 'fn' : 'data\\USB_Hexagon.igs',                       'submodel' : 'cad',     'targetdir' : '/aasx/cad/',             'args' : [ '0173-1#02-ZBQ128#008' ] },
+//    { 'fn' : 'data\\praxis-projekte.jpg',                   'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-02', 'Drawings, plans',           '0173-1#02-ZWY722#001', 'Overview picture',                     '',     'V1.2'      ] },
+//    { 'fn' : 'data\\vws-im-detail-praesentation_DE.pdf',    'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-01', 'Technical specification',   '0173-1#02-ZWX723#001', 'VWSiD Präsentation',                   'de',   'V2.1.3' ] },
+//    { 'fn' : 'data\\vws-in-detail-presentation_EN.pdf',     'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-01', 'Technical specification',   '0173-1#02-ZWX723#001', 'AAS in details Presentation',          'en',   'V2.1.4' ] },
+//    { 'fn' : 'data\\Starter_VWSiD20_EN.pdf',                'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-01', 'Technical specification',   '0173-1#02-ZWX724#001', 'Starter kit AAS',                      'en',   'V1.0'   ] },
+//    { 'fn' : 'data\\sicherer-bezug-von-cae-daten_DE.pdf',   'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '03-04', 'Maintenance, Inspection',   '0173-1#02-ZWX725#001', 'Sicherer Bezug von CAE Daten',         'de',   'V3.2a'  ] },
+//    { 'fn' : 'data\\Secure-Retrieval-of-CAE-Data_EN.pdf',   'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '03-04', 'Maintenance, Inspection',   '0173-1#02-ZWX725#001', 'Secure retrieval of CAE data',         'en',   'V3.6b'  ] },
+//    { 'fn' : 'data\\verwaltungsschale-praxis-flyer_DE.pdf', 'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '03-02', 'Operation',                 '0173-1#02-ZWX727#001', 'VWS/ AAS in praxis',                   'de,en',   '1403a'  ] },
+//],  'webrecs' : [
+//    { 'url' : 'https://www.plattform-i40.de/PI40/Redaktion/EN/Downloads/Publikation/Details-of-the-AssetInformation-Administration-Shell-Part1.pdf?__blob=publicationFile&v=5',
+//                                                            'submodel' : 'docu',                                            'args' : [ '03-04', 'Maintenance, Inspection',   '0173-1#02-ZWX725#001', 'AAS in details V2.0 specification',    'en', '2013-05a'  ] },
+//    { 'url' : 'https://www.plattform-i40.de/PI40/Redaktion/EN/Downloads/Publikation/wg3-trilaterale-coop.pdf?__blob=publicationFile&v=4',
+//                                                            'submodel' : 'docu',                                            'args' : [ '03-04', 'Maintenance, Inspection',   '0173-1#02-ZWX725#001', 'Paris Declaration',                    'fr', '2013-05a'  ] },
+//] }";
                     var init = @"
-{ 'filerecs' : [
-    { 'fn' : 'data\\MotorI40.JPG',                          'submodel' : 'thumb',   'targetdir' : '/',                      'args' : [ ] },
-    { 'fn' : 'data\\USB_Hexagon.stp',                       'submodel' : 'cad',     'targetdir' : '/aasx/cad/',             'args' : [ '0173-1#02-ZBQ121#003' ] },
-    { 'fn' : 'data\\USB_Hexagon.igs',                       'submodel' : 'cad',     'targetdir' : '/aasx/cad/',             'args' : [ '0173-1#02-ZBQ128#008' ] },
-    { 'fn' : 'data\\praxis-projekte.jpg',                   'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-02', 'Drawings, plans',           '0173-1#02-ZWY722#001', 'Overview picture',                     '',     'V1.2'      ] },
-    { 'fn' : 'data\\vws-im-detail-praesentation_DE.pdf',    'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-01', 'Technical specification',   '0173-1#02-ZWX723#001', 'VWSiD Präsentation',                   'de',   'V2.1.3' ] },
-    { 'fn' : 'data\\vws-in-detail-presentation_EN.pdf',     'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-01', 'Technical specification',   '0173-1#02-ZWX723#001', 'AAS in details Presentation',          'en',   'V2.1.4' ] },
-    { 'fn' : 'data\\Starter_VWSiD20_EN.pdf',                'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '02-01', 'Technical specification',   '0173-1#02-ZWX724#001', 'Starter kit AAS',                      'en',   'V1.0'   ] },
-    { 'fn' : 'data\\sicherer-bezug-von-cae-daten_DE.pdf',   'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '03-04', 'Maintenance, Inspection',   '0173-1#02-ZWX725#001', 'Sicherer Bezug von CAE Daten',         'de',   'V3.2a'  ] },
-    { 'fn' : 'data\\Secure-Retrieval-of-CAE-Data_EN.pdf',   'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '03-04', 'Maintenance, Inspection',   '0173-1#02-ZWX725#001', 'Secure retrieval of CAE data',         'en',   'V3.6b'  ] },
-    { 'fn' : 'data\\verwaltungsschale-praxis-flyer_DE.pdf', 'submodel' : 'docu',    'targetdir' : '/aasx/documentation/',   'args' : [ '03-02', 'Operation',                 '0173-1#02-ZWX727#001', 'VWS/ AAS in praxis',                   'de,en',   '1403a'  ] },
+{ 'filerecs' : [ 
 ],  'webrecs' : [
     { 'url' : 'https://www.plattform-i40.de/PI40/Redaktion/EN/Downloads/Publikation/Details-of-the-AssetInformation-Administration-Shell-Part1.pdf?__blob=publicationFile&v=5',
                                                             'submodel' : 'docu',                                            'args' : [ '03-04', 'Maintenance, Inspection',   '0173-1#02-ZWX725#001', 'AAS in details V2.0 specification',    'en', '2013-05a'  ] },
@@ -423,6 +431,7 @@ namespace AasxToolkit
                         mlp = new MultiLanguageProperty(idShort: cd.GetDefaultPreferredName(), category: "CONSTANT", semanticId: cd.GetReference());
                         {
                             p1.Add(p);
+                            mlp.Value = new();
                             mlp.Value.Add(new LangStringTextType("en", "Summary for: " + args[3]));
                             mlp.Value.Add(new LangStringTextType("de", "Zusammenfassung von: " + args[3]));
                             mlp.Value.Add(new LangStringTextType("FR", "Résumé de: " + args[3]));
@@ -433,6 +442,7 @@ namespace AasxToolkit
                         mlp = new MultiLanguageProperty(idShort: cd.GetDefaultPreferredName(), category: "CONSTANT", semanticId: cd.GetReference());
                         {
                             p1.Add(mlp);
+                            mlp.Value = new();
                             mlp.Value.Add(new LangStringTextType("en", "Keywords for: " + args[3]));
                             mlp.Value.Add(new LangStringTextType("de", "Stichwörter für: " + args[3]));
                             mlp.Value.Add(new LangStringTextType("FR", "Repèrs par: " + args[3]));

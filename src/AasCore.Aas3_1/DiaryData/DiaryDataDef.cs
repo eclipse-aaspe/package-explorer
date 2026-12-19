@@ -1,4 +1,4 @@
-﻿/********************************************************************************
+/********************************************************************************
 * Copyright (c) {2019 - 2024} Contributors to the Eclipse Foundation
 *
 * See the NOTICE file(s) distributed with this work for additional
@@ -17,7 +17,7 @@ using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
-namespace AdminShellNS.DiaryData
+namespace AdminShellNS.Aas3_1.DiaryData
 {
     public class DiaryDataDef
     {

@@ -24,6 +24,7 @@ using FileMode = System.IO.FileMode;
 using InvalidOperationException = System.InvalidOperationException;
 using Path = System.IO.Path;
 using Aas = AasCore.Aas3_2;
+using System.Linq;
 
 namespace AasxToolkit
 {
@@ -101,6 +102,18 @@ namespace AasxToolkit
                                     "load a package (`load`) before you can save it.");
                                 return -1;
                             }
+
+                            foreach (var cd in package.AasEnv.ConceptDescriptions)
+                            {
+                                if (cd.EmbeddedDataSpecifications != null)
+                                    foreach (var eds in cd.EmbeddedDataSpecifications)
+                                        if (eds.DataSpecification == null)
+                                        {
+                                            eds.FixReferenceWrtContent();
+                                        }
+                            }
+
+                            List<Reporting.Error> errors = Verification.Verify(package.AasEnv).ToList();
 
                             Console.Out.WriteLine("Writing package {0} ..", save.Path);
 

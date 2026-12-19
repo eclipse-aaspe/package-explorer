@@ -175,6 +175,23 @@ namespace Extensions
             return environment;
         }
 
+        public static IEnvironment ConvertFromV31(this IEnvironment environment, AasCore.Aas3_1.IEnvironment sourceEnvironment)
+        {
+            // access
+            if (sourceEnvironment == null)
+                return environment;
+            // create new environment
+            if (environment == null)
+                environment = new AasCore.Aas3_2.Environment();
+
+            // As there are only few metamodel changes, that too backward compatible, following approach should be sufficient.
+            var env31_json = AasCore.Aas3_1.Jsonization.Serialize.ToJsonObject(sourceEnvironment);
+            environment = AasCore.Aas3_2.Jsonization.Deserialize.EnvironmentFrom(env31_json);
+
+            // ok
+            return environment;
+        }
+
 
 #if !DoNotUseAasxCompatibilityModels
 

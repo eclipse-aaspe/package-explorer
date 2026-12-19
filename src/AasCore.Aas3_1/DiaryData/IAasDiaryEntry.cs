@@ -1,4 +1,4 @@
-﻿/********************************************************************************
+/********************************************************************************
 * Copyright (c) {2019 - 2024} Contributors to the Eclipse Foundation
 *
 * See the NOTICE file(s) distributed with this work for additional
@@ -11,7 +11,7 @@
 * SPDX-License-Identifier: Apache-2.0
 ********************************************************************************/
 
-namespace AdminShellNS.DiaryData
+namespace AdminShellNS.Aas3_1.DiaryData
 {
     public interface IAasDiaryEntry
     {

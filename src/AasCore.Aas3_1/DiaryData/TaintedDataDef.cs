@@ -1,10 +1,10 @@
-﻿using AasCore.Aas3_1;
+using AasCore.Aas3_1;
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using System.Xml.Serialization;
 
-namespace AdminShellNS.DiaryData
+namespace AdminShellNS.Aas3_1.DiaryData
 {
     public class TaintedDataDef
     {
