@@ -21,7 +21,7 @@ using AasxIntegrationBase;
 using AasxIntegrationBase.AdminShellEvents;
 using AasxPredefinedConcepts;
 using AasxPredefinedConcepts.ConceptModel;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using ScottPlot;

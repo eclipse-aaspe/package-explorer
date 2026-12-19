@@ -13,7 +13,7 @@ using System.Linq;
 using AasxDictionaryImport.Model;
 using AasxDictionaryImport.Tests;
 using AdminShellNS;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using NUnit.Framework;
 using Extensions;
 

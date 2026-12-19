@@ -13,7 +13,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using AasxPredefinedConcepts;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using AdminShellNS.DiaryData;
 using Extensions;

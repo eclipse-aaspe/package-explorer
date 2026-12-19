@@ -19,7 +19,7 @@ using AasxPluginExportTable.TimeSeries;
 using AasxPluginExportTable.Uml;
 using AnyUi;
 using JetBrains.Annotations;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using static AnyUi.AnyUiDialogueDataSaveFile;

@@ -17,7 +17,7 @@ using System.Collections.Generic;
 using System.Linq;
 using VDS.RDF;
 using VDS.RDF.Parsing;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxBammRdfImExport
 {
@@ -53,7 +53,7 @@ namespace AasxBammRdfImExport
             List<string> properties_list = new List<string>();
             List<string> properties_true_list = new List<string>();
             List<string> property_set_list = new List<string>();
-            Aas.Entity entity = new Aas.Entity(Aas.EntityType.SelfManagedEntity);
+            Aas.Entity entity = new Aas.Entity(entityType: Aas.EntityType.SelfManagedEntity);
             Aas.SubmodelElementCollection set_property = new Aas.SubmodelElementCollection();
             Aas.SubmodelElementCollection et = new Aas.SubmodelElementCollection();
             Aas.SubmodelElementCollection entity_set = new Aas.SubmodelElementCollection();

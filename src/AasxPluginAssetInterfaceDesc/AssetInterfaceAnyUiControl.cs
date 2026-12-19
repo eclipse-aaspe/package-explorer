@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -25,7 +25,7 @@ using System.Net;
 using System.Reflection;
 using System.Windows.Shapes;
 using Workstation.ServiceModel.Ua;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPluginAssetInterfaceDescription
 {

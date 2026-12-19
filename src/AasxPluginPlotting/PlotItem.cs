@@ -26,7 +26,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using AasxIntegrationBase;
 using AasxIntegrationBase.AdminShellEvents;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using ScottPlot;

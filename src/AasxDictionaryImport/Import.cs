@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2020 SICK AG <info@sick.de>
 
 This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
@@ -15,7 +15,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxDictionaryImport
 {

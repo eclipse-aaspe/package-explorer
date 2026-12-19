@@ -14,7 +14,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using JetBrains.Annotations;
@@ -47,13 +47,20 @@ namespace AasxIntegrationBase // the namespace has to be: AasxIntegrationBase
             try
             {
                 // need special settings
-                var settings = AasxPluginOptionSerialization.GetDefaultJsonSettings(
+                JsonSerializerSettings settings = new();
+#if !DoNotUseAasxCompatibilityModels
+                settings = AasxPluginOptionSerialization.GetDefaultJsonSettings(
                     new[] { typeof(AasxPluginGenericForms.GenericFormOptions), typeof(AasForms.FormDescBase),
                     typeof(AasxCompatibilityModels.AasxPluginGenericForms.GenericFormOptionsV20),
                     typeof(AasxCompatibilityModels.AdminShellV20) });
+#else
+                settings = AasxPluginOptionSerialization.GetDefaultJsonSettings(
+                    new[] { typeof(AasxPluginGenericForms.GenericFormOptions), typeof(AasForms.FormDescBase) });
+#endif
 
                 // this plugin can read OLD options (using the meta-model V2.0.1)
                 var upgrades = new List<AasxPluginOptionsBase.UpgradeMapping>();
+#if !DoNotUseAasxCompatibilityModels
                 upgrades.Add(new AasxPluginOptionsBase.UpgradeMapping()
                 {
                     Info = "AAS2.0.1",
@@ -71,6 +78,7 @@ namespace AasxIntegrationBase // the namespace has to be: AasxIntegrationBase
                     UpgradeLambda = (old) => new AasxPluginGenericForms.GenericFormOptions(
                         old as AasxCompatibilityModels.AasxPluginGenericForms.GenericFormOptionsV20)
                 });
+#endif
 
                 // base options
                 var newOpt = AasxPluginOptionsBase.LoadDefaultOptionsFromAssemblyDir

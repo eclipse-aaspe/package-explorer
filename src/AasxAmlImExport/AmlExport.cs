@@ -620,7 +620,7 @@ namespace AasxAmlImExport
                             ExportListOfSme(matcher, internalLinksToCreate, ie, env, ent.Statements);
                             break;
 
-                        case AasCore.Aas3_1.Range rng:
+                        case Aas.Range rng:
                             // min
                             if (rng.Min != null)
                             {

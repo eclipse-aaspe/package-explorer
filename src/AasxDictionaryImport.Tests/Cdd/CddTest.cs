@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (c) 2020 SICK AG <info@sick.de>
  *
  * This software is licensed under the Apache License 2.0 (Apache-2.0).
@@ -10,7 +10,7 @@
 
 using System.IO;
 using AasxPackageLogic;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using NUnit.Framework;
 

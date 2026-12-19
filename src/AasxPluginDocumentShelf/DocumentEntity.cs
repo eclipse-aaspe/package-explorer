@@ -12,7 +12,7 @@ using System.Collections.Generic;
 using AasxIntegrationBase;
 using AasxIntegrationBaseGdi;
 using AasxPredefinedConcepts;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using AnyUi;
@@ -553,7 +553,7 @@ namespace AasxPluginDocumentShelf
 
                         ent.AddPreviewFile = (ent2, path2, contentType2) =>
                         {
-                            var fl2 = new Aas.File(contentType2,
+                            var fl2 = new Aas.File(contentType: contentType2,
                                 idShort: "PreviewFile",
                                 semanticId: defs11.CD_PreviewFile?.GetReference(),
                                 value: path2);
@@ -762,7 +762,7 @@ namespace AasxPluginDocumentShelf
                         var thisSmcVer = smcVer;
                         ent.AddPreviewFile = (ent2, path2, contentType2) =>
                         {
-                            var fl2 = new Aas.File(contentType2,
+                            var fl2 = new Aas.File(contentType: contentType2,
                                 idShort: "PreviewFile",
                                 semanticId: defs12.CD_PreviewFile?.GetReference(),
                                 value: path2);
@@ -995,7 +995,7 @@ namespace AasxPluginDocumentShelf
                     var thisSmcVer = smcVer;
                     ent.AddPreviewFile = (ent2, path2, contentType2) =>
                     {
-                        var fl2 = new Aas.File(contentType2,
+                        var fl2 = new Aas.File(contentType: contentType2,
                             idShort: "PreviewFile",
                             semanticId: defs20.CD_PreviewFile?.GetReference(),
                             value: path2);

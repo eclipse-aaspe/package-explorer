@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2022 PHOENIX CONTACT GmbH & Co. KG <info@phoenixcontact.de>
 
 This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
@@ -11,7 +11,7 @@ using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxSchemaExport
 {

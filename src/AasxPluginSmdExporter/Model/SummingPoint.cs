@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2021 KEB Automation KG <https://www.keb.de/>,
 Copyright (c) 2021 Lenze SE <https://www.lenze.com/en-de/>,
 author: Jonas Grote, Denis Göllner, Sebastian Bischof
@@ -13,7 +13,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 
 namespace AasxPluginSmdExporter

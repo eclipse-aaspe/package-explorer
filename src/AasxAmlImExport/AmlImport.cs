@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxAmlImExport
 {
@@ -835,7 +836,7 @@ namespace AasxAmlImExport
                                 valueAttr.AttributeDataType)) ?? DataTypeDefXsd.String;
                     }
 
-                    if (sme is AasCore.Aas3_1.Range rng)
+                    if (sme is Aas.Range rng)
                     {
                         var min = FindAttributeValueByRefSemantic(ie.Attribute, AmlConst.Attributes.Range_Min);
                         var minAttr = FindAttributeByRefSemantic(ie.Attribute, AmlConst.Attributes.Range_Min);
@@ -1231,7 +1232,7 @@ namespace AasxAmlImExport
                         CheckForRoleClassOrRoleRequirements(ie, AmlConst.Roles.SubmodelElement_Entity))
                     {
                         // begin new (temporary) object
-                        var ent = new Entity(EntityType.SelfManagedEntity);
+                        var ent = new Entity(entityType: EntityType.SelfManagedEntity);
                         ent = TryPopulateSubmodelElement(ie, ent) as Entity;
                         if (ent != null)
                         {

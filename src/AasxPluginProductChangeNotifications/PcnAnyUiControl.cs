@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -12,7 +12,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using AasxIntegrationBase;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using AnyUi;
@@ -30,7 +30,6 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using System.Xml.XPath;
 using System.Xml;
-using AasCore.Aas3_1;
 
 using PCNCURR = AasxPredefinedConcepts.ProductChangeNotifications.V_1_0;
 using PCNHELP = AasxPredefinedConcepts.ProductChangeNotifications.Helper;
@@ -1623,7 +1622,7 @@ namespace AasxPluginProductChangeNotifications
                 _log?.Error("For importing new PCN, do not find the SML Records! Aborting.");
                 return false;
             }
-            smlRecs.Value = smlRecs.Value ?? new List<ISubmodelElement>();
+            smlRecs.Value = smlRecs.Value ?? new List<Aas.ISubmodelElement>();
 
             // ask for filename
             var ofData = await cpd.MenuSelectOpenFilenameAsync(

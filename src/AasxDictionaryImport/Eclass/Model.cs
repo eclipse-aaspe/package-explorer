@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2020 SICK AG <info@sick.de>
 
 This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
@@ -23,7 +23,7 @@ using System.Runtime.Versioning;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml;
 using System.Xml.Linq;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 
 namespace AasxDictionaryImport.Eclass

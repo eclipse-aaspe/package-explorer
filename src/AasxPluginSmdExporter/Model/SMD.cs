@@ -15,10 +15,9 @@ using System.Text;
 using System.Threading.Tasks;
 using AasxPluginSmdExporter.Model;
 using Newtonsoft.Json.Linq;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
-using AasCore.Aas3_1;
 
 namespace AasxPluginSmdExporter
 {
@@ -83,7 +82,7 @@ namespace AasxPluginSmdExporter
                         new Aas.Key(Aas.KeyTypes.Submodel, "http://example.com/id/type/submodel/BOM/1/1") }
                     ).Cast<Aas.IKey>().ToList()));
 
-            var bom_json = Jsonization.Serialize.ToJsonObject(Bom)
+            var bom_json = Aas.Jsonization.Serialize.ToJsonObject(Bom)
                         .ToJsonString(new System.Text.Json.JsonSerializerOptions());
 
             if (AASRestClient.PutSubmodel(bom_json, name_sm, name))
@@ -108,7 +107,7 @@ namespace AasxPluginSmdExporter
                 idShort: name,
                 assetInformation: new Aas.AssetInformation(Aas.AssetKind.Instance));
 
-            var smd = Jsonization.Serialize.ToJsonObject(aas)
+            var smd = Aas.Jsonization.Serialize.ToJsonObject(aas)
                         .ToJsonString(new System.Text.Json.JsonSerializerOptions());
 
             //Put SMD
@@ -143,7 +142,7 @@ namespace AasxPluginSmdExporter
                     {
                         var portAsRel = GetPortsAsRelation(input, output);
 
-                        var test_ent_json = Jsonization.Serialize.ToJsonObject(portAsRel)
+                        var test_ent_json = Aas.Jsonization.Serialize.ToJsonObject(portAsRel)
                                 .ToJsonString(new System.Text.Json.JsonSerializerOptions());
 
                         if (!AASRestClient.PutEntity(test_ent_json, name, name_sm, ""))
@@ -162,7 +161,7 @@ namespace AasxPluginSmdExporter
                         var portAsRel =
                             GetPortsAsRelation(port, port.ConnectedTo[0], 1);
 
-                        var test_ent_json = Jsonization.Serialize.ToJsonObject(portAsRel)
+                        var test_ent_json = Aas.Jsonization.Serialize.ToJsonObject(portAsRel)
                                 .ToJsonString(new System.Text.Json.JsonSerializerOptions());
 
                         if (!AASRestClient.PutEntity(test_ent_json, name, name_sm, ""))
@@ -196,7 +195,7 @@ namespace AasxPluginSmdExporter
                         simAsEntity.Add(port);
                     }
 
-                    var test_ent_json = Jsonization.Serialize.ToJsonObject(simAsEntity)
+                    var test_ent_json = Aas.Jsonization.Serialize.ToJsonObject(simAsEntity)
                                 .ToJsonString(new System.Text.Json.JsonSerializerOptions());
 
                     SimModelsAsEntities.Add(sim.Name, simAsEntity);

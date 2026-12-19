@@ -14,7 +14,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using JetBrains.Annotations;
@@ -220,7 +220,7 @@ namespace AasxIntegrationBase // the namespace has to be: AasxIntegrationBase
                     MenuItem = new AasxMenuItem()
                     {
                         Name = "AssetInterfaceOperationStart",
-                        Header = "Asset Interfaces (AID): Start operations …",
+                        Header = "Asset Interfaces (AID): Start operations â€¦",
                         HelpText = "Looks for a suitable Submodel with SMT Asset Interfaces Descriptions " +
                                     "(AID) and mapping and starts operations in the background."
                     }
@@ -231,7 +231,7 @@ namespace AasxIntegrationBase // the namespace has to be: AasxIntegrationBase
                     MenuItem = new AasxMenuItem()
                     {
                         Name = "AssetInterfaceOperationStop",
-                        Header = "Asset Interfaces (AID): Stop operations …",
+                        Header = "Asset Interfaces (AID): Stop operations â€¦",
                         HelpText = "Stops all AID operations."
                     }
                 });

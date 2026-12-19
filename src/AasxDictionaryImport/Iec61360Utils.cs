@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2020 SICK AG <info@sick.de>
 
 This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
@@ -8,7 +8,6 @@ This source code may use other Open Source software components (see LICENSE.txt)
 
 #nullable enable
 
-using AasCore.Aas3_1;
 using AasxPackageLogic;
 using AdminShellNS;
 using Extensions;
@@ -16,7 +15,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxDictionaryImport
 {
@@ -94,7 +93,7 @@ namespace AasxDictionaryImport
         {
             var property = new Aas.Property(
                 idShort: data.IdShort,
-                valueType: Aas.Stringification.DataTypeDefXsdFromString(valueType) ?? DataTypeDefXsd.String
+                valueType: Aas.Stringification.DataTypeDefXsdFromString(valueType) ?? Aas.DataTypeDefXsd.String
             );
             InitSubmodelElement(env, property, data);
             return property;
@@ -123,8 +122,8 @@ namespace AasxDictionaryImport
             var eds = cd.EmbeddedDataSpecifications.FindFirstIEC61360Spec();
             if (eds != null)
             {
-                eds.DataSpecification = new Reference(ReferenceTypes.ExternalReference,
-                    new List<IKey>(new[] { ExtendIDataSpecificationContent.GetKeyForIec61360() }));
+                eds.DataSpecification = new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    new List<Aas.IKey>(new[] { ExtendIDataSpecificationContent.GetKeyForIec61360() }));
             }
 
             submodel.SemanticId = cd.GetReference().Copy();
@@ -140,8 +139,8 @@ namespace AasxDictionaryImport
             var eds = cd.EmbeddedDataSpecifications.FindFirstIEC61360Spec();
             if (eds != null)
             {
-                eds.DataSpecification = new Reference(ReferenceTypes.ExternalReference,
-                    new List<IKey>(new[] { ExtendIDataSpecificationContent.GetKeyForIec61360() }));
+                eds.DataSpecification = new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
+                    new List<Aas.IKey>(new[] { ExtendIDataSpecificationContent.GetKeyForIec61360() }));
             }
 
             submodelElement.SemanticId = cd.GetReference().Copy();

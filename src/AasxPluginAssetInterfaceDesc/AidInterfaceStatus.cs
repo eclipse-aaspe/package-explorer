@@ -7,7 +7,6 @@ This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
 This source code may use other Open Source software components (see LICENSE.txt).
 */
 
-using AasCore.Aas3_1;
 using AasxIntegrationBase;
 using AasxIntegrationBase.AdminShellEvents;
 using AasxPredefinedConcepts;
@@ -31,7 +30,7 @@ using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
 using static System.Net.WebRequestMethods;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 
 namespace AasxPluginAssetInterfaceDescription
 {
@@ -979,7 +978,7 @@ namespace AasxPluginAssetInterfaceDescription
         {
             if (ifx.EndpointMetadata.Security.SecurityRef.Count > 0 &&
                 ifx.EndpointMetadata.Security.SecurityRef[0].ValueHint != null &&
-                ifx.EndpointMetadata.Security.SecurityRef[0].ValueHint is SubmodelElementCollection securityRef)
+                ifx.EndpointMetadata.Security.SecurityRef[0].ValueHint is Aas.SubmodelElementCollection securityRef)
             {
 
                 if (securityRef.SemanticId?.GetAsExactlyOneKey().Value == "https://www.w3.org/2019/wot/security#NoSecurityScheme")
@@ -1000,7 +999,7 @@ namespace AasxPluginAssetInterfaceDescription
                     // Handling allOf
                     foreach(var opcuaSecurityRef in ifx.EndpointMetadata.SecurityDefinitions.Combo_sc.AllOf.SecurityRef)
                     {
-                        if(opcuaSecurityRef != null && opcuaSecurityRef.ValueHint is SubmodelElementCollection opcuasec)
+                        if(opcuaSecurityRef != null && opcuaSecurityRef.ValueHint is Aas.SubmodelElementCollection opcuasec)
                         {
                             if(opcuasec.SemanticId.GetAsExactlyOneKey().Value == "http://opcfoundation.org/UA/WoT-Binding/OPCUASecurityChannelScheme")
                             {

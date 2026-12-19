@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2018-2023 Festo SE & Co. KG <https://www.festo.com/net/de_de/Forms/web/contact_international>
 Author: Michael Hoffmeister
 
@@ -18,7 +18,7 @@ using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Media;
 using AasxIntegrationBase;
-using Aas = AasCore.Aas3_1;
+using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using Extensions;
 using System.Windows;
@@ -412,7 +412,7 @@ namespace AasxPluginBomStructure
                 return null;
 
             // create
-            var ent = new Aas.Entity(Aas.EntityType.CoManagedEntity, idShort: nodeIdShort);
+            var ent = new Aas.Entity(entityType: Aas.EntityType.CoManagedEntity, idShort: nodeIdShort);
             ent.Parent = parent;
             if (nodeSemId?.HasContent() == true)
                 ent.SemanticId = new Aas.Reference(Aas.ReferenceTypes.ExternalReference,
