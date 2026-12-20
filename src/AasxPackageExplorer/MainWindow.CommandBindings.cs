@@ -1318,7 +1318,11 @@ namespace AasxPackageExplorer
                 var dataChanged = false;
                 try
                 {
-                    dataChanged = AasxDictionaryImport.Import.ImportSubmodel(this, env, Options.Curr.DictImportDir, aas);
+                    dataChanged = AasxDictionaryImport.Import.ImportSubmodel(
+                        this, env, Log.Singleton,
+                        Options.Curr.TemplateIdAas,
+                        Options.Curr.TemplateIdSubmodelInstance,
+                        Options.Curr.DictImportDir, aas);
                 }
                 catch (Exception ex)
                 {
@@ -1354,7 +1358,10 @@ namespace AasxPackageExplorer
                 try
                 {
                     dataChanged = AasxDictionaryImport.Import.ImportSubmodelElements(
-                        this, env, Options.Curr.DictImportDir, sm);
+                        this, env, Log.Singleton,
+                        Options.Curr.TemplateIdAas,
+                        Options.Curr.TemplateIdSubmodelInstance,
+                        Options.Curr.DictImportDir, sm);
                 }
                 catch (Exception ex)
                 {

@@ -5540,6 +5540,11 @@ namespace AasxPackageLogic
                                 "You refer to any IReferable, if local within the AAS environment or outside. " +
                                 "The semantics of your reference shall be described " +
                                 "by the concept referred by semanticId.",
+                            breakIfTrue: true,
+                            severityLevel: HintCheck.Severity.Notice),
+                        new HintCheck(
+                            () => { return rfe.Value?.IsValid(checkConstraints: true) != true; },
+                            "Reference seems not to be valid. Check for various constraints.",
                             severityLevel: HintCheck.Severity.Notice)
                     });
                 if (this.SafeguardAccess(
@@ -5599,10 +5604,15 @@ namespace AasxPackageLogic
                                 "In terms of a semantic triple, it would be the subject. " +
                                 "The semantics of your reference (the predicate) shall be described " +
                                 "by the concept referred by semanticId.",
+                            breakIfTrue: true,
+                            severityLevel: HintCheck.Severity.Notice),
+                        new HintCheck(
+                            () => { return rele.First?.IsValid(checkConstraints: true) != true; },
+                            "First reference seems not to be valid. Check for various constraints.",
                             severityLevel: HintCheck.Severity.Notice)
                     });
                 if (this.SafeguardAccess(
-                        stack, repo, rele.First, "First relation:", "Create w/ default!",
+                        stack, repo, rele.First, "First reference:", "Create w/ default!",
                         v =>
                         {
                             rele.First = Options.Curr.GetDefaultEmptyReference();
@@ -5640,10 +5650,15 @@ namespace AasxPackageLogic
                                 "In terms of a semantic triple, it would be the object. " +
                                 "The semantics of your reference (the predicate) shall be described " +
                                 "by the concept referred by semanticId.",
+                            breakIfTrue: true,
+                            severityLevel: HintCheck.Severity.Notice),
+                        new HintCheck(
+                            () => { return rele.Second?.IsValid(checkConstraints: true) != true; },
+                            "Second reference seems not to be valid. Check for various constraints.",
                             severityLevel: HintCheck.Severity.Notice)
                     });
                 if (this.SafeguardAccess(
-                        stack, repo, rele.Second, "Second relation:", "Create w/ default!",
+                        stack, repo, rele.Second, "Second reference:", "Create w/ default!",
                         v =>
                         {
                             rele.Second = Options.Curr.GetDefaultEmptyReference();

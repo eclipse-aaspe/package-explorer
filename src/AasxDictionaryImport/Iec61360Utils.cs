@@ -8,7 +8,6 @@ This source code may use other Open Source software components (see LICENSE.txt)
 
 #nullable enable
 
-using AasxPackageLogic;
 using AdminShellNS;
 using Extensions;
 using System;
@@ -51,7 +50,7 @@ namespace AasxDictionaryImport
             // GenerateIdAccordingTemplate uses the timestamp as part of the ID).
             Thread.Sleep(1000);
             var submodel = new Aas.Submodel(
-                id: AdminShellUtil.GenerateIdAccordingTemplate(Options.Curr.TemplateIdSubmodelInstance),
+                id: AdminShellUtil.GenerateIdAccordingTemplate(Import.TheTemplateIdSubmodelInstance),
                 idShort: data.IdShort,
                 kind: Aas.ModellingKind.Instance
             );

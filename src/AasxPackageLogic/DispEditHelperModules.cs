@@ -38,6 +38,7 @@ using System.Threading.Tasks;
 using static AasxPackageLogic.PackageCentral.PackageContainerHttpRepoSubset;
 using System.Security.Cryptography;
 using System.Collections;
+using System.Globalization;
 
 namespace AasxPackageLogic
 {
@@ -153,10 +154,9 @@ namespace AasxPackageLogic
                         () => {
                             if (referable.IdShort == null) return false;
                             return !Verification.MatchesIdShort(referable.IdShort);
-                            //return !AdminShellUtil.ComplyIdShort(referable.IdShort);
                         },
                         "The idShort shall only feature letters, digits, underscore ('_'), hyphen ('-'); " +
-                        "starting mandatory with a letter."),
+                        "starting mandatory with a letter and having at least two characters."),
                     new HintCheck(
                         () => {
                             return true == referable.IdShort?.Contains("---");
@@ -607,6 +607,8 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionNone();
                     });
 
+                // Version
+
                 AddKeyValueExRef(
                     stack, "version", identifiable.Administration, identifiable.Administration.Version,
                     null, repo,
@@ -617,6 +619,8 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionNone();
                     });
 
+                // Revision
+
                 AddKeyValueExRef(
                     stack, "revision", identifiable.Administration, identifiable.Administration.Revision,
                     null, repo,
@@ -626,6 +630,8 @@ namespace AasxPackageLogic
                         this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
                         return new AnyUiLambdaActionNone();
                     });
+
+                // Creator
 
                 if (this.SafeguardAccess(
                     stack, repo, identifiable.Administration.Creator, "creator:", "Create data element!",
@@ -658,6 +664,108 @@ namespace AasxPackageLogic
                         },
                         emitCustomEvent: (rf) => { this.AddDiaryEntry(rf, new DiaryEntryUpdateValue()); });
                 }
+
+                // CreatedAt
+
+                this.AddHintBubble(stack, hintMode, new[] {
+                    new HintCheck(
+                        () => { return identifiable.Administration.CreatedAt?.HasContent() != true; },
+                        "Provide date of first creation of AAS element; over all versions/ revisions.",
+                        breakIfTrue: true,
+                        severityLevel: HintCheck.Severity.Notice ),
+                    new HintCheck(
+                        () => { return !DateTime.TryParse(
+                                    identifiable.Administration.CreatedAt,
+                                    CultureInfo.InvariantCulture,
+                                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                                    out DateTime utc); },
+                            "Check UTC format. Examples are: 2025-02-24T12:31:14Z or 1997-07-16T19:20+01:00" +
+                            "This allows for better life-cycle management.",
+                        severityLevel: HintCheck.Severity.Notice)
+                });
+                AddKeyValueExRef(
+                    stack, "createdAt", identifiable.Administration, identifiable.Administration.CreatedAt,
+                    null, repo,
+                    v =>
+                    {
+                        identifiable.Administration.CreatedAt = v as string;
+                        this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
+                        return new AnyUiLambdaActionNone();
+                    },
+                    auxButtonTitles: new[] { "Now" },
+                    auxButtonToolTips: new[] { "Set value from current time in UTC" },
+                    auxButtonLambda: (i) =>
+                    {
+                        if (i == 0)
+                        {
+                            identifiable.Administration.CreatedAt = DateTime.UtcNow.ToString(
+                                "yyyy-MM-dd'T'HH:mm:ss'Z'",
+                                CultureInfo.InvariantCulture);
+                            this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
+                            return new AnyUiLambdaActionRedrawEntity();
+                        }
+                        return new AnyUiLambdaActionNone();
+                    });
+
+                // UpdatedAt
+
+                this.AddHintBubble(stack, hintMode, new[] {
+                    new HintCheck(
+                        () => { return identifiable.Administration.UpdatedAt?.HasContent() != true; },
+                        "Provide date of latest relevant modification of AAS element; over all versions/ revisions.",
+                        breakIfTrue: true,
+                        severityLevel: HintCheck.Severity.Notice ),
+                    new HintCheck(
+                        () => { return !DateTime.TryParse(
+                                    identifiable.Administration.UpdatedAt,
+                                    CultureInfo.InvariantCulture,
+                                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                                    out DateTime utc); },
+                            "Check UTC format. Examples are: 2025-02-24T12:31:14Z or 1997-07-16T19:20+01:00" +
+                            "This allows for better life-cycle management.",
+                        severityLevel: HintCheck.Severity.Notice),
+                        new HintCheck(
+                        () => {
+                            if (!DateTime.TryParse(
+                                    identifiable.Administration.CreatedAt,
+                                    CultureInfo.InvariantCulture,
+                                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                                    out DateTime utcCreated)) return false;
+                            if (!DateTime.TryParse(
+                                    identifiable.Administration.UpdatedAt,
+                                    CultureInfo.InvariantCulture,
+                                    DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal,
+                                    out DateTime utcUpdated)) return false;
+                            return utcCreated > utcUpdated;
+                        },
+                        "The createdAt must not later than updatedAt!")
+                });
+
+                AddKeyValueExRef(
+                    stack, "updatedAt", identifiable.Administration, identifiable.Administration.UpdatedAt,
+                    null, repo,
+                    v =>
+                    {
+                        identifiable.Administration.UpdatedAt = v as string;
+                        this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
+                        return new AnyUiLambdaActionNone();
+                    },
+                    auxButtonTitles: new[] { "Now" },
+                    auxButtonToolTips: new[] { "Set value from current time in UTC" },
+                    auxButtonLambda: (i) =>
+                    {
+                        if (i == 0)
+                        {
+                            identifiable.Administration.UpdatedAt = DateTime.UtcNow.ToString(
+                                "yyyy-MM-dd'T'HH:mm:ss'Z'",
+                                CultureInfo.InvariantCulture);
+                            this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
+                            return new AnyUiLambdaActionRedrawEntity();
+                        }
+                        return new AnyUiLambdaActionNone();
+                    });
+
+                // END OF TODO
 
                 AddKeyValueExRef(
                     stack, "templateId", identifiable.Administration, identifiable.Administration.TemplateId,

@@ -709,13 +709,13 @@ namespace AasxPackageLogic
                     || !(ticket["File"] is string fn) || fn.HasContent() != true)
                 {
                     LogErrorToTicket(ticket,
-                        "Import AML: No valid single Submodel selected");
+                        "Export JSON Schema: No valid single Submodel selected");
                     return;
                 }
 
                 try
                 {
-                    var jsonSchemaExporter = new AasxSchemaExport.SubmodelTemplateJsonSchemaExporterV20();
+                    var jsonSchemaExporter = new AasxSchemaExport.JsonSchemaV2022.SubmodelTemplateJsonSchemaExporterV20();
                     var schema = jsonSchemaExporter.ExportSchema(ticket.Submodel);
 
                     using (var s = new StreamWriter(fn))

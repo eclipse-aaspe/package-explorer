@@ -13,7 +13,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Aas = AasCore.Aas3_2;
 
-namespace AasxSchemaExport
+namespace AasxSchemaExport.JsonSchemaV2022
 {
     public class SubmodelTemplateJsonSchemaExporterV20 : ISchemaExporter
     {

@@ -9,7 +9,6 @@
 #nullable enable
 
 using System.IO;
-using AasxPackageLogic;
 using Aas = AasCore.Aas3_2;
 using AdminShellNS;
 using NUnit.Framework;
@@ -82,7 +81,7 @@ namespace AasxDictionaryImport.Cdd.Tests
         protected static Aas.IAssetAdministrationShell CreateAdminShell(Aas.IEnvironment env)
         {
             var adminShell = new Aas.AssetAdministrationShell(
-                id: AdminShellUtil.GenerateIdAccordingTemplate(Options.Curr.TemplateIdAas),
+                id: AdminShellUtil.GenerateIdAccordingTemplate(Import.TheTemplateIdAas),
                 assetInformation: new Aas.AssetInformation(Aas.AssetKind.Instance))
             {
             };

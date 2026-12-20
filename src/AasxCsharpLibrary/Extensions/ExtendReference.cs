@@ -10,6 +10,7 @@ using AdminShellNS;
 using AdminShellNS.Exceptions;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace Extensions
@@ -23,13 +24,92 @@ namespace Extensions
             return new AasElementSelfDescription("Reference", "Rfc", null, null);
         }
 
-        public static bool IsValid(this IReference reference)
+        public static bool IsInKeyTypes(KeyTypes kt, HashSet<KeyTypes> hs)
+        {
+            if (hs == null || hs.Count < 1)
+                return false;
+            return hs.Contains(kt);
+        }
+
+        public static bool IsValid(this IReference reference, bool checkConstraints = false)
         {
             if (reference?.Keys == null || reference.Keys.Count < 1)
                 return false;
             foreach (var k in reference.Keys)
                 if (k.Value == null || k.Value.Trim().Length < 1)
                     return false;
+
+            if (checkConstraints)
+            {
+                // TODO: Check if the could be done by Verify!
+
+                try
+                {
+
+                    // AASd-121
+                    if (!IsInKeyTypes(reference.Keys.First().Type, Constants.GloballyIdentifiables))
+                        return false;
+
+                    // AASd-122
+                    if (reference.Type == ReferenceTypes.ExternalReference
+                        && !IsInKeyTypes(reference.Keys.First().Type, Constants.GenericGloballyIdentifiables))
+                        return false;
+
+                    // AASd-123
+                    if (reference.Type == ReferenceTypes.ModelReference
+                        && !IsInKeyTypes(reference.Keys.First().Type, Constants.AasIdentifiables))
+                        return false;
+
+                    // AASd-124
+                    if (reference.Type == ReferenceTypes.ExternalReference
+                        && !IsInKeyTypes(reference.Keys.Last().Type, Constants.GenericGloballyIdentifiables)
+                        && !IsInKeyTypes(reference.Keys.Last().Type, Constants.GenericFragmentKeys))
+                        return false;
+
+                    // AASd-125
+                    if (reference.Type == ReferenceTypes.ModelReference
+                        && reference.Keys.Count > 1)
+                        for (int i = 1; i < reference.Keys.Count; i++)
+                            if (!IsInKeyTypes(reference.Keys[i].Type, Constants.FragmentKeys))
+                                return false;
+
+                    // AASd - 126
+                    if (reference.Type == ReferenceTypes.ModelReference
+                        && reference.Keys.Count > 1
+                        && !IsInKeyTypes(reference.Keys.Last().Type, Constants.GenericFragmentKeys))
+                        for (int i = 1; i < reference.Keys.Count - 1; i++)
+                            if (IsInKeyTypes(reference.Keys[i].Type, Constants.GenericFragmentKeys))
+                                return false;
+
+                    // AASd - 127
+                    if (reference.Type == ReferenceTypes.ModelReference
+                        && reference.Keys.Count > 1)
+                        for (int i = 1; i < reference.Keys.Count; i++)
+                            if (reference.Keys[i].Type == KeyTypes.FragmentReference
+                                && reference.Keys[i - 1].Type != KeyTypes.File
+                                && reference.Keys[i - 1].Type != KeyTypes.Blob)
+                                return false;
+
+                    // AASd - 128
+                    if (reference.Type == ReferenceTypes.ModelReference
+                        && reference.Keys.Count > 1)
+                        for (int i = 0; i < reference.Keys.Count - 1; i++)
+                            if (reference.Keys[i].Type == KeyTypes.SubmodelElementList)
+                                if (!int.TryParse(reference.Keys[i+1].Value?.Trim(), CultureInfo.InvariantCulture, out int testInt))
+                                    return false;
+
+                    // AASd-137
+                    if (reference.Type == ReferenceTypes.ExternalReference)
+                        foreach (var k in reference.Keys)
+                            if (IsInKeyTypes(k.Type, Constants.AasReferables))
+                                return false;
+
+                } catch (Exception)
+                {
+                    throw new FormatException("Reference.IsValid(checkConstraints: true)");
+                }
+            }
+
             return true;
         }
 
@@ -350,7 +430,7 @@ namespace Extensions
             var setAasRefs = Constants.AasReferables.ToArray();
             var allAasRefs = true;
             foreach (var k in reference.Keys)
-                if (!k.MatchesSetOfTypes(setAasRefs))
+                if (!k.MatchesSetOfTypes(setAasRefs) && k.Type != KeyTypes.FragmentReference)
                     allAasRefs = false;
             if (allAasRefs)
                 return ReferenceTypes.ModelReference;

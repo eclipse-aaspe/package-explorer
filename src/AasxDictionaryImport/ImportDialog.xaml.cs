@@ -1,4 +1,4 @@
-﻿/*
+/*
 Copyright (c) 2020 SICK AG <info@sick.de>
 
 This source code is licensed under the Apache License 2.0 (see LICENSE.txt).
@@ -21,7 +21,6 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Xml.Linq;
 using AasxDictionaryImport.Model;
-using AasxPackageLogic;
 using AdminShellNS;
 
 namespace AasxDictionaryImport
@@ -289,7 +288,7 @@ namespace AasxDictionaryImport
                 }
                 catch (Model.ImportException ex)
                 {
-                    Log.Singleton.Error(ex, "Could not load the selected data source.");
+                    Import.TheLog?.Error(ex, "Could not load the selected data source.");
                     MessageBox.Show(
                      "Could not load the selected data source.\n" +
                      "Details: " + ex.Message,
@@ -342,7 +341,7 @@ namespace AasxDictionaryImport
             }
             catch (Model.ImportException ex)
             {
-                Log.Singleton.Error(ex,
+                Import.TheLog?.Error(ex,
                         $"Could not fetch data from {dialog.DataProvider} using the query {dialog.Query}.");
                 MessageBox.Show(
                         "Could not fetch the requested data.\n" +

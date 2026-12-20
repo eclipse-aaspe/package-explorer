@@ -9,7 +9,6 @@ This source code may use other Open Source software components (see LICENSE.txt)
 #nullable enable
 
 using AasxDictionaryImport.Model;
-using AasxPackageLogic;
 using AdminShellNS;
 using Extensions;
 using System;
@@ -253,7 +252,7 @@ namespace AasxDictionaryImport.Eclass
                 var units = FindUnits();
 
                 if (units == null)
-                    Log.Singleton.Info("Could not find units for ECLASS import.");
+                    Import.TheLog?.Info("Could not find units for ECLASS import.");
 
                 return new Context(this, xml, additionalXml, units);
             }
@@ -783,7 +782,7 @@ namespace AasxDictionaryImport.Eclass
                 {
                     Console.WriteLine($"Circle detected!  Id = {Id}, ClassReferenceId = {ClassReferenceIrdi}, " +
                         $"Hierarchy = {string.Join(" --> ", Hierarchy)}");
-                    Log.Singleton.Info("Circle detected during import");
+                    Import.TheLog?.Info("Circle detected during import");
                 }
                 else
                 {

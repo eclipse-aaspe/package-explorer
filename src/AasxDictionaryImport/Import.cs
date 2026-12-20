@@ -8,7 +8,6 @@ This source code may use other Open Source software components (see LICENSE.txt)
 
 #nullable enable
 
-using AasxPackageLogic;
 using AdminShellNS;
 using Extensions;
 using System;
@@ -58,6 +57,11 @@ namespace AasxDictionaryImport
     /// </summary>
     public static class Import
     {
+        // MICHA: Added these HERE in order to hold main app information
+        public static AasxIntegrationBase.LogInstance? TheLog;
+        public static string? TheTemplateIdAas;
+        public static string? TheTemplateIdSubmodelInstance;
+
         /// <summary>
         /// Shows the import dialog and allows the user to select data from a data provider implementation that is
         /// converted into an AAS submodel and imported into the given admin shell.  If <paramref name="adminShell"/> is
@@ -71,8 +75,14 @@ namespace AasxDictionaryImport
         /// created</param>
         /// <returns>true if at least one submodel was imported</returns>
         public static bool ImportSubmodel(Window window, Aas.IEnvironment env,
-            string defaultSourceDir, Aas.IAssetAdministrationShell? adminShell = null)
+            AasxIntegrationBase.LogInstance? log,
+            string? templateIdAas,
+            string? templateIdSubmodelInstance,
+            string defaultSourceDir,
+            Aas.IAssetAdministrationShell? adminShell = null)
         {
+            TheLog = log;
+            TheTemplateIdSubmodelInstance = templateIdSubmodelInstance;
             adminShell ??= CreateAdminShell(env);
             return PerformImport(window, ImportMode.ForSubmodels, defaultSourceDir,
                     e => e.ImportSubmodelInto(env, adminShell));
@@ -90,8 +100,13 @@ namespace AasxDictionaryImport
         /// <param name="parent">The parent element to import into</param>
         /// <returns>true if at least one submodel element was imported</returns>
         public static bool ImportSubmodelElements(Window window, Aas.IEnvironment env,
+            AasxIntegrationBase.LogInstance? log,
+            string? templateIdAas,
+            string? templateIdSubmodelInstance,
             string defaultSourceDir, Aas.IReferable parent)
         {
+            TheLog = log;
+            TheTemplateIdSubmodelInstance = templateIdSubmodelInstance;
             return PerformImport(window, ImportMode.ForSubmodelElements, defaultSourceDir,
                 e => e.ImportSubmodelElementsInto(env, parent));
         }
@@ -126,7 +141,8 @@ namespace AasxDictionaryImport
         {
             var adminShell = new Aas.AssetAdministrationShell("", new Aas.AssetInformation(Aas.AssetKind.Instance))
             {
-                Id = AdminShellUtil.GenerateIdAccordingTemplate(Options.Curr.TemplateIdAas)
+                Id = AdminShellUtil.GenerateIdAccordingTemplate(
+                        Import.TheTemplateIdSubmodelInstance ?? "www.example.com/ids/sm/DDDD_DDDD_DDDD_DDDD")
             };
             env.Add(adminShell);
             return adminShell;
@@ -136,7 +152,7 @@ namespace AasxDictionaryImport
         {
             if (context.UnknownReferences.Count > 0)
             {
-                Log.Singleton.Info(
+                Import.TheLog?.Info(
                     $"Found {context.UnknownReferences.Count} unknown references during import: " +
                     string.Join(", ", context.UnknownReferences));
             }

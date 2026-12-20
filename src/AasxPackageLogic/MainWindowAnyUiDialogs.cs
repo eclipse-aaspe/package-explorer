@@ -1600,7 +1600,8 @@ namespace AasxPackageLogic
                 }
             }
 
-            if (cmd == "copyclipboardelementjson")
+            if (cmd == "copyclipboardelementjson"
+                || cmd == "copyclipboardelementjsonvalueonly")
             {
                 // get the selected element
                 var ve = MainWindow.GetDisplayElements()?.GetSelectedItem();
@@ -1617,7 +1618,7 @@ namespace AasxPackageLogic
                     ve = null;
 
                 // need to have business object
-                var mdo = ve?.GetMainDataObject();
+                var mdo = ve?.GetDereferencedMainDataObject();
 
                 if (ve == null || mdo == null || !(mdo is IClass))
                 {
@@ -1628,17 +1629,31 @@ namespace AasxPackageLogic
                 }
 
                 // ok, for Serialization we just want the plain element with no BLOBs..
-                var jsonStr = Aas.Jsonization.Serialize.ToJsonObject(mdo as IClass)
-                    .ToJsonString(new System.Text.Json.JsonSerializerOptions()
-                    {
-                        WriteIndented = true
-                    });
+                var jsonStr = "";
+                var format = "(unknown)";
+
+                if (cmd == "copyclipboardelementjson")
+                {
+                    format = "JSON (intended)";
+                    jsonStr = Aas.Jsonization.Serialize.ToJsonObject(mdo as IClass)
+                        .ToJsonString(new System.Text.Json.JsonSerializerOptions()
+                        {
+                            WriteIndented = true
+                        });
+                }
+
+                if (cmd == "copyclipboardelementjsonvalueonly")
+                {
+                    format = "JSON (value-only)";
+                    var ex = new AasxSchemaExport.JsonValueOnly.ExportJsonValueOnly();
+                    jsonStr = ex.Export(mdo as IClass);
+                }
 
                 // copy to clipboard
                 if (jsonStr != "")
                 {
                     DisplayContext.ClipboardSet(new AnyUiClipboardData(jsonStr));
-                    Log.Singleton.Info("Copied selected element to clipboard.");
+                    Log.Singleton.Info($"Copied selected element as {format} to clipboard.");
                 }
                 else
                 {
