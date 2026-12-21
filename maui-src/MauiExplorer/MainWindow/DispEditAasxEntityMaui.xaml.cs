@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Windows;
 using AasxIntegrationBase;
@@ -23,23 +24,58 @@ public partial class DispEditAasxEntityMaui : ContentView
     // Component
     //
 
-//    static void DumpVisualTree(Microsoft.UI.Xaml.DependencyObject obj, int level = 0)
-//    {
-//#if WINDOWS
-//        for (int i = 0; i < Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(obj); i++)
-//        {
-//            var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(obj, i);
-//            System.Diagnostics.Debug.WriteLine(
-//                new string(' ', level * 2) + child.GetType().Name);
+    //    static void DumpVisualTree(Microsoft.UI.Xaml.DependencyObject obj, int level = 0)
+    //    {
+    //#if WINDOWS
+    //        for (int i = 0; i < Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(obj); i++)
+    //        {
+    //            var child = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(obj, i);
+    //            System.Diagnostics.Debug.WriteLine(
+    //                new string(' ', level * 2) + child.GetType().Name);
 
-//            DumpVisualTree(child, level + 1);
-//        }
-//#endif
-//    }
+    //            DumpVisualTree(child, level + 1);
+    //        }
+    //#endif
+    //    }
+
+    public class ViewWrapper
+    {
+        public VisualElement? Content { get; set; }
+    }
+
+    public class DispMauiRows : ObservableCollection<ViewWrapper>
+    {
+    }
+
+    protected DispMauiRows _collectionRows = new();
 
     public DispEditAasxEntityMaui()
 	{
 		InitializeComponent();
+
+        // RootScrollLayout.ItemsLayout = LinearItemsLayout.Vertical;
+        // RootScrollLayout.ItemsSource = _collectionRows;
+
+        BindableLayout.SetItemsSource(RootScrollLayout, _collectionRows);
+
+        //RootCollection.ItemTemplate = new DataTemplate(() =>
+        //{
+        //    var rowLayout = BuildYourExistingRowLayout();
+        //    return rowLayout;
+        //});
+
+        //RootCollection.ItemTemplate = new DataTemplate(() =>
+        //{
+        //    var content = new ContentView();
+        //    content.SetBinding(ContentView.ContentProperty, ".");
+        //    return content;
+        //});
+
+        //RootCollection.ItemTemplate = new DataTemplate(() =>
+        //{
+        //    var content = new Label() { Text = "BBB" };
+        //    return content;
+        //});
 
         // built up render defaults
         _renderDefaults = new AnyUiDisplayContextMaui.RenderDefaults()
@@ -56,40 +92,40 @@ public partial class DispEditAasxEntityMaui : ContentView
             StopTimer();
         };
 
-        RootScrollView.HandlerChanged += (s, e) =>
-        {
+//        RootScrollView.HandlerChanged += (s, e) =>
+//        {
+////#if WINDOWS
+////            if (RootScrollView.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.ScrollViewer sv)
+////            {
+////                sv.BringIntoViewOnFocusChange = false;
+////                sv.IsTabStop = false;
+////            }
+////#endif
+//        };
+
+//        RootScrollView.Loaded += (s, e) =>
+//        {
 //#if WINDOWS
-//            if (RootScrollView.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.ScrollViewer sv)
-//            {
-//                sv.BringIntoViewOnFocusChange = false;
-//                sv.IsTabStop = false;
-//            }
+//            //var native = RootScrollView.Handler?.PlatformView;
+
+//            //System.Diagnostics.Debug.WriteLine("ROOT: " + native!.GetType().Name);
+
+//            //DumpVisualTree((Microsoft.UI.Xaml.DependencyObject)native);
+
+//            //if (RootScrollView.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.ScrollViewer sv)
+//            //{
+//            //    sv.BringIntoViewOnFocusChange = false;
+
+//            //    sv.BringIntoViewRequested += (sender, args) =>
+//            //    {
+//            //        args.Handled = true;
+//            //    };
+
+//            //    sv.HorizontalAnchorRatio = 0;
+//            //    sv.VerticalAnchorRatio = 0;
+//            //}
 //#endif
-        };
-
-        RootScrollView.Loaded += (s, e) =>
-        {
-#if WINDOWS
-            //var native = RootScrollView.Handler?.PlatformView;
-
-            //System.Diagnostics.Debug.WriteLine("ROOT: " + native!.GetType().Name);
-
-            //DumpVisualTree((Microsoft.UI.Xaml.DependencyObject)native);
-
-            //if (RootScrollView.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.ScrollViewer sv)
-            //{
-            //    sv.BringIntoViewOnFocusChange = false;
-
-            //    sv.BringIntoViewRequested += (sender, args) =>
-            //    {
-            //        args.Handled = true;
-            //    };
-
-            //    sv.HorizontalAnchorRatio = 0;
-            //    sv.VerticalAnchorRatio = 0;
-            //}
-#endif
-        };
+//        };
     }
 
     //
@@ -267,29 +303,32 @@ public partial class DispEditAasxEntityMaui : ContentView
 
     public StackBase ClearDisplayDefaultStack()
     {
-        MasterPanel.Content = null;
+        // MasterPanel.Content = null;
+        _collectionRows = new();
 
         var sp = new VerticalStackLayout();
-        sp.Add(new Label());
-        MasterPanel.Content = sp;
+        sp.Add(new Label() { Text = "AAA" });
+        // MasterPanel.Content = sp;
+        _collectionRows.Add(new ViewWrapper() { Content = sp });
         _lastRenderedRootElement = null;
         return sp;
     }
 
     public ContentView GetMasterPanel()
     {
-        return MasterPanel;
+        // return MasterPanel;
+        return new ContentView();
     }    
 
     public void SetDisplayExternalControl(View fe)
     {
-        MasterPanel.Content = null;
-        if (fe != null)
-        {
-            MasterPanel.Content = fe;
-            MasterPanel.Content.InvalidateMeasure();
-        }
-        _lastRenderedRootElement = null;
+        //MasterPanel.Content = null;
+        //if (fe != null)
+        //{
+        //    MasterPanel.Content = fe;
+        //    MasterPanel.Content.InvalidateMeasure();
+        //}
+        //_lastRenderedRootElement = null;
     }
 
     public void ClearHighlight()
@@ -385,7 +424,7 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         // primary access
         var renderHints = new DisplayRenderHints();
-        if (MasterPanel == null || entities == null || entities.Count < 1)
+        if (/* MasterPanel */ _collectionRows == null || entities == null || entities.Count < 1)
         {
             renderHints.showDataPanel = false;
             return renderHints;
@@ -826,7 +865,9 @@ public partial class DispEditAasxEntityMaui : ContentView
         if (!inhibitRenderStackToPanel)
         {
             // rendering
-            MasterPanel.Content = null;
+            // MasterPanel.Content = null;
+            _collectionRows = new();
+            
             VisualElement? spwpf = null;
             if (renderHints.useInnerGrid
                 && stack?.Children != null
@@ -834,27 +875,45 @@ public partial class DispEditAasxEntityMaui : ContentView
                 && stack.Children[0] is AnyUiGrid grid)
             {
                 // accessing the already rendered version of display context!
-                spwpf = displayContext.GetOrCreateMauiElement(grid, renderDefaults: _renderDefaults);
+                // spwpf = displayContext.GetOrCreateMauiElement(grid, renderDefaults: _renderDefaults);
             }
             else
             {
-                spwpf = displayContext.GetOrCreateMauiElement(stack, renderDefaults: _renderDefaults);
+                foreach (var el in stack.Children)
+                {
+                    var x = displayContext.GetOrCreateMauiElement(el, renderDefaults: _renderDefaults);
+                    _collectionRows.Add(new ViewWrapper() { Content = x });
+                }
+                // spwpf = displayContext.GetOrCreateMauiElement(stack, renderDefaults: _renderDefaults);
             }
             _helper.ShowLastHighlights();
 
-            MasterPanel.Content = spwpf as View;
-            MasterPanel.Content?.InvalidateMeasure();
+            //MasterPanel.Content = spwpf as View;
+            //MasterPanel.Content?.InvalidateMeasure();
+
+            // RootCollection.ItemsSource = null;
+            // RootCollection.ItemsSource = _collectionRows;
+
+            BindableLayout.SetItemsSource(RootScrollLayout, null);
+            BindableLayout.SetItemsSource(RootScrollLayout, _collectionRows);
         }
 
         // keep the stack
         _lastRenderedRootElement = stack;
 
         // try re-set the scroll position
-        if (_lastUsedScrollPosition.HasValue)
+        if (_lastUsedScrollPosition != null)
         {
             // await rendering of the UI task
             await Task.Yield();
-            await RootScrollView.ScrollToAsync(0, _lastUsedScrollPosition.Value, false);
+            // await RootScrollView.ScrollToAsync(0, _lastUsedScrollPosition.Value, false);
+
+            //RootCollection.ScrollTo(
+            //    index: _lastUsedScrollPosition.FirstVisibleIndex,
+            //    position: ScrollToPosition.Start,
+            //    animate: false);
+
+            await RootScroll.ScrollToAsync(0, _lastUsedScrollPosition.Value, false);
         }
 
         // return render hints
@@ -885,7 +944,7 @@ public partial class DispEditAasxEntityMaui : ContentView
         //// DisposeLoadedPlugin();
 
         // redisplay
-        MasterPanel.Content = null;
+        // MasterPanel.Content = null;
         VisualElement? spmaui = null;
 
         var allowReUse = mode == AnyUiRenderMode.StatusToUi;
@@ -906,8 +965,14 @@ public partial class DispEditAasxEntityMaui : ContentView
         }
 
         _helper.ShowLastHighlights();
-        MasterPanel.Content = spmaui as View;
+        // MasterPanel.Content = spmaui as View;
     }
+
+    //public class CapturedScrollPosition
+    //{
+    //    public int FirstVisibleIndex { get; set; }
+    //    public double OffsetWithinItem { get; set; }
+    //}
 
     /// <summary>
     /// Will try capture the last used scroll position of the panel, in order to 
@@ -915,8 +980,18 @@ public partial class DispEditAasxEntityMaui : ContentView
     /// </summary>
     protected double? _lastUsedScrollPosition = null;
 
+
     private void RootScrollView_Scrolled(object sender, ScrolledEventArgs e)
     {
         _lastUsedScrollPosition = e.ScrollY;
     }
+
+    //private void RootCollection_Scrolled(object sender, ItemsViewScrolledEventArgs e)
+    //{
+    //    _lastUsedScrollPosition = new CapturedScrollPosition()
+    //    {
+    //        FirstVisibleIndex = e.FirstVisibleItemIndex,
+    //        OffsetWithinItem = e.VerticalOffset
+    //    };
+    //}
 }

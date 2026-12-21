@@ -3,15 +3,46 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiTestTree.DispEditAasxEntityMaui">
 
-    <Grid RowDefinitions="Auto,*">
-        <Entry x:Name="InvisibleFocusField" Grid.Row="0" WidthRequest="30" Text="x"/>
+    <!--
+    <ScrollView x:Name="RootScrollView" Grid.Row="1"
+                Scrolled="RootScrollView_Scrolled">
+        <ContentView x:Name="MasterPanel"
+                        Margin="4,4,18,4">
+            < ! - - Generated elements will be set here - -  >
+        </ContentView>
+    </ScrollView>
+    -->
 
-        <ScrollView x:Name="RootScrollView" Grid.Row="1"
-                    Scrolled="RootScrollView_Scrolled">
-            <ContentView x:Name="MasterPanel"
-                         Margin="4,4,18,4">
-                <!-- Generated elements will be set here -->
-            </ContentView>
-        </ScrollView>
-    </Grid>
+    <!--
+    <CollectionView x:Name="RootCollection"
+                    ItemSizingStrategy="MeasureAllItems"
+                    Margin="4,0,0,0"
+                    Scrolled="RootCollection_Scrolled">
+        
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout Orientation="Vertical" ItemSpacing="2"/>
+        </CollectionView.ItemsLayout>
+        
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <ContentView Content="{Binding Content}" Padding="0,0,16,0" />
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+    -->
+
+    <ScrollView x:Name="RootScroll"
+                Scrolled="RootScrollView_Scrolled"
+                Margin="2,0,0,0">
+        <VerticalStackLayout x:Name="RootScrollLayout">
+
+            <BindableLayout.ItemTemplate>
+                <DataTemplate>
+                    <ContentView Content="{Binding Content}" Padding="0,0,16,0"/>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentView>
