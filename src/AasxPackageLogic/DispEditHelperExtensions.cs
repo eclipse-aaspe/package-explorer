@@ -232,7 +232,8 @@ namespace AasxPackageLogic
 			bool isNullable,
 			Func<object, string> toStringRepr,
 			Func<string, object> fromStrRepr,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn) 
+			StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn) 
 		{
 			// access
 			if (stack == null || pii == null || recInst == null)
@@ -245,9 +246,10 @@ namespace AasxPackageLogic
 				null, repo,
 				containingObject: recInst,
                 keyVertCenter: true,
-                keyHandling: keyHandling,
-                buttonOverStyle: LayoutHints.StyleButtonStandard,
-                textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                // *D* keyHandling: keyHandling,
+                // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                 bodyMargin: LayoutHints.BodyMarginOrdOrd,
                 setValueAsync: async (v) =>
 				{
@@ -273,7 +275,8 @@ namespace AasxPackageLogic
 			Type typeForEnum,
 			object enumValue,
 			Func<object, AnyUiLambdaActionBase> setEnumValue,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+			StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
 		{
 			// access
 			if (grid == null || typeForEnum == null)
@@ -306,7 +309,8 @@ namespace AasxPackageLogic
 						AnyUiContextCapability.Blazor, new AnyUiThickness(0, 4, 0, 4),
                         AnyUiContextCapability.MAUI, LayoutHints.BodyMarginOrdLarge),
 					horizontalAlignment: AnyUiHorizontalAlignment.Stretch,
-					comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack,
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
 					plateLabelText: caption,
 					selectedIndex: selectedIndex,
 					items: eMems.Select((mi) => mi.MemberDisplay).ToArray()),
@@ -369,7 +373,8 @@ namespace AasxPackageLogic
             FirstColumnWidth? firstColumnWidth = null,
             string[] presetList = null,
 			bool showButtons = true,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn) where T : ExtIdfReference
+			StylePack stylePack = null) where T : ExtIdfReference
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn) where T : ExtIdfReference
 		{
 			var grid = AddSmallGrid(1, 2, colWidths: new[] { "*", "#" });
 			stack.Add(grid);
@@ -407,7 +412,8 @@ namespace AasxPackageLogic
 				ExtensionHelperAddEnumField(
 					grid, 0, 1,
 					"",
-					keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
 					typeForEnum: typeof(SmtCardinality),
 					enumValue: cardrf.Cardinality,
 					setEnumValue: (o) =>
@@ -561,7 +567,8 @@ namespace AasxPackageLogic
 			ExtensionRecordBase recInst,
 			Aas.IReferable relatedReferable,
 			Action<ExtensionRecordBase> setValue,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+			StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
 		{
 			// access
 			if (env == null || stack == null || recInst == null)
@@ -623,7 +630,8 @@ namespace AasxPackageLogic
 						setValue?.Invoke(recInst);
 					};
 
-					if (this.SafeguardAccess(stack, repo, lls, "" + pii.Name + ":", keyHandling: keyHandling,
+					if (this.SafeguardAccess(stack, repo, lls, "" + pii.Name + ":", // *D* keyHandling: keyHandling,
+						stylePack: stylePack,
 						actionStr: "Create data element!",
                         actionAsync: async (v) =>
 						{
@@ -641,15 +649,20 @@ namespace AasxPackageLogic
 						// edit fields
 						AddKeyListLangStr<Aas.ILangStringTextType>(
 							stack, "" + pii.Name, forth, repo, relatedReferable,
-							setNullList: () => lambdaSetValue(null),							
-							keyHandling: keyHandling,
-							buttonOverStyleHi: LayoutHints.StyleButtonAction,
-							buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-							buttonPreferenceLo: AnyUiButtonPreference.Image,
-							buttonPreferenceHi: AnyUiButtonPreference.Both,
-							keyStyleAbove: LayoutHints.StyleHeadingItems,
-							textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-							comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+							setNullList: () => lambdaSetValue(null),
+                            stylePack: stylePack.With(
+								buttonOverStyleHi: LayoutHints.StyleButtonAction,
+								buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+								buttonPreferenceLo: AnyUiButtonPreference.Image,
+								buttonPreferenceHi: AnyUiButtonPreference.Both),
+                            // *D* keyHandling: keyHandling,
+							// *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+							// *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+							// *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+							// *D* buttonPreferenceHi: AnyUiButtonPreference.Both,
+							// *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+							// *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+							// *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                             emitCustomEvent: (rf) =>
 							{
 								lambdaSetValue(forth);
@@ -668,7 +681,8 @@ namespace AasxPackageLogic
 					// hint?
 					hintLambda(ls == null || ls.Count < 1);
 
-					if (this.SafeguardAccess(stack, repo, ls, "" + pii.Name + ":", keyHandling: keyHandling,
+					if (this.SafeguardAccess(stack, repo, ls, "" + pii.Name + ":", // *D* keyHandling: keyHandling,
+						stylePack: stylePack,
 						actionStr: "Create data element!",
                         actionAsync: async (v) =>
 						{
@@ -830,9 +844,10 @@ namespace AasxPackageLogic
 							stack, "" + pii.Name, strVal, null, repo,
 							containingObject: recInst,
 							keyVertCenter: true,
-                            keyHandling: keyHandling,
-							buttonOverStyle: LayoutHints.StyleButtonStandard,
-							textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                            stylePack: stylePack,
+                            // *D* keyHandling: keyHandling,
+							// *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+							// *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
 							bodyMargin: LayoutHints.BodyMarginOrdOrd,
                             setValueAsync: setValueLambdaAsync);
 					}
@@ -849,9 +864,10 @@ namespace AasxPackageLogic
 							limitToOneRowForNoEdit: true,
 							maxLines: isMultiLineAttr.MaxLines.Value,
 							keyVertCenter: true,
-                            keyHandling: keyHandling,
-                            buttonOverStyle: LayoutHints.StyleButtonStandard,
-                            textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                            // *D* keyHandling: keyHandling,
+                            // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                            // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                             bodyMargin: LayoutHints.BodyMarginOrdOrd,
                             auxButtons: new AnyUiButtonHeaderList(IconPool.MultiLineEdit, "Edit multiline", "Edit in multiline editor"),
 							auxButtonLambdaAsync: async (buttonNdx) =>
@@ -902,7 +918,8 @@ namespace AasxPackageLogic
 						ExtensionHelperAddScalarField(
 							stack, pii, recInst, setValue,
 							isNullable: true,
-							keyHandling: keyHandling,
+                            stylePack: stylePack,
+                            // *D* keyHandling: keyHandling,
 							toStringRepr: (o) =>
 							{
 								var val = (uint?)o;
@@ -914,7 +931,8 @@ namespace AasxPackageLogic
 						ExtensionHelperAddScalarField(
 							stack, pii, recInst, setValue,
 							isNullable: true,
-                            keyHandling: keyHandling,
+                            stylePack: stylePack,
+                            // *D* keyHandling: keyHandling,
                             toStringRepr: (o) =>
 							{
 								var val = (int?)o;
@@ -926,7 +944,8 @@ namespace AasxPackageLogic
 						ExtensionHelperAddScalarField(
 							stack, pii, recInst, setValue,
 							isNullable: true,
-                            keyHandling: keyHandling,
+                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                            // *D* keyHandling: keyHandling,
                             toStringRepr: (o) =>
 							{
 								var val = (double?)o;
@@ -941,7 +960,8 @@ namespace AasxPackageLogic
 					ExtensionHelperAddScalarField(
 						stack, pii, recInst, setValue,
 						isNullable: false,
-                        keyHandling: keyHandling,
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                        // *D* keyHandling: keyHandling,
                         toStringRepr: (o) => ((uint)o).ToString(),
 						fromStrRepr: (s) => { if (uint.TryParse(s, out var res)) return res; else return null; });
 
@@ -949,7 +969,8 @@ namespace AasxPackageLogic
 					ExtensionHelperAddScalarField(
 						stack, pii, recInst, setValue,
 						isNullable: false,
-                        keyHandling: keyHandling,
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                        // *D* keyHandling: keyHandling,
                         toStringRepr: (o) => ((int)o).ToString(),
 						fromStrRepr: (s) => { if (int.TryParse(s, out var res)) return res; else return null; });
 
@@ -957,7 +978,8 @@ namespace AasxPackageLogic
 					ExtensionHelperAddScalarField(
 						stack, pii, recInst, setValue,
 						isNullable: false,
-                        keyHandling: keyHandling,
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                        // *D* keyHandling: keyHandling,
                         toStringRepr: (o) => ((double)o).ToString("G16", CultureInfo.InvariantCulture),
 						fromStrRepr: (s) => { 
 							if (double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var res)) 
@@ -976,7 +998,7 @@ namespace AasxPackageLogic
 					var currEnumValue = pii.GetValue(recInst);
 
 					// make a grid for this (have one edit function)
-					var hasFirstCol = keyHandling == KeyLabelHandling.FirstColumn;
+					var hasFirstCol = (stylePack == null) || stylePack.HasKeyColumn();
 					var sg = this.AddSubGrid(stack, "" + (hasFirstCol ? pii.Name + ":" : ""),
 							rows: 1, cols: 2,
 							minWidthFirstCol: hasFirstCol ? GetWidth(FirstColumnWidth.Standard) : 0,
@@ -987,7 +1009,8 @@ namespace AasxPackageLogic
 					ExtensionHelperAddEnumField(
 						sg, 0, 1, 
 						"" + pii.Name,
-                        keyHandling: keyHandling,
+						stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
                         typeForEnum: typeForEnum, 
 						enumValue: currEnumValue, 
 						setEnumValue: (o) =>
@@ -1124,7 +1147,8 @@ namespace AasxPackageLogic
 			string[] addPresetNames = null, List<Aas.IKey>[] addPresetKeyLists = null,
 			Aas.IReferable relatedReferable = null,
 			AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
+			StylePack stylePack = null,
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
 			bool allowAddBlank = false)
 		{
 			// access
@@ -1157,7 +1181,8 @@ namespace AasxPackageLogic
 			{
                 // let the user control the number of references
                 AddKeyButtons(stack, "Manage extensions",
-                    keyHandling: keyHandling, 
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling, 
 					buttons: GenerateActionButton(
 						new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "Manage extensions",
 								"Handle Extensions with UI support for editing", AnyUiButtonPreference.Both, AnyUiHorizontalAlignment.Right),
@@ -1352,7 +1377,8 @@ namespace AasxPackageLogic
 						packages.QuickLookupFirstIdent,
 						recInst: recInst,
 						relatedReferable: relatedReferable,
-						keyHandling: keyHandling,
+						stylePack: stylePack,
+						// *D* keyHandling: keyHandling,
 						setValue: (si) =>
 						{
 							GeneralExtensionHelperUpdateJson(se, si.GetType(), si);

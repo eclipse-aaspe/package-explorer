@@ -980,7 +980,8 @@ namespace AasxPackageLogic
 			string[] addPresetNames = null, List<Aas.IKey>[] addPresetKeyLists = null,
 			Aas.IReferable relatedReferable = null,
 			AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+			StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
 		{
 			// access
 			if (stack == null)
@@ -1017,7 +1018,8 @@ namespace AasxPackageLogic
 			{
 				// let the user control the number of references
                 AddKeyButtons(stack, $"Spec. records:",
-                    keyHandling: keyHandling,
+					stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     buttons: GenerateActionButton(
                         new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "SAMM records",
                                 "Actions on value list items", AnyUiButtonPreference.Both, AnyUiHorizontalAlignment.Right),

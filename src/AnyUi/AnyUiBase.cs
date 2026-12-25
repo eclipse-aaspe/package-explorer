@@ -979,8 +979,8 @@ namespace AnyUi
 
         public AnyUiButtonHeader Modify(AnyUiButtonOverStyle overStyle = null)
         {
-            if (overStyle != null && overStyle.Preference != AnyUiButtonPreference.None)
-                Preference = overStyle.Preference;
+            if (overStyle?.Style != null && overStyle.Style.Preference != AnyUiButtonPreference.None)
+                Preference = overStyle.Style.Preference;
 
             if (overStyle != null && ImageSource is AnyUiImageSourceFont isf)
                 isf.Color = overStyle.Color;
@@ -1045,18 +1045,20 @@ namespace AnyUi
     {
         public AnyUiButton Style;
         public AnyUiIconColor Color = AnyUiIconColor.Normal;
-        public AnyUiButtonPreference Preference = AnyUiButtonPreference.None;
+        
+        // seems to be overlapping with style
+        // public AnyUiButtonPreference Preference = AnyUiButtonPreference.None;
 
         public AnyUiButtonOverStyle() { }
 
         public AnyUiButtonOverStyle(
             AnyUiButton style = null, 
-            AnyUiIconColor color = AnyUiIconColor.Normal, 
-            AnyUiButtonPreference preference = AnyUiButtonPreference.None)
+            AnyUiIconColor color = AnyUiIconColor.Normal /*, 
+            AnyUiButtonPreference preference = AnyUiButtonPreference.None */)
         {
             Style = style;
             Color = color;
-            Preference = preference;
+            // Preference = preference;
         }
 
         public AnyUiButtonOverStyle Modify(
@@ -1066,8 +1068,8 @@ namespace AnyUi
         {
             var res = this.Copy();
 
-            if (preference != AnyUiButtonPreference.None)
-                res.Preference = preference;
+            if (res.Style != null && preference != AnyUiButtonPreference.None)
+                res.Style.Preference = preference;
 
             if (horizontalAlignment != null)
             {
@@ -1083,6 +1085,142 @@ namespace AnyUi
 
             return res;
         }
+    }
+
+    //
+    // Moved
+    //
+
+    public enum KeyLabelHandling { FirstColumn, No, Above, Above_LabelPlate }
+
+    //
+    // Style pack .. packed style infos
+    //
+
+    /// <summary>
+    /// This (abstract) class is the base class of a combination of style
+    /// infos given to a certain UI function.
+    /// </summary>
+    public class StylePackBase
+    {
+
+    }
+
+    /// <summary>
+    /// This class is the (MAUI?) specific style package class. It comprises style
+    /// infos given to a certain UI function.
+    /// </summary>
+    public class StylePack : StylePackBase
+    {
+        public KeyLabelHandling KeyHandling = KeyLabelHandling.FirstColumn;
+
+        /// <summary>
+        /// Button style, when there is only one choice
+        /// </summary>
+        public AnyUiButtonOverStyle ButtonOverStyle = null;
+
+        /// <summary>
+        /// Button style for lower significance buttons, when there is more than one choice of buttons.
+        /// A higher level function will set the <c>ButtonOverStyle</c> according to this.
+        /// </summary>
+        public AnyUiButtonOverStyle ButtonOverStyleLo = null;
+
+        /// <summary>
+        /// Button style for higher significance buttons, when there is more than one choice of buttons.
+        /// A higher level function will set the <c>ButtonOverStyle</c> according to this.
+        /// </summary>
+        public AnyUiButtonOverStyle ButtonOverStyleHi = null;
+
+        /// <summary>
+        /// Button preference for lower significance buttons, when there is more than one choice of buttons.
+        /// A higher level function will set the <c>ButtonOverStyle</c> according to this.
+        /// </summary>
+        public AnyUiButtonPreference? ButtonPreferenceLo = null;
+
+        /// <summary>
+        /// Button preference for higher significance buttons, when there is more than one choice of buttons.
+        /// A higher level function will set the <c>ButtonOverStyle</c> according to this.
+        /// </summary>
+        public AnyUiButtonPreference? ButtonPreferenceHi = null;
+
+        /// <summary>
+        /// General button preference for buttons, which meaning is rather unclear to the user.
+        /// </summary>
+        public AnyUiButtonPreference? ButtonPreferenceLowClear = null;
+
+        /// <summary>
+        /// Style of text boxes
+        /// </summary>
+        public AnyUiTextBox TextBoxStyle = null;
+
+        /// <summary>
+        /// Style of combo boxes
+        /// </summary>
+        public AnyUiComboBox ComboBoxStyle = null;
+
+        /// <summary>
+        /// Style preference for text blocks if keys are presented left of edit field.
+        /// </summary>
+        public AnyUiSelectableTextBlock KeyStyleLeft = null;
+
+        /// <summary>
+        /// Style preference for text blocks if keys are presented top of edit field.
+        /// </summary>
+        public AnyUiSelectableTextBlock KeyStyleAbove = null;
+
+        //
+        // Fluent accessors
+        //
+
+        public StylePack With(
+            AnyUiButtonOverStyle buttonOverStyle = null,
+            AnyUiButtonOverStyle buttonOverStyleLo = null,
+            AnyUiButtonOverStyle buttonOverStyleHi = null,
+            AnyUiButtonPreference? buttonPreference = null,
+            AnyUiButtonPreference? buttonPreferenceLo = null,
+            AnyUiButtonPreference? buttonPreferenceHi = null,
+            AnyUiTextBox textBoxStyle = null,
+            AnyUiComboBox comboBoxStyle = null,
+            KeyLabelHandling? keyLabelHandling = null)
+        {
+            var res = this.MemberwiseClone() as StylePack;
+            if (buttonOverStyle != null)
+                res.ButtonOverStyle = buttonOverStyle;
+            if (buttonOverStyleLo != null)
+                res.ButtonOverStyleLo = buttonOverStyleLo;
+            if (buttonOverStyleHi != null)
+                res.ButtonOverStyleHi = buttonOverStyleHi;
+            if (buttonPreferenceLo.HasValue)
+                res.ButtonPreferenceLo = buttonPreferenceLo.Value;
+            if (buttonPreferenceHi.HasValue)
+                res.ButtonPreferenceHi = buttonPreferenceHi.Value;
+            if (textBoxStyle != null) 
+                res.TextBoxStyle = textBoxStyle;
+            if (comboBoxStyle != null) 
+                res.ComboBoxStyle = comboBoxStyle;
+
+            if (buttonPreference.HasValue && res.ButtonOverStyle?.Style != null)
+                res.ButtonOverStyle.Style.Preference = buttonPreference.Value;
+
+            if (keyLabelHandling.HasValue)
+                res.KeyHandling = keyLabelHandling.Value;
+
+            return res;
+        }
+
+        public StylePack ModifyButtonOverStyle(Func<AnyUiButtonOverStyle, AnyUiButtonOverStyle> lambdaOverStyle)
+        {
+            var res = this.MemberwiseClone() as StylePack;
+            if (res.ButtonOverStyle != null && lambdaOverStyle != null)
+                res.ButtonOverStyle = lambdaOverStyle.Invoke(res.ButtonOverStyle);
+            return res;
+        }
+
+        //
+        // Other accessors
+        //
+
+        public bool HasKeyColumn() => KeyHandling == KeyLabelHandling.FirstColumn;
     }
 
     //
@@ -2119,7 +2257,9 @@ namespace AnyUi
             }
         }
 
-        public void ApplyHeader(AnyUiButtonHeader header, AnyUiButtonOverStyle overStyle = null)
+        public void ApplyHeader(AnyUiButtonHeader header, 
+            AnyUiButtonOverStyle overStyle = null,
+            StylePack stylePack = null)
         {
             // access
             if (header == null)
@@ -2127,6 +2267,8 @@ namespace AnyUi
 
             // style affects header
             header.Modify(overStyle);
+            if (stylePack?.ButtonOverStyle != null)
+                header.Modify(stylePack.ButtonOverStyle);
 
             // set
             Content = header.Text;

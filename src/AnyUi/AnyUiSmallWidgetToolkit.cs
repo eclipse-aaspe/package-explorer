@@ -236,11 +236,16 @@ namespace AnyUi
             AnyUiScrollBarVisibility? verticalScroll = null,
             bool isValReadOnly = false,
             AnyUiTextBox textBoxStyle = null,
+            StylePack stylePack = null,
             string plateLabelText = null)
         {
             var tb = new AnyUiTextBox();
+
             if (textBoxStyle != null)
                 tb.ApplyAsStyle(textBoxStyle);
+            if (stylePack?.TextBoxStyle != null)
+                tb.ApplyAsStyle(stylePack.TextBoxStyle);
+
             if (margin != null)
                 tb.Margin = margin;
             if (padding != null)
@@ -342,6 +347,7 @@ namespace AnyUi
             bool isEditable = false,
             AnyUiVerticalAlignment? verticalContentAlignment = null,
             AnyUiHorizontalAlignment? horizontalAlignment = null,
+            StylePack stylePack = null,
             AnyUiComboBox comboBoxStyle = null,
             string plateLabelText = null)
         {
@@ -349,6 +355,8 @@ namespace AnyUi
 
             if (comboBoxStyle != null)
                 cb.ApplyAsStyle(comboBoxStyle);
+            if (stylePack?.ComboBoxStyle != null)
+                cb.ApplyAsStyle(stylePack.ComboBoxStyle);
 
             if (cb.Margin != null)
                 cb.Margin = margin;
@@ -407,6 +415,7 @@ namespace AnyUi
             bool? modalDialogStyle = null,
             AnyUiButton buttonStyle = null,
             AnyUiButtonHeader header = null,
+            StylePack stylePack = null,
             AnyUiButtonOverStyle buttonOverStyle = null)
         {
             var but = new AnyUiButton();
@@ -416,6 +425,9 @@ namespace AnyUi
 
             if (buttonOverStyle?.Style != null)
                 but.ApplyAsStyle(buttonOverStyle.Style);
+
+            if (stylePack?.ButtonOverStyle?.Style != null)
+                but.ApplyAsStyle(stylePack.ButtonOverStyle.Style);
 
             if (margin != null)
                 but.Margin = margin;
@@ -445,7 +457,7 @@ namespace AnyUi
                 but.ImageSource = imageSource;
 
             if (header != null)
-                but.ApplyHeader(header, buttonOverStyle);
+                but.ApplyHeader(header, stylePack: stylePack);
 
             
             return (but);
@@ -461,12 +473,13 @@ namespace AnyUi
             bool? modalDialogStyle = null,
             AnyUiButton buttonStyle = null,
             AnyUiButtonHeader header = null,
+            StylePack stylePack = null,
             AnyUiButtonOverStyle buttonOverStyle = null)
         {
             var but = AddSmallButton(
                 margin, padding, content, foreground, background, setHeight, 
                 verticalAlignment, directInvoke, toolTip, imageSource, 
-                modalDialogStyle, buttonStyle, header, buttonOverStyle);
+                modalDialogStyle, buttonStyle, header, stylePack, buttonOverStyle);
 
             AnyUiGrid.SetRow(but, row);
             AnyUiGrid.SetColumn(but, col);
@@ -522,7 +535,8 @@ namespace AnyUi
             Func<object, Task<AnyUiLambdaActionBase>> menuItemLambdaAsync = null,
             AnyUiButton buttonStyle = null,
             AnyUiButtonHeader buttonHeader = null,
-            AnyUiButtonOverStyle buttonOverStyle = null)
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
+            StylePack stylePack = null)
         {
             // construct button
             var but = new AnyUiButton();
@@ -530,8 +544,11 @@ namespace AnyUi
             if (buttonStyle != null)
                 but.ApplyAsStyle(buttonStyle);
 
-            if (buttonOverStyle?.Style != null)
-                but.ApplyAsStyle(buttonOverStyle.Style);
+            // *D* if (buttonOverStyle?.Style != null)
+            // *D*     but.ApplyAsStyle(buttonOverStyle.Style);
+
+            if (stylePack?.ButtonOverStyle?.Style != null)
+                but.ApplyAsStyle(stylePack.ButtonOverStyle.Style);
 
             if (margin != null)
                 but.Margin = margin;
@@ -553,7 +570,8 @@ namespace AnyUi
             but.Content = content;
             if (buttonHeader != null)
             {
-                buttonHeader.Modify(buttonOverStyle);
+                // *D* buttonHeader.Modify(buttonOverStyle);
+                buttonHeader.Modify(stylePack?.ButtonOverStyle);
 
                 but.Content = buttonHeader.Text;
                 but.ImageSource = buttonHeader.ImageSource;
@@ -584,6 +602,7 @@ namespace AnyUi
             Func<object, Task<AnyUiLambdaActionBase>> menuItemLambdaAsync = null,
             AnyUiButton buttonStyle = null,
             AnyUiButtonHeader header = null,
+            StylePack stylePack = null,
             AnyUiButtonOverStyle buttonOverStyle = null)
         {
             // construct button
@@ -593,7 +612,9 @@ namespace AnyUi
                             foreground, background,
                             horizontalAlignment, verticalAlignment,
                             menuItemLambdaAsync,
-                            buttonStyle, header, buttonOverStyle);
+                            buttonStyle, header,
+                            stylePack: stylePack);
+                            // *D* buttonOverStyle);
 
             AnyUiGrid.SetRow(but, row);
             AnyUiGrid.SetColumn(but, col);

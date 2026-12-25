@@ -57,6 +57,14 @@ namespace MauiTestTree
                     // fonts.AddFont("material-symbols-outlined-latin-400-normal.ttf", "MaterialOutlined");
                 });
 
+            // Platform services
+            PlatformSingleton.Curr.CompleteOptionsFN = (fn) =>
+            {
+                var path = System.IO.Path.Combine(
+                        FileSystem.AppDataDirectory, fn);
+                return path;
+            };
+
 #if WINDOWS
             builder.ConfigureLifecycleEvents(events =>
             {

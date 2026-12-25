@@ -761,8 +761,9 @@ namespace AasxPackageLogic
             Action<T, bool> modifyAfterClone = null,
             Action<CopyPasteItemBase> extraAction = null,
             AasxMenu superMenu = null,
-            AnyUiButtonOverStyle buttonOverStyle = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn) /*where T : new()*/ //TODO (jtikekar, 0000-00-00): Test
+            StylePack stylePack = null
+            /* AnyUiButtonOverStyle buttonOverStyle = null,
+            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn*/) /*where T : new()*/ //TODO (jtikekar, 0000-00-00): Test
         {
             // access
             if (parentContainer == null || cpbInternal == null || sm == null || cloneEntity == null)
@@ -780,9 +781,10 @@ namespace AasxPackageLogic
                 repo: repo,
                 superMenu: superMenu,
                 useWrapFlexPanel: false,
-                keyHandling: keyHandling,
-                buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(
-                                    preference: AnyUiButtonPreference.Image),
+                stylePack: stylePack.ModifyButtonOverStyle((os) => os.Modify(
+                                    preference: AnyUiButtonPreference.Image)),
+                // *D* keyHandling: keyHandling,
+                // *D* buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(preference: AnyUiButtonPreference.Image),
                 ticketMenu: new AasxMenu()
                     .AddAction("aas-elem-cut", "Cut",
                         "Removes the currently selected element and places it in the paste buffer.",
@@ -1018,9 +1020,10 @@ namespace AasxPackageLogic
             Func<CopyPasteItemBase, bool, object> doPasteInto = null,
             AasxMenu superMenu = null,
             bool embedded = false,
-            AnyUiButtonOverStyle buttonOverStyle = null,
-            AnyUiButtonPreference buttonPreference = AnyUiButtonPreference.Image,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn) where T : Aas.IIdentifiable
+            StylePack stylePack = null) where T : Aas.IIdentifiable
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
+            // *D* AnyUiButtonPreference buttonPreference = AnyUiButtonPreference.Image,
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn) where T : Aas.IIdentifiable
         {
             // access
             if (parentContainer == null || cpbInternal == null || entity == null || cloneEntity == null)
@@ -1032,9 +1035,10 @@ namespace AasxPackageLogic
                 repo: repo,
                 superMenu: superMenu,
                 useWrapFlexPanel: false,
-                keyHandling: keyHandling,
-                buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(
-                                 preference: buttonPreference),
+                stylePack: stylePack,
+                // *D* keyHandling: keyHandling,
+                // *D* buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(
+                // *D*                  preference: buttonPreference),
                 ticketMenu: new AasxMenu()
                     .AddAction(conditional: !embedded, 
                         name: "aas-elem-cut", header: "Cut",

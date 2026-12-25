@@ -2271,7 +2271,8 @@ namespace AasxPackageLogic
             bool editMode,
             AnyUiStackPanel stack, bool hintMode = false, bool checkSmt = false,
 			AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // check, if Submodel is sitting in Repo
             var sideInfo = OnDemandListIdentifiable<Aas.ISubmodel>
@@ -2308,8 +2309,9 @@ namespace AasxPackageLogic
                     aas.Submodels, (lst) => { aas.Submodels = lst; },
                     smref, aas, "Reference:", sendUpdateEvent: evTemplate,
                     explicitParent: aas,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* keyHandling: keyHandling,
                     postActionHookAsync: async (actionName, ticket) => {
                         await Task.Yield();
                         if (actionName == "aas-elem-delete")
@@ -2399,8 +2401,9 @@ namespace AasxPackageLogic
                     "Submodel:", sendUpdateEvent: evTemplate,
                     explicitParent: aas,
                     moveDoesNotModify: true,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* keyHandling: keyHandling,
                     postActionHookAsync: async (actionName, ticket) => {
                         await Task.Yield();
                         if (actionName == "aas-elem-delete")
@@ -2460,7 +2463,8 @@ namespace AasxPackageLogic
                     setOutput: (sml) => submodel.SubmodelElements = sml,
                     superMenu: superMenu,
                     basedOnSemanticId: submodel.SemanticId,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard));
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard)));
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard));
 
                     this.AddHintBubble(stack, hintMode, new[] {
                         new HintCheck(
@@ -2481,8 +2485,8 @@ namespace AasxPackageLogic
                             .AddAction("copy-recurse", "Copy recursively",
                                 "Copy selected Submodel and children from another AAS, " +
                                 "caring for ConceptDescriptions."),
-                        buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                        preference: AnyUiButtonPreference.Both),
+                        stylePack: stylePack,
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both),
                         padding: new AnyUiThickness(5, 0, 5, 0),
                         ticketActionAsync: async (buttonNdx, ticket) =>
                         {
@@ -2566,8 +2570,8 @@ namespace AasxPackageLogic
                             icon: IconPool.Delete,
                             help: "Delete ConceptDescriptions which are referenced by semanticId of SubmodelElements " +
                             "in a given Repository or Registry."),
-                    buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                    preference: AnyUiButtonPreference.Both),
+                    stylePack: stylePack,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both),
                     padding: new AnyUiThickness(5, 0, 5, 0),
                     ticketActionAsync: async (buttonNdx, ticket) =>
                     {
@@ -2687,8 +2691,8 @@ namespace AasxPackageLogic
                             "Removes specific attrributes for each selected element.")
                         .AddAction("fix-references", "Fix References",
                             "Fix, if References first key to Identifiables use idShort instead of id."),
-                    buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                    preference: AnyUiButtonPreference.Both),
+                    stylePack: stylePack,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both),
                     padding: new AnyUiThickness(5, 0, 5, 0),
                     ticketActionAsync: async (buttonNdx, ticket) =>
                     {
@@ -2835,7 +2839,8 @@ namespace AasxPackageLogic
 
                 // render action buttons
                 var wp = AddKeyButtons(stack, "Actions:",
-                        keyHandling: keyHandling,
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
                         buttons: actionsButtons.Select((c) => Set(c, margin: new AnyUiThickness(0, 0, 0, 4))));
                 wp.Margin = new AnyUiThickness(0, 5, 0, 0);
                 wp.Padding = new AnyUiThickness(0, 0, 2, 0);
@@ -2849,8 +2854,9 @@ namespace AasxPackageLogic
                 this.DispSubmodelCutCopyPasteHelper<Aas.IReference>(actionStack2, repo, this.theCopyPaste,
                     aas.Submodels, smref, (sr) => { return new Aas.Reference(sr.Type, new List<Aas.IKey>(sr.Keys)); },
                     smref, submodel, superMenu: superMenu,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* keyHandling: keyHandling,
                     label: "Buffer:",
                     checkEquality: (r1, r2) =>
                     {
@@ -2884,8 +2890,9 @@ namespace AasxPackageLogic
                 this.DispSubmodelCutCopyPasteHelper<Aas.ISubmodel>(actionStack2, repo, this.theCopyPaste,
                     env.Submodels, submodel, (sm) => { return sm.Copy(); },
                     null, submodel, superMenu: superMenu,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* keyHandling: keyHandling,
                     label: "Buffer:",
                     checkEquality: (s1, s2) =>
                     {
@@ -2906,7 +2913,7 @@ namespace AasxPackageLogic
                 //
                 // Section: Submodel Reference
                 // 
-                var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                     "Submodel reference listed in the AAS",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
@@ -2915,7 +2922,8 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
                 // lambda use multiple times
                 Func<List<Aas.IKey>, AnyUiLambdaActionBase> lambda = (kl) =>
@@ -2925,20 +2933,22 @@ namespace AasxPackageLogic
                  };
 
                 this.AddKeyListKeys(
-                    childStack, "submodelRef", 
+                    childStack, "submodelRef",
                     smref.Keys, setSmRefNull,
                     repo,
-                    packages, PackageCentral.PackageCentral.Selector.Main, 
+                    packages, PackageCentral.PackageCentral.Selector.Main,
                     addButton: AddKeyListKeys_Button.Existing | AddKeyListKeys_Button.Blank,
                     highlightButton: AddKeyListKeys_Button.Existing,
                     addExistingEntities: "Reference Submodel ",
                     takeOverLambdaAction: new AnyUiLambdaActionRedrawAllElements(smref),
                     jumpLambda: lambda, relatedReferable: aas,
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling));
+                    stylePack: stylePack?.With(
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        textBoxStyle: LayoutHints.StyleTextBoxFor(stylePack.KeyHandling),
+                        comboBoxStyle: LayoutHints.StyleComboBoxFor(stylePack.KeyHandling),
+                        buttonPreferenceLo: AnyUiButtonPreference.Image));
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image);
             }
 
             // normal edit of the submodel
@@ -2970,7 +2980,7 @@ namespace AasxPackageLogic
                 //
                 // Section: Basic Submodel
                 // 
-                var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                     "Submodel basic data",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
@@ -2979,7 +2989,8 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
                 // HasKind
                 this.DisplayOrEditEntityModelingKind(
@@ -2989,7 +3000,8 @@ namespace AasxPackageLogic
                         "Exception: if you want to declare a Submodel, which is been standardised " +
                         "by you or a standardisation body.",
                     relatedReferable: submodel,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                // *D* keyHandling: keyHandling);
 
                 // IReferable (part 1)
                 this.DisplayOrEditEntityReferable(
@@ -2997,7 +3009,8 @@ namespace AasxPackageLogic
                     parentContainer: null, referable: submodel, indexPosition: 0,
                     hideExtensions: true,
                     superMenu: superMenu,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
                 // Identifiable
                 this.DisplayOrEditEntityIdentifiable(
@@ -3005,7 +3018,8 @@ namespace AasxPackageLogic
                     (submodel.Kind == Aas.ModellingKind.Template)
                         ? Options.Curr.TemplateIdSubmodelTemplate
                         : Options.Curr.TemplateIdSubmodelInstance,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     injectToId: new DispEditHelperModules.DispEditInjectAction(
                         auxTitles: new[] { "Rename" },
                         auxIcons: new[] { IconPool.Rename },
@@ -3105,14 +3119,16 @@ namespace AasxPackageLogic
                     addExistingEntities: Aas.KeyTypes.Referable + " " + Aas.KeyTypes.Submodel + " " +
                         Aas.KeyTypes.ConceptDescription,
                     relatedReferable: submodel,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                // *D* keyHandling: keyHandling);
 
                 // HasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
                 this.DisplayOrEditEntityHasDataSpecificationReferences(childStack, submodel.EmbeddedDataSpecifications,
                     (ds) => { submodel.EmbeddedDataSpecifications = ds; },
                     relatedReferable: submodel,
                     superMenu: superMenu,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
                 //
                 // Submodel Value
@@ -3120,14 +3136,15 @@ namespace AasxPackageLogic
 
                 if (submodel != null)
                 {
-                    var valStack = AddBorderedGroup(stack, keyHandling,
+                    var valStack = AddBorderedGroup(stack, // *D* keyHandling,
                         "Submodel value information",
                         LayoutHints.StyleHeadlineAboveHints,
                         "The value of a Submodel is its SubmodelElements.", LayoutHints.StyleHeadlineHints,
                         hintMode: hintMode,
                         bodyMargin: LayoutHints.BodyMarginLargeLarge,
                         borderStyle: LayoutHints.StyleBorderedBox,
-                        buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
                     if (submodel.SubmodelElements != null)
                         this.AddKeyValue(valStack, "# of elements", "" + submodel.SubmodelElements.Count);
@@ -3146,14 +3163,16 @@ namespace AasxPackageLogic
                     (q) => { submodel.Qualifiers = q; },
                     relatedReferable: submodel,
                     superMenu: superMenu,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                // *D* keyHandling: keyHandling);
 
-				// IReferable (part 2)
-				this.DisplayOrEditEntityReferableContinue(
-					env, stack, "Submodel ",
+                // IReferable (part 2)
+                this.DisplayOrEditEntityReferableContinue(
+                    env, stack, "Submodel ",
                     parentContainer: null, referable: submodel, indexPosition: 0,
-					hideExtensions: true, superMenu: superMenu,
-                    keyHandling: keyHandling);
+                    hideExtensions: true, superMenu: superMenu,
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
 			}
 
@@ -3179,7 +3198,8 @@ namespace AasxPackageLogic
                         packages, env, submodel, cd, editMode, repo, stack,
                         embedded: true,
                         hintMode: hintMode,
-                        keyHandling: keyHandling);
+                        stylePack: stylePack);
+                        // *D* keyHandling: keyHandling);
                 }
             }
         }
@@ -3307,7 +3327,8 @@ namespace AasxPackageLogic
             bool editMode, ModifyRepo repo,
             AnyUiStackPanel stack, bool embedded = false, bool hintMode = false, bool preventMove = false,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // info about sideInfo
             var sideInfo = OnDemandListIdentifiable<Aas.IConceptDescription>
@@ -3318,7 +3339,7 @@ namespace AasxPackageLogic
             // prepare Section: Basic Submodel
             // (but decide later when to add!)
             // 
-            var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                 "ConceptDescription basic data",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.CD,
@@ -3327,7 +3348,8 @@ namespace AasxPackageLogic
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                 borderStyle: LayoutHints.StyleBorderedBox,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                stylePack: stylePack);
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             //
             // prepare widget containers for ACTION BUTTONS
@@ -3364,8 +3386,9 @@ namespace AasxPackageLogic
                     preventMove: preventMove,
                     superMenu: superMenu,
                     moveDoesNotModify: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     postActionHookAsync: async (actionName, ticket) =>
                     {
                         await Task.Yield();
@@ -3416,9 +3439,10 @@ namespace AasxPackageLogic
                     env.ConceptDescriptions, cd, (o) => { return (o as Aas.ConceptDescription).Copy(); },
                     label: "Buffer:", superMenu: superMenu,
                     embedded: embedded,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    buttonPreference: embedded ? AnyUiButtonPreference.Both : AnyUiButtonPreference.None,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack.With(buttonPreference: embedded ? AnyUiButtonPreference.Both : AnyUiButtonPreference.None));
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* buttonPreference: embedded ? AnyUiButtonPreference.Both : AnyUiButtonPreference.None,
+                    // *D* keyHandling: keyHandling);
             }
 
             DisplayOrEditEntitySideInfo(env, stack, cd, sideInfo, "ConceptDescription", superMenu);
@@ -3431,7 +3455,8 @@ namespace AasxPackageLogic
                     indexPosition: 0,
                     hideExtensions: hideExtensions,
                     superMenu: superMenu,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     injectToIdShort: new DispEditHelperModules.DispEditInjectAction(
                         new[] { "Sync" },
                         new[] { "Copy (if target is empty) idShort to preferredName and SubmodelElement idShort." },
@@ -3476,7 +3501,8 @@ namespace AasxPackageLogic
                 this.DisplayOrEditEntityIdentifiable(
                     childStack, packages?.Main, env, "CD ", cd,
                     Options.Curr.TemplateIdConceptDescription,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     injectToId: new DispEditHelperModules.DispEditInjectAction(
                         new[] { "Rename" },
                         auxLambda: null,
@@ -3574,7 +3600,9 @@ namespace AasxPackageLogic
             {
                 this.DisplayOrEditEntityListOfReferences(childStack, cd.IsCaseOf,
                     (ico) => { cd.IsCaseOf = ico; },
-                    "isCaseOf", relatedReferable: cd, superMenu: superMenu, keyHandling: keyHandling);
+                    "isCaseOf", relatedReferable: cd, superMenu: superMenu,
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
             };
 
             // new apprpoach: model distinct sections with [Reference + Content]
@@ -3584,17 +3612,18 @@ namespace AasxPackageLogic
                 // extra Section: Embedded Data Specifications
                 // (but decide later when to add!)
                 // 
-                var edsStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                var edsStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                     "CD embedded Data Descriptions",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.DataSpecs,
                     LayoutHints.StyleHeadlineAboveHints,
-                    "Embedded data specifications provide specific attribute information for concepts from concept repositories", 
+                    "Embedded data specifications provide specific attribute information for concepts from concept repositories",
                     LayoutHints.StyleHeadlineHints,
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
                 DisplayOrEditEntityHasEmbeddedSpecification(
                     env, edsStack, cd.EmbeddedDataSpecifications,
@@ -3606,7 +3635,8 @@ namespace AasxPackageLogic
                     },
                     relatedReferable: cd, superMenu: superMenu,
                     suppressNoEdsWarning: suppressWarning,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
             };
 
 			// experimental: SMT elements
@@ -3614,9 +3644,9 @@ namespace AasxPackageLogic
 			Action lambdaExtRecs = () =>
 			{
                 var allowAddBlank = true;
-                
+
                 // members
-                var sammStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                var sammStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                     $"SAMM Extensions",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.HasExtensions,
@@ -3626,7 +3656,8 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)));
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
 
                 DisplayOrEditEntitySammExtensions(
                     env, sammStack, cd.Extensions,
@@ -3636,10 +3667,12 @@ namespace AasxPackageLogic
                     new List<Aas.IKey>(){ ExtendIDataSpecificationContent.GetKeyForIec61360() /* ,
                     new List<Aas.IKey>(){ ExtendIDataSpecificationContent.GetKeyForPhysicalUnit() */ }
                     },
-                    relatedReferable: cd, superMenu: superMenu, keyHandling: keyHandling);
+                    relatedReferable: cd, superMenu: superMenu,
+                    stylePack: stylePack);
+                // *D* keyHandling: keyHandling);
 
                 // members
-                var extStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                var extStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                     $"CD Extensions",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.HasExtensions,
@@ -3649,20 +3682,24 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)));
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
 
                 DisplayOrEditEntityExtensionRecords(
-					env, extStack, cd.Extensions,
-					(v) => { cd.Extensions = v; },
-					relatedReferable: cd, superMenu: superMenu,
+                    env, extStack, cd.Extensions,
+                    (v) => { cd.Extensions = v; },
+                    relatedReferable: cd, superMenu: superMenu,
                     allowAddBlank: allowAddBlank,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
                 DisplayOrEditEntityListOfExtension(
                     stack: extStack, extensions: cd.Extensions,
                     setOutput: (v) => { cd.Extensions = v; },
                     withoutActionPanel: allowAddBlank,
-                    relatedReferable: cd, superMenu: superMenu, keyHandling: keyHandling);
+                    relatedReferable: cd, superMenu: superMenu,
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
             };
 
@@ -3930,6 +3967,8 @@ namespace AasxPackageLogic
             actionWrapPanel.Add(actionStack2);
             stack.Add(actionWrapPanel);
 
+            var stylePack = new StylePack();
+
             //
             // Submodel Element GENERAL
             //
@@ -3960,26 +3999,28 @@ namespace AasxPackageLogic
                 // entities helper
                 if (parentContainer != null && parentContainer is Aas.Submodel && wrapper != null)
                     this.EntityListUpDownDeleteHelper<Aas.ISubmodelElement>(
-                        actionStack1, repo, 
+                        actionStack1, repo,
                         (parentContainer as Aas.Submodel).SubmodelElements,
                         (lst) => { (parentContainer as Aas.Submodel).SubmodelElements = lst; },
                         wrapper, alternativeFocus: parentContainer,
                         label: "SubmodelElement:", nextFocus: wrapper, sendUpdateEvent: evTemplate,
                         superMenu: superMenu,
-                        buttonOverStyle: LayoutHints.StyleButtonStandard,
-                        keyHandling: keyHandling);
+                        stylePack: stylePack);
+                // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                // *D* keyHandling: keyHandling);
 
                 if (parentContainer != null && parentContainer is Aas.SubmodelElementCollection &&
                         wrapper != null)
                     this.EntityListUpDownDeleteHelper<Aas.ISubmodelElement>(
-                        actionStack1, repo, 
+                        actionStack1, repo,
                         (parentContainer as Aas.SubmodelElementCollection).Value,
                         (lst) => { (parentContainer as Aas.SubmodelElementCollection).Value = lst; },
                         wrapper, alternativeFocus: parentContainer, label: "SubmodelElement:",
                         nextFocus: wrapper, sendUpdateEvent: evTemplate,
                         superMenu: superMenu,
-                        buttonOverStyle: LayoutHints.StyleButtonStandard,
-                        keyHandling: keyHandling);
+                        stylePack: stylePack);
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                        // *D* keyHandling: keyHandling);
 
                 // although SML is the ideal case for acceleration, the calculation/ display of
                 // the index position prevents us from this
@@ -3993,8 +4034,9 @@ namespace AasxPackageLogic
                         wrapper, alternativeFocus: parentContainer, label: "SubmodelElement:",
                         nextFocus: wrapper, sendUpdateEvent: null,
                         superMenu: superMenu,
-                        buttonOverStyle: LayoutHints.StyleButtonStandard,
-                        keyHandling: keyHandling);
+                        stylePack: stylePack);
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                        // *D* keyHandling: keyHandling);
 
                 if (parentContainer != null && parentContainer is Aas.Entity && wrapper != null)
                     this.EntityListUpDownDeleteHelper<Aas.ISubmodelElement>(
@@ -4004,8 +4046,9 @@ namespace AasxPackageLogic
                         wrapper, env, "SubmodelElement:",
                         nextFocus: wrapper, sendUpdateEvent: evTemplate,
                         superMenu: superMenu,
-                        buttonOverStyle: LayoutHints.StyleButtonStandard,
-                        keyHandling: keyHandling);
+                        stylePack: stylePack);
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                        // *D* keyHandling: keyHandling);
 
                 // refactor?
                 if (parentContainer != null && parentContainer is Aas.IReferable)
@@ -4326,14 +4369,15 @@ namespace AasxPackageLogic
                     },
                     superMenu: superMenu,
                     basedOnSemanticId: sme.SemanticId,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard));
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard)));
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard));
 
-                                this.AddHintBubble(stack, hintMode, new[] {
-                                        new HintCheck(
-                                            () => { return this.packages.AuxAvailable;  },
-                                            "You have opened an auxiliary AASX package. You can copy elements from it!",
-                                            severityLevel: HintCheck.Severity.Notice)
-                                    });
+                this.AddHintBubble(stack, hintMode, new[] {
+                        new HintCheck(
+                            () => { return this.packages.AuxAvailable;  },
+                            "You have opened an auxiliary AASX package. You can copy elements from it!",
+                            severityLevel: HintCheck.Severity.Notice)
+                    });
 
 
                 //DispSmeListAddNewHelper(env, stack, repo,
@@ -4453,8 +4497,9 @@ namespace AasxPackageLogic
             if (actionsButtons.Count > 0)
             {
                 var wp = AddKeyButtons(stack, "Actions:",
-                        keyHandling: keyHandling,
-                        buttons: actionsButtons.Select((c) => Set(c, margin: new AnyUiThickness(0, 0, 0, 4))));
+                            stylePack: stylePack,
+                            // *D* keyHandling: keyHandling,
+                            buttons: actionsButtons.Select((c) => Set(c, margin: new AnyUiThickness(0, 0, 0, 4))));
                 wp.Margin = new AnyUiThickness(0, 5, 0, 0);
                 wp.Padding = new AnyUiThickness(0, 0, 2, 0);
             }
@@ -4465,7 +4510,7 @@ namespace AasxPackageLogic
 
             if (editMode && sme is Aas.Operation smo)
             {
-                var substack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                var substack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                     "OperationVariables",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.OperationAttributes,
@@ -4474,7 +4519,8 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    stylePack: stylePack);
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
                 // over in, out, inout vars
                 bool noVarsAny = true;
@@ -4656,7 +4702,8 @@ namespace AasxPackageLogic
 
                 // no, add these buttons
                 AddKeyButtons(substack, "Op.Variables",
-                        keyHandling: keyHandling,
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
                         buttons: buttons);
             }
 
@@ -4732,7 +4779,7 @@ namespace AasxPackageLogic
                 //
                 // Section: Basic SubmodelElement
                 // 
-                var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                     $"SME basic data ({"" + sme?.GetSelfDescription().AasElementName})",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
@@ -4741,7 +4788,8 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    stylePack: stylePack);
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
                 // IReferable (part 1)
                 this.DisplayOrEditEntityReferable(
@@ -4749,7 +4797,8 @@ namespace AasxPackageLogic
                     parentContainer: parentContainer, referable: sme, indexPosition: indexPosition,
                     hideExtensions: true,
                     superMenu: superMenu,
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     injectToIdShort: new DispEditHelperModules.DispEditInjectAction(
                         auxTitles: new[] { "Sync" },
                         auxToolTips: new[] { "Copy (if target is empty) idShort " +
@@ -4792,7 +4841,9 @@ namespace AasxPackageLogic
                     "a company / consortia repository.",
                     checkForCD: true,
                     addExistingEntities: Aas.KeyTypes.ConceptDescription.ToString(),
-                    cpb: theCopyPaste, relatedReferable: sme, keyHandling: keyHandling);
+                    cpb: theCopyPaste, relatedReferable: sme,
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
                 //
                 // create a place for the SME Value information
@@ -4806,7 +4857,7 @@ namespace AasxPackageLogic
                     if (concept.HasValue)
                     {
                         // specific anchor point
-                        valStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                        valStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                             Enum.GetName(typeof(Aas.AasSubmodelElements), elem) + " value information",
                             AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                             concept.Value,
@@ -4816,12 +4867,13 @@ namespace AasxPackageLogic
                             hintMode: hintMode,
                             bodyMargin: LayoutHints.BodyMarginLargeLarge,
                             borderStyle: LayoutHints.StyleBorderedBox,
-                            buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                            // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
                     }
                     else
                     {
                         // basic anchor point for this
-                        valStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                        valStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                             "SME value information",
                             AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                             AasxPredefinedConcepts.IdtaSpecs.Concept.SmeGeneral,
@@ -4830,27 +4882,35 @@ namespace AasxPackageLogic
                             hintMode: true,
                             bodyMargin: LayoutHints.BodyMarginLargeLarge,
                             borderStyle: LayoutHints.StyleBorderedBox,
-                            buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                            // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
                     }
                 }
 
                 // Qualifiable: qualifiers are MULTIPLE structures with possible references. 
                 // That is: multiple x multiple keys!
                 this.DisplayOrEditEntityQualifierCollection(
-                    stack, "SME ", sme.Qualifiers, 
+                    stack, "SME ", sme.Qualifiers,
                     (q) => { sme.Qualifiers = q; }, relatedReferable: sme,
-                    superMenu: superMenu, keyHandling: keyHandling);
+                    superMenu: superMenu,
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
                 // HasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
-                this.DisplayOrEditEntityHasDataSpecificationReferences(childStack, sme.EmbeddedDataSpecifications,
-                (ds) => { sme.EmbeddedDataSpecifications = ds; }, 
-                relatedReferable: sme, superMenu: superMenu, keyHandling: keyHandling);
+                this.DisplayOrEditEntityHasDataSpecificationReferences(
+                    childStack, sme.EmbeddedDataSpecifications,
+                    (ds) => { sme.EmbeddedDataSpecifications = ds; }, 
+                    relatedReferable: sme, superMenu: superMenu, 
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
 				// IReferable (part 2)
 				this.DisplayOrEditEntityReferableContinue(
 					env, stack, "SME ",
 					parentContainer: null, referable: sme, indexPosition: 0,
-					hideExtensions: true, superMenu: superMenu, keyHandling: keyHandling);
+					hideExtensions: true, superMenu: superMenu, 
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
 
 				//
 				// ConceptDescription <- via semantic ID ?!
@@ -4873,7 +4933,9 @@ namespace AasxPackageLogic
                         DisplayOrEditAasEntityConceptDescription(
                             packages, env, sme, cd, editMode, repo, stack,
                             embedded: true,
-                            hintMode: hintMode, superMenu: superMenu, keyHandling: keyHandling);
+                            hintMode: hintMode, superMenu: superMenu,
+                            stylePack: stylePack);
+                            // *D* keyHandling: keyHandling);
                     }
                 }
 
@@ -4900,11 +4962,12 @@ namespace AasxPackageLogic
                     valStack, "valueType", Aas.Stringification.ToString(p.ValueType), null, repo,
                     containingObject: p,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -4943,11 +5006,12 @@ namespace AasxPackageLogic
                     valStack, "value", p.Value, null, repo,
                     containingObject: p,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -5011,7 +5075,8 @@ namespace AasxPackageLogic
 
                 if (SafeguardAccess(
                         valStack, repo, p.ValueId, "valueId:", "Create valueId!",
-                        keyHandling: keyHandling,
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
                         actionAsync: async (v) =>
                         {
                             await Task.Yield();
@@ -5024,14 +5089,15 @@ namespace AasxPackageLogic
 
                     if (hintMode)
                     {
-                        AddHeadline(valStack, keyHandling,
+                        AddHeadline(valStack, // *D* keyHandling,
                             $"ValueId",
                             LayoutHints.StyleHeadline2AboveHints,
                             "Reference to the global unique ID of a coded value",
                             LayoutHints.StyleHeadlineHints,
                             hintMode: true,
                             bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                            buttonOverStyle: LayoutHints.StyleButtonStandard);
+                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard));
+                            // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
                     }
 
                     this.AddKeyReference(
@@ -5043,14 +5109,18 @@ namespace AasxPackageLogic
                         highlightButton: AddKeyListKeys_Button.Existing,
                         addExistingEntities: "All", // no restriction
                         relatedReferable: p,
-                        keyHandling: keyHandling,
-                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                        buttonPreferenceLo: AnyUiButtonPreference.Image,
-                        keyStyleLeft: LayoutHints.StyleLeftKey,
-                        keyStyleAbove: LayoutHints.StyleHeadingItems,
-                        textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                        comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                        stylePack: stylePack.With(
+                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            buttonPreferenceLo: AnyUiButtonPreference.Image),
+                        // *D* keyHandling: keyHandling,
+                        // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                        // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                        // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                        // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                         showRefSemId: false, // not necessary, I think
                         emitCustomEvent: (rf) => { this.AddDiaryEntry(rf, new DiaryEntryUpdateValue()); },
                         auxContextHeader: new AnyUiContextMenuHeaderList(new[] {
@@ -5087,7 +5157,8 @@ namespace AasxPackageLogic
                     });
                 if (SafeguardAccess(
                         valStack, repo, mlp.Value, "value:", "Create language(s) value!",
-                        keyHandling: keyHandling,
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
                         actionAsync: async (v) =>
                         {
                             await Task.Yield();
@@ -5103,14 +5174,19 @@ namespace AasxPackageLogic
                         valStack, "value", mlp.Value, repo,
                         relatedReferable: mlp,
                         setNullList: () => mlp.Value = null,
-                        keyHandling: keyHandling,
-                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                        buttonPreferenceLo: AnyUiButtonPreference.Image,
-                        buttonPreferenceHi: AnyUiButtonPreference.Both,
-                        keyStyleAbove: LayoutHints.StyleHeadingItems,
-                        textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                        comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                        stylePack: stylePack.With(
+                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            buttonPreferenceLo: AnyUiButtonPreference.Image,
+                            buttonPreferenceHi: AnyUiButtonPreference.Both),
+                        // *D* keyHandling: keyHandling,
+                        // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        // *D* buttonPreferenceHi: AnyUiButtonPreference.Both,
+                        // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                        // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                        // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                         bodyMargin: LayoutHints.BodyMarginLargeLarge,
                         emitCustomEvent: (rf) => {
                             // primary
@@ -5151,7 +5227,8 @@ namespace AasxPackageLogic
 
                 if (SafeguardAccess(
                         valStack, repo, mlp.ValueId, "valueId:", "Create valueId!",
-                        keyHandling: keyHandling,
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
                         actionAsync: async (v) =>
                         {
                             await Task.Yield();
@@ -5168,14 +5245,18 @@ namespace AasxPackageLogic
                         addButton: AddKeyListKeys_Button.Blank | AddKeyListKeys_Button.Existing,
                         addExistingEntities: Aas.Stringification.ToString(Aas.KeyTypes.GlobalReference),
                         relatedReferable: mlp,
-                        keyHandling: keyHandling,
-                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                        buttonPreferenceLo: AnyUiButtonPreference.Image,
-                        keyStyleLeft: LayoutHints.StyleLeftKey,
-                        keyStyleAbove: LayoutHints.StyleHeadingItems,
-                        textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                        comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                        stylePack: stylePack.With(
+                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            buttonPreferenceLo: AnyUiButtonPreference.Image),
+                        // *D* keyHandling: keyHandling,
+                        // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                        // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                        // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                        // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                         bodyMargin: LayoutHints.BodyMarginLargeLarge,
                         emitCustomEvent: (rf) => { this.AddDiaryEntry(rf, new DiaryEntryUpdateValue()); });
                 }
@@ -5197,11 +5278,12 @@ namespace AasxPackageLogic
                     valStack, "valueType", Aas.Stringification.ToString(rng.ValueType), null, repo,
                     containingObject: rng,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxMinWidth: 190,
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -5236,11 +5318,12 @@ namespace AasxPackageLogic
                     valStack, "min", rng.Min, null, repo,
                     containingObject: rng,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxMinWidth: 190,
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -5266,11 +5349,12 @@ namespace AasxPackageLogic
                     valStack, "max", rng.Max, null, repo,
                     containingObject: rng,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxMinWidth: 190,
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -5291,7 +5375,9 @@ namespace AasxPackageLogic
                     {
                         fl.Value = fn;
                         fl.ContentType = ct;
-                    }, fl, keyHandling);
+                    }, fl,
+                    stylePack: stylePack);
+                    // *D* keyHandling);
             }
             else if (sme is Aas.Blob blb)
             {
@@ -5740,7 +5826,7 @@ namespace AasxPackageLogic
             {
                 this.AddGroup(stack, "SubmodelElementCollection", this.levelColors.MainSection);
 
-                AddHeadlineForIdtaSpec(valStack, keyHandling,
+                AddHeadlineForIdtaSpec(valStack, // *D* keyHandling,
                     $"SubmodelElementCollection",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.SubmodelElementCollection,
@@ -5749,7 +5835,8 @@ namespace AasxPackageLogic
                     LayoutHints.StyleHeadlineHints,
                     hintMode: hintMode,
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard);
+                    stylePack: stylePack);
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
 
                 AddKeyInfo(valStack,
                     "SMC values",
@@ -5763,7 +5850,7 @@ namespace AasxPackageLogic
             }
             else if (sme is Aas.SubmodelElementList sml)
             {
-                AddHeadlineForIdtaSpec(valStack, keyHandling,
+                AddHeadlineForIdtaSpec(valStack, // *D* keyHandling,
                     $"SubmodelElementList",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.SubmodelElementList,
@@ -5772,7 +5859,8 @@ namespace AasxPackageLogic
                     LayoutHints.StyleHeadlineHints,
                     hintMode: hintMode,
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard);
+                    stylePack: stylePack);
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
 
                 AddKeyInfo(valStack,
                     "SML values",
@@ -5813,11 +5901,12 @@ namespace AasxPackageLogic
                     null, repo,
                     containingObject: sml,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxMinWidth: 190,
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -5848,11 +5937,12 @@ namespace AasxPackageLogic
                     null, repo,
                     containingObject: sml,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxMinWidth: 190,
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -5883,7 +5973,9 @@ namespace AasxPackageLogic
 
                 // add the keys
                 if (this.SafeguardAccess(
-                        valStack, repo, sml.SemanticIdListElement, "semanticIdListElement:", keyHandling: keyHandling,
+                        valStack, repo, sml.SemanticIdListElement, "semanticIdListElement:",
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
                         actionStr: "Create semanticIdListElement",
                         actionAsync: async (v) =>
                         {
@@ -5929,14 +6021,18 @@ namespace AasxPackageLogic
                             return new AnyUiLambdaActionNavigateTo(sml.SemanticIdListElement);
                         },
                         relatedReferable: sml,
-                        keyHandling: keyHandling,
-                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                        buttonPreferenceLo: AnyUiButtonPreference.Image,
-                        keyStyleLeft: LayoutHints.StyleLeftKey,
-                        keyStyleAbove: LayoutHints.StyleHeadingItems,
-                        textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                        comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                        stylePack: stylePack.With(
+                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            buttonPreferenceLo: AnyUiButtonPreference.Image),
+                        // *D* keyHandling: keyHandling,
+                        // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                        // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                        // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                        // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                         auxContextHeader: new AnyUiContextMenuHeaderList(new[] {
                             new AnyUiContextMenuHeaderIconSource(0, IconPool.AutoDetect, "Auto-detect")
                         }),
@@ -6190,6 +6286,15 @@ namespace AasxPackageLogic
             VisualElementGeneric entity,
             IMainWindow mainWindow)
         {
+
+            var stylePack = (new StylePack() { 
+                    ButtonPreferenceLowClear = LayoutHints.ButtonPrefLowClear,
+                    TextBoxStyle = LayoutHints.StyleTextBoxFor(keyHandling),
+                    ComboBoxStyle = LayoutHints.StyleComboBoxFor(keyHandling),
+                }).With(
+                    buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    keyLabelHandling: keyHandling);
+
             if (entity is VisualElementEnvironmentItem veei)
             {
                 DisplayOrEditAasEntityAasEnv(
@@ -6220,8 +6325,8 @@ namespace AasxPackageLogic
 
                 // edit
                 DisplayOrEditAasEntitySubmodelOrRef(
-                    packages, vesmref.thePackage, vesmref.theEnv, aas, 
-                    vesmref.theSubmodelRef, 
+                    packages, vesmref.thePackage, vesmref.theEnv, aas,
+                    vesmref.theSubmodelRef,
                     () =>
                     {
                         vesmref.theAas.Remove(vesmref.theSubmodelRef);
@@ -6229,7 +6334,9 @@ namespace AasxPackageLogic
                     vesmref.theSubmodel,
                     editMode, stack,
                     hintMode: hintMode, checkSmt: checkSmt,
-					superMenu: superMenu, keyHandling: keyHandling);
+                    superMenu: superMenu,
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
             }
             else if (entity is VisualElementSubmodel vesm && vesm.theSubmodel != null)
             {
@@ -6239,7 +6346,9 @@ namespace AasxPackageLogic
                     submodel: vesm.theSubmodel, 
                     editMode: editMode, stack: stack,
                     hintMode: hintMode, checkSmt: checkSmt,
-					superMenu: superMenu, keyHandling: keyHandling);
+					superMenu: superMenu, 
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
             }
             else if (entity is VisualElementSubmodelStub vesms && vesms.theSideInfo != null)
             {

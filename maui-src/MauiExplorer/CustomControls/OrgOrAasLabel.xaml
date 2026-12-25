@@ -24,6 +24,7 @@
                     Dark="{StaticResource Primary}" />
             </Grid.BackgroundColor>
 
+            <!--
             <Image HorizontalOptions="Start"
                    VerticalOptions="Center"
                    MaximumHeightRequest="32"
@@ -41,6 +42,13 @@
                 </Image.Source>
 
             </Image>
+            -->
+            <Image Source="{AppThemeBinding Light=logo_idta_200x60_light.png,
+                                Dark=logo_idta_188_dark.png}"
+               HorizontalOptions="Start"
+               VerticalOptions="Center"
+               MaximumHeightRequest="32"
+               Margin="0,8,0,8" />
 
         </Grid>
 
@@ -49,6 +57,7 @@
               RowDefinitions="*, *"
               Margin="0" Padding="0">
 
+            <!--
             <Image Grid.Column="0" Grid.Row="0" Grid.RowSpan="2"
                 MaximumWidthRequest="48" MinimumWidthRequest="24"
                 HorizontalOptions="Start"
@@ -64,6 +73,13 @@
                     </AppThemeBinding>
                 </Image.Source>
             </Image>
+            -->
+            <Image Source="{AppThemeBinding Light=idta_aas_asset_logo_small_rgb.png,
+                Dark=idta_aas_asset_logo_small_invert_rgb.png}"
+                Grid.Column="0" Grid.Row="0" Grid.RowSpan="2"
+                MaximumWidthRequest="48" MinimumWidthRequest="24"
+                HorizontalOptions="Start"
+                VerticalOptions="Center" />
 
             <Border x:Name="AasIdBorder"
                     Grid.Column="1" Grid.Row="0" 

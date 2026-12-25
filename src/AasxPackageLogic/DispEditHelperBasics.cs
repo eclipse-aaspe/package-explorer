@@ -120,6 +120,7 @@ namespace AasxPackageLogic
         }
     }
 
+
     /// <summary>
     /// This class provides hints, how different controls are placed in the UI in terms of layout.
     /// </summary>
@@ -176,9 +177,9 @@ namespace AasxPackageLogic
         /// <summary>
         /// Returns style depening on key label handling
         /// </summary>
-        public AnyUiTextBox StyleTextBoxFor(DispEditHelperBasics.KeyLabelHandling klh)
+        public AnyUiTextBox StyleTextBoxFor(KeyLabelHandling klh)
         {
-            if (klh == DispEditHelperBasics.KeyLabelHandling.Above_LabelPlate)
+            if (klh == KeyLabelHandling.Above_LabelPlate)
                 return StyleTextBoxPlateLabel;
             else
                 return StyleTextBox;
@@ -197,9 +198,9 @@ namespace AasxPackageLogic
         /// <summary>
         /// Returns style depening on key label handling
         /// </summary>
-        public AnyUiComboBox StyleComboBoxFor(DispEditHelperBasics.KeyLabelHandling klh)
+        public AnyUiComboBox StyleComboBoxFor(KeyLabelHandling klh)
         {
-            if (klh == DispEditHelperBasics.KeyLabelHandling.Above_LabelPlate)
+            if (klh == KeyLabelHandling.Above_LabelPlate)
                 return StyleComboBoxPlateLabel;
             else
                 return StyleComboBox;
@@ -314,9 +315,7 @@ namespace AasxPackageLogic
 
         public DispLevelColors levelColors = null;
 
-        public enum FirstColumnWidth { No, Standard, Small, Large }
-
-        public enum KeyLabelHandling { FirstColumn, No, Above, Above_LabelPlate }
+        public enum FirstColumnWidth { No, Standard, Small, Large }        
 
         public const int valueFieldsMinWidth = 50;
 
@@ -504,14 +503,15 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
-        public AnyUiStackPanel AddHeadline(AnyUiStackPanel view, KeyLabelHandling keyHandling,
+        public AnyUiStackPanel AddHeadline(AnyUiStackPanel view, // *D* KeyLabelHandling keyHandling,
             string heading,
             AnyUiSelectableTextBlock headingStyle = null,
             string hint = null,
             AnyUiSelectableTextBlock hintStyle = null,
             bool hintMode = false,
             AnyUiThickness bodyMargin = null,
-            AnyUiButtonOverStyle buttonOverStyle = null,
+            StylePack stylePack = null,
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
             AnyUiButtonHeader auxContextButtonHeader = null,
             AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
             Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null,
@@ -562,7 +562,8 @@ namespace AasxPackageLogic
                             g, 0, 3,
                             header: auxContextButtonHeader,
                             menuHeaders: auxContextMenuHeaders,
-                            buttonOverStyle: buttonOverStyle,
+                            stylePack: stylePack,
+                            // *D* buttonOverStyle: buttonOverStyle,
                             menuItemLambdaAsync: auxContextLambdaAsync);
                 }
 
@@ -576,7 +577,7 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
-        public AnyUiStackPanel AddHeadlineForIdtaSpec(AnyUiStackPanel view, KeyLabelHandling keyHandling,
+        public AnyUiStackPanel AddHeadlineForIdtaSpec(AnyUiStackPanel view, // *D* KeyLabelHandling keyHandling,
             string heading,
             AasxPredefinedConcepts.IdtaSpecs.Part part,
             AasxPredefinedConcepts.IdtaSpecs.Concept concept,
@@ -585,18 +586,20 @@ namespace AasxPackageLogic
             AnyUiSelectableTextBlock hintStyle = null,
             bool hintMode = false,
             AnyUiThickness bodyMargin = null,
-            AnyUiButtonOverStyle buttonOverStyle = null,
+            StylePack stylePack = null,
+            // AnyUiButtonOverStyle buttonOverStyle = null,
             AnyUiButtonHeader auxContextButtonHeader = null,
             AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
             Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null,
             Func<object, Task<AnyUiLambdaActionBase>> headingLinkLambda = null)
         {
             return AddHeadline(
-                view, keyHandling,
+                view, // *D* keyHandling,
                 heading, headingStyle,
                 hint, hintStyle, hintMode,
                 bodyMargin,
-                buttonOverStyle,
+                stylePack: stylePack,
+                // *D* buttonOverStyle,
                 auxContextButtonHeader,
                 auxContextMenuHeaders,
                 auxContextLambdaAsync,
@@ -619,7 +622,7 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
-        public AnyUiStackPanel AddBorderedGroup(AnyUiStackPanel parentView, KeyLabelHandling keyHandling,
+        public AnyUiStackPanel AddBorderedGroup(AnyUiStackPanel parentView, // *D* KeyLabelHandling keyHandling,
             string heading,
             AnyUiSelectableTextBlock headingStyle = null,
             string hint = null,
@@ -627,14 +630,15 @@ namespace AasxPackageLogic
             bool hintMode = false,
             AnyUiThickness bodyMargin = null,
             AnyUiBorder borderStyle = null,
-            AnyUiButtonOverStyle buttonOverStyle = null,
+            StylePack stylePack = null,
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
             AnyUiButtonHeader auxContextButtonHeader = null,
             AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
             Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null,
             Func<object, Task<AnyUiLambdaActionBase>> headingLinkLambda = null)
         {
             // distinct two modes
-            if (keyHandling == KeyLabelHandling.FirstColumn)
+            if (stylePack == null || stylePack.KeyHandling == KeyLabelHandling.FirstColumn)
             {
                 // Idea: continue to add view, re-use the view in order to have first column very stable width,
                 // basically have a heading but not a bordered group
@@ -673,7 +677,8 @@ namespace AasxPackageLogic
                             g, 0, 3,
                             header: auxContextButtonHeader,
                             menuHeaders: auxContextMenuHeaders,
-                            buttonOverStyle: buttonOverStyle,
+                            stylePack: stylePack,
+                            // *D* buttonOverStyle: buttonOverStyle,
                             menuItemLambdaAsync: auxContextLambdaAsync),
                         rowSpan: 3);
                 }
@@ -729,7 +734,8 @@ namespace AasxPackageLogic
                         g, 0, 3,
                         header: auxContextButtonHeader,
                         menuHeaders: auxContextMenuHeaders,
-                        buttonOverStyle: buttonOverStyle,
+                        stylePack: stylePack,
+                        // *D* buttonOverStyle: buttonOverStyle,
                         menuItemLambdaAsync: auxContextLambdaAsync),
                         rowSpan: 2);
                 }
@@ -749,7 +755,7 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
-        public AnyUiStackPanel AddBorderedGroupForIdtaSpec(AnyUiStackPanel parentView, KeyLabelHandling keyHandling,
+        public AnyUiStackPanel AddBorderedGroupForIdtaSpec(AnyUiStackPanel parentView, // *D* KeyLabelHandling keyHandling,
             string heading,
             AasxPredefinedConcepts.IdtaSpecs.Part part,
             AasxPredefinedConcepts.IdtaSpecs.Concept concept,
@@ -759,18 +765,20 @@ namespace AasxPackageLogic
             bool hintMode = false,
             AnyUiThickness bodyMargin = null,
             AnyUiBorder borderStyle = null,
-            AnyUiButtonOverStyle buttonOverStyle = null,
+            StylePack stylePack = null,
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
             AnyUiButtonHeader auxContextButtonHeader = null,
             AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
             Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null)
         {
             return AddBorderedGroup(
-                parentView, keyHandling,
+                parentView, // *D* keyHandling,
                 heading, headingStyle,
                 hint, hintStyle, hintMode,
                 bodyMargin,
                 borderStyle,
-                buttonOverStyle,
+                stylePack: stylePack,
+                // *D* buttonOverStyle,
                 auxContextButtonHeader,
                 auxContextMenuHeaders,
                 auxContextLambdaAsync,
@@ -793,13 +801,14 @@ namespace AasxPackageLogic
         /// </summary>
         public AnyUiWrapPanel AddKeyButtons(
             AnyUiStackPanel view, string key, IEnumerable<AnyUiControl> buttons,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (view == null || buttons == null)
                 return null;
 
-            if (keyHandling == KeyLabelHandling.FirstColumn)
+            if (stylePack == null || stylePack.KeyHandling == KeyLabelHandling.FirstColumn)
             {
                 // Grid with two columns
                 var g = AddSmallGrid(1, 2, new[] { "#", "*" });
@@ -815,7 +824,7 @@ namespace AasxPackageLogic
                     panel.Add(b);
                 return panel;
             }
-            else if (keyHandling == KeyLabelHandling.Above)
+            else if (stylePack.KeyHandling == KeyLabelHandling.Above)
             {
                 throw new NotImplementedException("AddKeyButtons::KeyLabelHandling.Above");
             }
@@ -827,8 +836,6 @@ namespace AasxPackageLogic
                 view.Add(panel);
                 return panel;
             }
-
-            return null;
         }
 
         public void AddInfoText(
@@ -961,7 +968,8 @@ namespace AasxPackageLogic
 			bool keyVertCenter = false,
             bool auxButtonOverride = false,
             bool isValueReadOnly = false,
-            AnyUiButtonOverStyle buttonOverStyle = null)
+            StylePack stylePack = null)
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null)
         {
             var auxButtons = new AnyUiButtonHeaderList(
                                     headers: auxButtonTitles,
@@ -974,8 +982,8 @@ namespace AasxPackageLogic
 
             AddKeyValue(
                 view, key, value, nullValue, repo, setValueAsync, comboBoxItems, comboBoxIsEditable,
-                auxButtons, 
-                auxButtonLambdaAsync, 
+                auxButtons,
+                auxButtonLambdaAsync,
                 takeOverLambdaAction,
                 (value == null) ? 0 : value.GetHashCode(), containingObject: containingObject,
                 limitToOneRowForNoEdit: limitToOneRowForNoEdit,
@@ -984,7 +992,8 @@ namespace AasxPackageLogic
                 maxLines: maxLines,
                 keyVertCenter: keyVertCenter,
                 isValueReadOnly: isValueReadOnly,
-                buttonOverStyle: buttonOverStyle);
+                stylePack: stylePack);
+                // *D* buttonOverStyle: buttonOverStyle);
         }
 
         /// <summary>
@@ -1022,7 +1031,8 @@ namespace AasxPackageLogic
             bool keyVertCenter = false,
             bool auxButtonOverride = false,
             bool isValueReadOnly = false,
-            AnyUiButtonOverStyle buttonOverStyle = null)
+            StylePack stylePack = null)
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null)
         {
             AddKeyValue(
                 view, key, value, nullValue, repo, setValueAsync, comboBoxItems, comboBoxIsEditable,
@@ -1036,7 +1046,8 @@ namespace AasxPackageLogic
                 maxLines: maxLines,
                 keyVertCenter: keyVertCenter,
                 isValueReadOnly: isValueReadOnly,
-                buttonOverStyle: buttonOverStyle,
+                stylePack: stylePack,
+                // *D* buttonOverStyle: buttonOverStyle,
                 auxButtonOverride: auxButtonOverride);
         }
 
@@ -1079,10 +1090,11 @@ namespace AasxPackageLogic
             bool auxButtonOverride = false,
             bool isValueReadOnly = false,
             bool topContextMenu = true,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
-            AnyUiButtonOverStyle buttonOverStyle = null,
-            AnyUiTextBox textBoxStyle = null,
-            AnyUiComboBox comboBoxStyle = null,
+            StylePack stylePack = null,
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
+            // *D* AnyUiTextBox textBoxStyle = null,
+            // *D* AnyUiComboBox comboBoxStyle = null,
             AnyUiThickness bodyMargin = null)
         {
             // draw anyway?
@@ -1106,7 +1118,7 @@ namespace AasxPackageLogic
                 || (repo != null && auxButtons.Count > 0 && auxButtonLambdaAsync != null);
 
             // Grid
-            var hasKeyCol = keyHandling == KeyLabelHandling.FirstColumn;
+            var hasKeyCol = (stylePack == null) || (stylePack.KeyHandling == KeyLabelHandling.FirstColumn);
 
             var g = AddSmallGrid(1, 2, new[] { "#", "*" }, 
                         margin: bodyMargin);
@@ -1173,7 +1185,8 @@ namespace AasxPackageLogic
                     maxWidth: maxWidth,
                     items: comboBoxItems,
                     isEditable: comboBoxIsEditable,
-                    comboBoxStyle: comboBoxStyle,
+                    stylePack: stylePack,
+                    // *D* comboBoxStyle: comboBoxStyle,
                     plateLabelText: key);
                 AnyUiUIElement.RegisterControl(cb, setValueAsync: setValueAsync, takeOverLambda: takeOverLambdaAction);
 
@@ -1189,7 +1202,9 @@ namespace AasxPackageLogic
                 var tb = AddSmallTextBoxTo(
                     g, 0, 1, margin: new AnyUiThickness(0, 2, 4, 2), text: "" + value, 
                     isValReadOnly: isValueReadOnly,  
-                    textBoxStyle: textBoxStyle, plateLabelText: key);
+                    stylePack: stylePack,
+                    // *D* textBoxStyle: textBoxStyle, 
+                    plateLabelText: key);
                 // multiple lines
                 if (maxLines > 0)
                     tb.MaxLines = maxLines;
@@ -1224,7 +1239,8 @@ namespace AasxPackageLogic
                                 g, 0, 2 + i,
                                 margin: new AnyUiThickness(2, 2, 2, 2),
                                 padding: new AnyUiThickness(5, 0, 5, 0),
-                                buttonOverStyle: buttonOverStyle,
+                                stylePack: stylePack,
+                                // *D* buttonOverStyle: buttonOverStyle,
                                 header: auxButtons[i]),
                                 setValueAsync: lmbAsync) as AnyUiButton;
                     }
@@ -1241,7 +1257,8 @@ namespace AasxPackageLogic
                                 g, 0, 2,
                                 header: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                                         "More options in context menu."),
-                                buttonOverStyle: buttonOverStyle.Modify(preference: AnyUiButtonPreference.Image),
+                                stylePack: stylePack,
+                                // *D* buttonOverStyle: buttonOverStyle.Modify(preference: AnyUiButtonPreference.Image),
                                 menuHeaders: menuHeaders,
                                 margin: new AnyUiThickness(2, 2, 2, 2),
                                 padding: new AnyUiThickness(5, 0, 5, 0),
@@ -1439,7 +1456,7 @@ namespace AasxPackageLogic
 
         /// <summary>
         /// Generates a button with a context menu attached, which can also
-        /// be commended by tickets.
+        /// be commanded by tickets.
         /// </summary>
         public IEnumerable<AnyUiButton> GenerateActionButton(
             AnyUiButtonHeader buttonHeader,
@@ -1448,6 +1465,7 @@ namespace AasxPackageLogic
             AasxMenu superMenu = null,
             AasxMenu ticketMenu = null,
             Func<int, AasxMenuActionTicket, Task<AnyUiLambdaActionBase>> ticketActionAsync = null,
+            StylePack stylePack = null,
             AnyUiButtonOverStyle buttonOverStyle = null,
             AnyUiThickness padding = null)
         {
@@ -1515,7 +1533,8 @@ namespace AasxPackageLogic
             var but = AddSmallContextMenuItem(
                 menuHeaders: menuHeaders,
                 buttonHeader: buttonHeader,
-                buttonOverStyle: buttonOverStyle,
+                stylePack: stylePack,
+                // *D* buttonOverStyle: buttonOverStyle,
                 padding: padding,
                 menuItemLambdaAsync: async (o) =>
                 {
@@ -1545,9 +1564,10 @@ namespace AasxPackageLogic
             Func<int, Task<AnyUiLambdaActionBase>> actionAsync = null,
 			Func<int, AasxMenuActionTicket, Task<AnyUiLambdaActionBase>> ticketActionAsync = null,
 			FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard,
+            StylePack stylePack = null,
+            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
             AnyUiButtonOverStyle buttonOverStyle = null,
-            bool useWrapFlexPanel = true,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            bool useWrapFlexPanel = true)
         {
             // which buttons?
             var buttonList = ticketMenu?.Where((tmi) => tmi is AasxMenuItem)
@@ -1593,7 +1613,7 @@ namespace AasxPackageLogic
 
             // Grid
             var g = AddSmallGrid(1, 1, new[] { "#" }, margin: new AnyUiThickness(0, 5, 0, 5));
-            var hasKeyCol = keyHandling == KeyLabelHandling.FirstColumn;
+            var hasKeyCol = stylePack?.HasKeyColumn() == true;
             if (hasKeyCol)
             {
                 // if not supposed, the first column will be empty
@@ -1639,7 +1659,7 @@ namespace AasxPackageLogic
                         // content: "" + actionStr[i],
                         margin: new AnyUiThickness(0, 2, 4, 2),
                         padding: new AnyUiThickness(5, 0, 5, 0),
-                        buttonOverStyle: buttonOverStyle);
+                        stylePack: stylePack);
                 }
                 else
                 {
@@ -1650,6 +1670,8 @@ namespace AasxPackageLogic
                     but.ApplyHeader(buttonList[i], buttonOverStyle);
                     if (buttonOverStyle?.Style != null)
                         but.ApplyAsStyle(buttonOverStyle.Style);
+                    if (stylePack?.ButtonOverStyle?.Style != null)
+                        but.ApplyAsStyle(stylePack.ButtonOverStyle.Style);
                     wp.Children.Add(but);
                 }
 
@@ -1693,14 +1715,15 @@ namespace AasxPackageLogic
             Action setNullList = null,
 			Func<Aas.IReferable, AnyUiLambdaActionBase> emitCustomEvent = null,
             KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
-            AnyUiButtonOverStyle buttonOverStyleLo = null,
-            AnyUiButtonOverStyle buttonOverStyleHi = null,
-            AnyUiButtonPreference buttonPreferenceLo = AnyUiButtonPreference.None,
-            AnyUiButtonPreference buttonPreferenceHi = AnyUiButtonPreference.None,
-            AnyUiSelectableTextBlock keyStyleLeft = null,
-            AnyUiSelectableTextBlock keyStyleAbove = null,
-            AnyUiTextBox textBoxStyle = null,
-            AnyUiComboBox comboBoxStyle = null,
+            StylePack stylePack = null,
+            // *D* AnyUiButtonOverStyle buttonOverStyleLo = null,
+            // *D* AnyUiButtonOverStyle buttonOverStyleHi = null,
+            // *D* AnyUiButtonPreference buttonPreferenceLo = AnyUiButtonPreference.None,
+            // *D* AnyUiButtonPreference buttonPreferenceHi = AnyUiButtonPreference.None,
+            // *D* AnyUiSelectableTextBlock keyStyleLeft = null,
+            // *D* AnyUiSelectableTextBlock keyStyleAbove = null,
+            // *D* AnyUiTextBox textBoxStyle = null,
+            // *D* AnyUiComboBox comboBoxStyle = null,
             AnyUiThickness bodyMargin = null) where T : IAbstractLangString
         {
             // sometimes needless to show
@@ -1740,14 +1763,14 @@ namespace AasxPackageLogic
                 AddSmallLabelTo(g, 1, 0, 
                     setNoWrap: true,
                     verticalCenter: true,
-                    labelStyle: keyStyleLeft,
+                    labelStyle: stylePack?.KeyStyleLeft,
                     content: "" + key + ":");
             else if (keyHandling == KeyLabelHandling.Above || keyHandling == KeyLabelHandling.Above_LabelPlate)
                 Set(
                     AddSmallLabelTo(g, 0, 1, 
                         setNoWrap: true,
                         verticalCenter: true,
-                        labelStyle: keyStyleAbove,
+                        labelStyle: stylePack?.KeyStyleAbove,
                         content: "" + key + ":"),
                     colSpan: 2);
 
@@ -1791,7 +1814,7 @@ namespace AasxPackageLogic
                                     minWidth: 60,
                                     items: AasxLanguageHelper.Languages.GetAllLanguages(nullForAny: true).ToArray(),
                                     isEditable: true,
-                                    comboBoxStyle: comboBoxStyle),
+                                    comboBoxStyle: stylePack?.ComboBoxStyle),
                                 verticalAlignment: AnyUiVerticalAlignment.Top,
                                 verticalContentAlignment: AnyUiVerticalAlignment.Center
                             );
@@ -1822,7 +1845,7 @@ namespace AasxPackageLogic
                                 AnyUiContextCapability.Blazor, new AnyUiThickness(6, 2, 2, 2)),
                             verticalAlignment: AnyUiVerticalAlignment.Center,
                             verticalContentAlignment: AnyUiVerticalAlignment.Center,
-                            textBoxStyle: textBoxStyle,
+                            textBoxStyle: stylePack?.TextBoxStyle,
                             text: "" + langStr[currentI].Text);
                         AnyUiUIElement.RegisterControl(
                             tbStr,
@@ -1854,7 +1877,8 @@ namespace AasxPackageLogic
                                     verticalAlignment: AnyUiVerticalAlignment.Top,
                                     header: new AnyUiButtonHeader(IconPool.MultiLineEdit, "Multi line",
                                         "Edit value with multi-line text editor."),
-                                    buttonOverStyle: buttonOverStyleLo),
+                                    stylePack: stylePack),
+                                    // *D* buttonOverStyle: buttonOverStyleLo),
                                 setValueAsync: async (o) =>
                                 {
                                     var uc = new AnyUiDialogueDataTextEditor(
@@ -1890,7 +1914,8 @@ namespace AasxPackageLogic
                                         new AnyUiContextMenuHeaderIconSource(101, IconPool.MultiLineEdit, "Edit multiline")),
                                     margin: new AnyUiThickness(2, 2, 2, 2),
                                     padding: new AnyUiThickness(5, 0, 5, 0),
-                                    buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: buttonPreferenceLo),
+                                    stylePack: stylePack.ModifyButtonOverStyle((os) => os.Modify(stylePack.ButtonPreferenceLo ?? AnyUiButtonPreference.None)),
+                                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: buttonPreferenceLo),
                                     menuItemLambdaAsync: async (o) =>
                                     {
                                         await Task.Yield();
@@ -1963,8 +1988,10 @@ namespace AasxPackageLogic
                             col: (LayoutHints.PlacementAdd == UILayoutHints.PosOfControl.Bottom) ? 1 : 3,
                             margin: new AnyUiThickness(0, 2, 4, 2),
                             padding: new AnyUiThickness(5, 0, 5, 0),
-                            header: new AnyUiButtonHeader(IconPool.Add, "Add", "Add language string", preference: buttonPreferenceHi),
-                            buttonOverStyle: buttonOverStyleHi),
+                            header: new AnyUiButtonHeader(IconPool.Add, "Add", "Add language string"), 
+                            // *D* preference: stylePack?.pref buttonPreferenceHi),
+                            stylePack: stylePack?.With(buttonOverStyle:stylePack.ButtonOverStyleHi)),
+                            // *D* buttonOverStyle: buttonOverStyleHi),
                         verticalCenter: true,
                         horizontalAlignment: AnyUiHorizontalAlignment.Left,
                         colSpan: 1),
@@ -2226,14 +2253,15 @@ namespace AasxPackageLogic
             Func<int, AnyUiLambdaActionBase> auxContextLambda = null,
             int maxNumOfKey = int.MaxValue,
             FirstColumnWidth? firstColumnWidth = null,
+            StylePack stylePack = null,
             KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
-            AnyUiButtonOverStyle buttonOverStyleLo = null,
-            AnyUiButtonOverStyle buttonOverStyleHi = null,
-            AnyUiButtonPreference buttonPreferenceLo = AnyUiButtonPreference.None,
-            AnyUiSelectableTextBlock keyStyleLeft = null,
-            AnyUiSelectableTextBlock keyStyleAbove = null,
-            AnyUiTextBox textBoxStyle = null,
-            AnyUiComboBox comboBoxStyle = null,
+            // *D* AnyUiButtonOverStyle buttonOverStyleLo = null,
+            // *D* AnyUiButtonOverStyle buttonOverStyleHi = null,
+            // *D* AnyUiButtonPreference buttonPreferenceLo = AnyUiButtonPreference.None,
+            // *D* AnyUiSelectableTextBlock keyStyleLeft = null,
+            // *D* AnyUiSelectableTextBlock keyStyleAbove = null,
+            // *D* AnyUiTextBox textBoxStyle = null,
+            // *D* AnyUiComboBox comboBoxStyle = null,
             AnyUiThickness bodyMargin = null)
         {
             // access
@@ -2269,14 +2297,14 @@ namespace AasxPackageLogic
                     AddSmallLabelTo(g, 1, 0, 
                         verticalAlignment: AnyUiVerticalAlignment.Center,
                         content: "" + key + ":",
-                        labelStyle: keyStyleLeft);
+                        labelStyle: stylePack?.KeyStyleLeft);
             }
             else if (keyHandling == KeyLabelHandling.Above || keyHandling == KeyLabelHandling.Above_LabelPlate)
             {
                 AddSmallLabelTo(g, 0, 1,
                     verticalAlignment: AnyUiVerticalAlignment.Center,
                     content: "" + key,
-                    labelStyle: keyStyleAbove);
+                    labelStyle: stylePack?.KeyStyleAbove);
             }
 
             // presets?
@@ -2361,8 +2389,10 @@ namespace AasxPackageLogic
                             padding: new AnyUiThickness(5, 0, 5, 0),
                             header: new AnyUiButtonHeader(IconPool.AddKnown, "Add known", 
                                         "Add reference from the internal library of known references."),
-                            buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Known) > 0) 
-                                             ? buttonOverStyleHi : buttonOverStyleLo),
+                            stylePack: ((highlightButton & AddKeyListKeys_Button.Known) > 0)
+                                       ? stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleHi)
+                                       : stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                            // *D* buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Known) > 0) ? buttonOverStyleHi : buttonOverStyleLo),
                         setValueAsync: async (o) =>
                         {
                             var uc = new AnyUiDialogueDataSelectReferableFromPool(
@@ -2405,8 +2435,10 @@ namespace AasxPackageLogic
                             padding: new AnyUiThickness(5, 0, 5, 0),
                             header: new AnyUiButtonHeader(IconPool.AddExisting, "Add ECLASS",
                                         "Add reference to a ECLASS concept via IRDI."),
-                            buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Eclass) > 0)
-                                             ? buttonOverStyleHi : buttonOverStyleLo),
+                            stylePack: ((highlightButton & AddKeyListKeys_Button.Eclass) > 0)
+                                       ? stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleHi)
+                                       : stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                            // *D* buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Eclass) > 0) ? buttonOverStyleHi : buttonOverStyleLo),
                         lambdaEclassIrdiAsync);
 
                 if (packages.MainAvailable && ((addButton & AddKeyListKeys_Button.Existing) > 0))
@@ -2417,8 +2449,10 @@ namespace AasxPackageLogic
                             padding: new AnyUiThickness(5, 0, 5, 0),
                             header: new AnyUiButtonHeader(IconPool.AddExisting, "Add existing",
                                         "Add reference to an existing element in packages."),
-                            buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Existing) > 0)
-                                             ? buttonOverStyleHi : buttonOverStyleLo),
+                            stylePack: ((highlightButton & AddKeyListKeys_Button.Existing) > 0)
+                                       ? stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleHi)
+                                       : stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                            // *D* buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Existing) > 0) ? buttonOverStyleHi : buttonOverStyleLo),
                             setValueAsync: async (o) =>
                             {
                                 var k2 = await SmartSelectAasEntityKeysAsync(packages, selector, addExistingEntities);
@@ -2457,8 +2491,10 @@ namespace AasxPackageLogic
                             padding: new AnyUiThickness(5, 0, 5, 0),
                             header: new AnyUiButtonHeader(IconPool.AddBlank, "Add blank",
                                             "Add blank reference."),
-                            buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Blank) > 0)
-                                             ? buttonOverStyleHi : buttonOverStyleLo),
+                            stylePack: ((highlightButton & AddKeyListKeys_Button.Blank) > 0)
+                                       ? stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleHi)
+                                       : stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                            // *D* buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Blank) > 0) ? buttonOverStyleHi : buttonOverStyleLo),
                             async (o) =>
                             {
                                 await Task.Yield();
@@ -2482,7 +2518,8 @@ namespace AasxPackageLogic
                             padding: new AnyUiThickness(5, 0, 5, 0),
                             header: new AnyUiButtonHeader(IconPool.Jump, "Jump",
                                         "Jump to AAS element in package."),
-                            buttonOverStyle: buttonOverStyleLo.Modify(preference: buttonPreferenceLo)),
+                            stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                            // *D* buttonOverStyle: buttonOverStyleLo.Modify(preference: buttonPreferenceLo)),
                         async (o) =>
                         {
                             await Task.Yield();
@@ -2497,7 +2534,8 @@ namespace AasxPackageLogic
                             padding: new AnyUiThickness(5, 0, 5, 0),
                             header: new AnyUiButtonHeader(IconPool.CopyToClipboard, "Clipboard",
                                         "Copy reference as JSON to clipboard."),
-                            buttonOverStyle: buttonOverStyleLo?.Modify(preference: buttonPreferenceLo)),
+                            stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                            // *D* buttonOverStyle: buttonOverStyleLo?.Modify(preference: buttonPreferenceLo)),
                         setValueAsync: lambdaClipboardAsync);
 
                 //
@@ -2514,8 +2552,10 @@ namespace AasxPackageLogic
                             padding: new AnyUiThickness(5, 0, 5, 0),
                             header: new AnyUiButtonHeader(IconPool.AddPreset, "" + addPresetNames[i],
                                         "Add preset: " + addPresetNames[i]).Modify(AnyUiButtonPreference.Both),
-                            buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Presets) > 0)
-                                             ? buttonOverStyleHi : buttonOverStyleLo),
+                            stylePack: ((highlightButton & AddKeyListKeys_Button.Presets) > 0)
+                                   ? stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleHi)
+                                   : stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                            // *D* buttonOverStyle: ((highlightButton & AddKeyListKeys_Button.Presets) > 0) ? buttonOverStyleHi : buttonOverStyleLo),
                         async (o) =>
                         {
                             await Task.Yield();
@@ -2549,7 +2589,8 @@ namespace AasxPackageLogic
                                 padding: new AnyUiThickness(5, 0, 5, 0),
                                 header: new AnyUiButtonHeader(IconPool.AddPreset, "" + auxButtonTitles[i],
                                         "" + auxButtonTitles[i]).Modify(AnyUiButtonPreference.Both),
-                                buttonOverStyle: buttonOverStyleLo),
+                                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleLo)),
+                                // *D* buttonOverStyle: buttonOverStyleLo),
                             lmb) as AnyUiButton;
                         if (auxButtonToolTips != null && i < auxButtonToolTips.Length)
                             b.ToolTip = auxButtonToolTips[i];
@@ -2580,7 +2621,8 @@ namespace AasxPackageLogic
                         g2, 0, currCol++,      
                         header: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                                         "More options in context menu."),
-                        buttonOverStyle: buttonOverStyleLo?.Modify(preference: buttonPreferenceLo),
+                        stylePack: stylePack?.With(buttonPreference: stylePack?.ButtonPreferenceLo),
+                        // *D* buttonOverStyle: buttonOverStyleLo?.Modify(preference: buttonPreferenceLo),
                         menuHeaders: contextHeaders,
                         margin: new AnyUiThickness(2, 2, 2, 2),
                         padding: new AnyUiThickness(5, 0, 5, 0),
@@ -2694,7 +2736,8 @@ namespace AasxPackageLogic
                                 items: Enum.GetNames(typeof(Aas.KeyTypes)),
                                 isEditable: false,
                                 verticalContentAlignment: AnyUiVerticalAlignment.Center,
-                                comboBoxStyle: comboBoxStyle),
+                                stylePack: stylePack),
+                                // *D* comboBoxStyle: comboBoxStyle),
                             async (o) =>
                             {
                                 await Task.Yield();
@@ -2719,7 +2762,8 @@ namespace AasxPackageLogic
                             text: "" + keys[currentI].Value,
                             verticalAlignment: AnyUiVerticalAlignment.Center,
                             verticalContentAlignment: AnyUiVerticalAlignment.Center,
-                            textBoxStyle: textBoxStyle);
+                            stylePack: stylePack);
+                            // *D* textBoxStyle: textBoxStyle);
                         AnyUiUIElement.RegisterControl(
                             tbValue,
                             async (o) =>
@@ -2741,7 +2785,8 @@ namespace AasxPackageLogic
                                 g, 0 + i + rowOfs, 5,
                                 header: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                                         "More options in context menu."),
-                                buttonOverStyle: buttonOverStyleLo?.Modify(preference: buttonPreferenceLo),
+                                stylePack: stylePack?.With(buttonPreference: stylePack.ButtonPreferenceLo),
+                                // *D* buttonOverStyle: buttonOverStyleLo?.Modify(preference: buttonPreferenceLo),
                                 menuHeaders: new AnyUiContextMenuHeaderList(new[] {
                                     new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
                                     new AnyUiContextMenuHeaderIconSource(1, IconPool.MoveUp, "Move Up"),
@@ -2810,13 +2855,16 @@ namespace AasxPackageLogic
         }
 
         //
-        // Safeguarding functions (checking if somethingis null and doing ..)
+        // Safeguarding functions (checking if something is null and doing ..)
         //
 
         public bool SafeguardAccess(
-            AnyUiStackPanel view, ModifyRepo repo, object data, string key, string actionStr,
+            AnyUiStackPanel view, ModifyRepo repo, object data, string key, 
+            string actionStr,
             Func<int, Task<AnyUiLambdaActionBase>> actionAsync,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
+            StylePack stylePack = null,
+            string helpText = "Add empty attribute data",
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
             FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard)
         {
             if (repo != null && data == null)
@@ -2826,11 +2874,13 @@ namespace AasxPackageLogic
                     ticketMenu: new AasxMenu(new[] { new AasxMenuItem(
                                         IconPool.Add,
                                         name: AdminShellUtil.FilterFriendlyName("add-" + key, fixMoreBlanks: true).ToLower(),
-                                        header: (keyHandling == KeyLabelHandling.FirstColumn) ? "Add" : actionStr,
-                                        helpText: "Add empty attribute data") }),
+                                        header: ((stylePack == null) || stylePack.HasKeyColumn()) ? "Add" : actionStr,
+                                        helpText: helpText) }),
                     buttonOverStyle: LayoutHints.StyleButtonAction,
                     repo: repo, actionAsync: actionAsync, 
-                    keyHandling: keyHandling, firstColumnWidth: firstColumnWidth);
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling, 
+                    firstColumnWidth: firstColumnWidth);
             }
             return (data != null);
         }
@@ -2840,7 +2890,9 @@ namespace AasxPackageLogic
             Func<bool> lambdaIsNone,
             string key, string actionStr,
             Func<int, Task<AnyUiLambdaActionBase>> actionAsync,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
+            StylePack stylePack = null,
+            string helpText = "Add empty attribute data",
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
             FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard)
         {
             if (repo != null && lambdaIsNone != null && lambdaIsNone.Invoke() == true)
@@ -2850,11 +2902,13 @@ namespace AasxPackageLogic
                     ticketMenu: new AasxMenu(new[] { new AasxMenuItem(
                                         IconPool.Add,
                                         name: AdminShellUtil.FilterFriendlyName("add-" + key, fixMoreBlanks: true).ToLower(),
-                                        header: (keyHandling == KeyLabelHandling.FirstColumn) ? "Add" : actionStr,
-                                        helpText: "Add empty attribute data") }),
+                                        header: ((stylePack == null) || stylePack.HasKeyColumn()) ? "Add" : actionStr,
+                                        helpText: helpText) }),
                     buttonOverStyle: LayoutHints.StyleButtonAction,
                     repo: repo, actionAsync: actionAsync,
-                    keyHandling: keyHandling, firstColumnWidth: firstColumnWidth);
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling, 
+                    firstColumnWidth: firstColumnWidth);
             }
             
             return (lambdaIsNone != null && lambdaIsNone.Invoke() == false);
@@ -2970,6 +3024,7 @@ namespace AasxPackageLogic
             AasxMenu superMenu = null,
             AasxMenu ticketMenu = null,
             Func<int, AasxMenuActionTicket, Task<AnyUiLambdaActionBase>> ticketActionAsync = null,
+            StylePack stylePack = null,
             FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard)
         {
             if (repo != null && data == null)
@@ -2979,6 +3034,7 @@ namespace AasxPackageLogic
                     superMenu: superMenu,
                     ticketMenu: ticketMenu, 
                     ticketActionAsync: ticketActionAsync,
+                    stylePack: stylePack,
                     firstColumnWidth: firstColumnWidth);
             return (data != null);
         }
@@ -3172,8 +3228,9 @@ namespace AasxPackageLogic
             Func<int, AnyUiLambdaActionBase> lambdaExtraMenu = null,
             Func<int, Task<AnyUiLambdaActionBase>> lambdaExtraMenuAsync = null,
             bool moveDoesNotModify = false,
-            AnyUiButtonOverStyle buttonOverStyle = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             if (nextFocus == null)
                 nextFocus = entity;
@@ -3215,10 +3272,12 @@ namespace AasxPackageLogic
                 repo: repo,
                 superMenu: superMenu,
                 ticketMenu: theMenu,
-                keyHandling: keyHandling,
                 useWrapFlexPanel: false,
-                buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(
-                                    preference: AnyUiButtonPreference.Image),
+                stylePack : stylePack.ModifyButtonOverStyle((os) => os.Modify(
+                                    preference: AnyUiButtonPreference.Image)),
+                //keyHandling: keyHandling,
+                //buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(
+                //                    preference: AnyUiButtonPreference.Image),
                 ticketActionAsync: async (buttonNdx, ticket) =>
                 {
                     if (buttonNdx >= 0 && buttonNdx <= 3)

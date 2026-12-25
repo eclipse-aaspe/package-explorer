@@ -129,14 +129,15 @@ namespace AasxPackageLogic
             DispEditInjectAction injectToIdShort = null,
             bool hideExtensions = false,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null || referable == null)
                 return;
 
             // members
-            AddHeadlineForIdtaSpec(stack, keyHandling,
+            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
                 $"{prefix}Referable",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.Referable,
@@ -144,7 +145,8 @@ namespace AasxPackageLogic
                 "Referables add hierarchical names and descriptions", LayoutHints.StyleHeadlineHints,
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                buttonOverStyle: LayoutHints.StyleButtonStandard);
+                stylePack: stylePack);
+                // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
                 
             // special case SML ..
             if (parentContainer?.IsIndexed() == true)
@@ -202,9 +204,10 @@ namespace AasxPackageLogic
                     return new AnyUiLambdaActionNone();
                 },
                 keyVertCenter: true,
-                keyHandling: keyHandling,
-                buttonOverStyle: LayoutHints.StyleButtonStandard, 
-                textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                // *D* keyHandling: keyHandling,
+                // *D* buttonOverStyle: LayoutHints.StyleButtonStandard, 
+                // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                 bodyMargin: LayoutHints.BodyMarginOrdOrd,
                 auxButtons: new AnyUiButtonHeaderList(IconPool.FixText, "Fix", 
                                 "Fix characters of idShort to be in the allowed character sets.",
@@ -244,8 +247,9 @@ namespace AasxPackageLogic
                         stack, "category", referable.Category, null, repo,
                         containingObject: referable,
                         keyVertCenter: true,
-                        keyHandling: keyHandling,
-                        textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
+                        // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                         bodyMargin: LayoutHints.BodyMarginOrdLarge,
                         setValueAsync: async (v) =>
                         {
@@ -274,10 +278,13 @@ namespace AasxPackageLogic
                         severityLevel: HintCheck.Severity.Notice),
                     new HintCheck(
                         () => { return referable.DisplayName.Count < 2; },
-                        "Consider having Display name in multiple langauges.",
+                        "Consider having Display name in multiple languages.",
                         severityLevel: HintCheck.Severity.Notice)
             });
-            if (SafeguardAccess(stack, repo, referable.DisplayName, "displayName:", "Add displayName", keyHandling : keyHandling, 
+            if (SafeguardAccess(stack, repo, referable.DisplayName, "displayName:", "Add displayName",
+                helpText: "Add human readable name of the Referable in multiple languages.",
+                // *D* keyHandling : keyHandling, 
+                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
                 actionAsync: async (v) =>
             {
                 await Task.Yield();
@@ -291,14 +298,19 @@ namespace AasxPackageLogic
                     stack, "displayName", referable.DisplayName,
                     repo, relatedReferable: referable,
                     setNullList: () => referable.DisplayName = null,
-                    keyHandling: keyHandling,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    buttonPreferenceHi: AnyUiButtonPreference.Both,
-                    keyStyleAbove: LayoutHints.StyleHeadingItems,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        buttonPreferenceHi: AnyUiButtonPreference.Both),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                    // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                    // *D* buttonPreferenceHi: AnyUiButtonPreference.Both,
+                    // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdLarge);
             }
 
@@ -326,7 +338,10 @@ namespace AasxPackageLogic
                         "Consider having description in multiple langauges.",
                         severityLevel: HintCheck.Severity.Notice)
             });
-            if (this.SafeguardAccess(stack, repo, referable.Description, "description:", "Create w/ default!", async (v) =>
+            if (SafeguardAccess(stack, repo, referable.Description, "description:", "Add description", 
+                    helpText: "Add description for consumers to understand the nature of Referable.",
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    actionAsync: async (v) =>
             {
                 await Task.Yield();
                 referable.Description = ExtendILangStringTextType.CreateFrom(
@@ -349,14 +364,19 @@ namespace AasxPackageLogic
                     stack, "description", referable.Description,
                     repo, relatedReferable: referable,
                     setNullList: () => referable.Description = null,
-                    keyHandling: keyHandling,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    buttonPreferenceHi: AnyUiButtonPreference.Both,
-                    keyStyleAbove: LayoutHints.StyleHeadingItems,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        buttonPreferenceHi: AnyUiButtonPreference.Both),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                    // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                    // *D* buttonPreferenceHi: AnyUiButtonPreference.Both,
+                    // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdLarge);
             }
 
@@ -368,12 +388,13 @@ namespace AasxPackageLogic
 					(v) => { referable.Extensions = v; },
 					relatedReferable: referable);
 
-				// Extensions (at the end to make them not so much impressive!)
-				DisplayOrEditEntityListOfExtension(
+                // Extensions (at the end to make them not so much impressive!)
+                DisplayOrEditEntityListOfExtension(
                     stack: stack, extensions: referable.Extensions,
                     setOutput: (v) => { referable.Extensions = v; },
                     relatedReferable: referable, superMenu: superMenu,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
             }
         }
 
@@ -385,7 +406,8 @@ namespace AasxPackageLogic
             DispEditInjectAction injectToIdShort = null,
             bool hideExtensions = false,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null || referable == null)
@@ -395,7 +417,7 @@ namespace AasxPackageLogic
             // this.AddGroup(stack, "Referable (continue):", levelColors.SubSection);
 
             // members
-            var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                 $"{prefix}Extensions",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.HasExtensions,
@@ -405,24 +427,28 @@ namespace AasxPackageLogic
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                 borderStyle: LayoutHints.StyleBorderedBox,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
+                stylePack: stylePack.With(LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)));
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
 
             var allowAddBlank = true;
 
-			// before extension, some helpful records
-			DisplayOrEditEntityExtensionRecords(
-				env, childStack, referable.Extensions,
-				(v) => { referable.Extensions = v; },
-				relatedReferable: referable,
+            // before extension, some helpful records
+            DisplayOrEditEntityExtensionRecords(
+                env, childStack, referable.Extensions,
+                (v) => { referable.Extensions = v; },
+                relatedReferable: referable,
                 allowAddBlank: allowAddBlank,
-                keyHandling: keyHandling);
+                stylePack: stylePack);
+            // *D* keyHandling: keyHandling);
 
             // Extensions (at the end to make them not so much impressive!)
             DisplayOrEditEntityListOfExtension(
                 stack: childStack, extensions: referable.Extensions,
                 setOutput: (v) => { referable.Extensions = v; },
                 withoutActionPanel: allowAddBlank,
-                relatedReferable: referable, superMenu: superMenu, keyHandling: keyHandling);
+                relatedReferable: referable, superMenu: superMenu,
+                stylePack: stylePack);
+                // *D* keyHandling: keyHandling);
 
 		}
 
@@ -517,7 +543,8 @@ namespace AasxPackageLogic
             Aas.IReferable relatedReferable = null,
             bool withoutActionPanel = false,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null)
@@ -527,7 +554,8 @@ namespace AasxPackageLogic
             // this.AddGroup(stack, "HasExtension:", levelColors.SubSection);
 
             if (withoutActionPanel || this.SafeguardAccess(
-                stack, repo, extensions, "extensions:", keyHandling: keyHandling,
+                stack, repo, extensions, "extensions:", // *D* keyHandling: keyHandling,
+                stylePack: stylePack,
                 actionStr: "Create an extension!",
                 actionAsync: async (v) =>
                 {
@@ -539,11 +567,12 @@ namespace AasxPackageLogic
             {
                 if (extensions != null && extensions.Count >= 1)
                     ExtensionHelper(
-                        stack, repo, 
-                        extensions, 
-                        setOutput, 
+                        stack, repo,
+                        extensions,
+                        setOutput,
                         relatedReferable: relatedReferable, superMenu: superMenu,
-                        keyHandling: keyHandling);
+                        stylePack: stylePack);
+                        // *D* keyHandling: keyHandling);
             }
         }
 
@@ -557,7 +586,8 @@ namespace AasxPackageLogic
             Aas.IIdentifiable identifiable,
             string templateForIdString,
             DispEditInjectAction injectToId = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null || identifiable == null)
@@ -568,7 +598,7 @@ namespace AasxPackageLogic
             var idReadOnly = isDynEnv && identifiable.Id?.HasContent() == true;
 
             // members
-            AddHeadlineForIdtaSpec(stack, keyHandling,
+            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
                 $"{prefix}Identifiable",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.Identifiable,
@@ -576,7 +606,8 @@ namespace AasxPackageLogic
                 "Identifiables have a worldwide unique id and are the head of Referable hierarchies", LayoutHints.StyleHeadlineHints,
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                stylePack: stylePack);
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             // id
 
@@ -627,7 +658,7 @@ namespace AasxPackageLogic
                     },
                     containingObject: identifiable,
                     topContextMenu: false,
-                    keyHandling: keyHandling,
+                    // *D* keyHandling: keyHandling,
                     keyVertCenter: true,
                     takeOverLambdaAction: new AnyUiLambdaActionRedrawAllElements(nextFocus: identifiable),
                     auxButtonOverride: true,
@@ -635,8 +666,11 @@ namespace AasxPackageLogic
                                     "Create an unique identification by given template.",
                                     LayoutHints.ButtonPrefMediumClear)
                                 .Merge(injectToId?.GetButtonHeaders()),
-                    buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: LayoutHints.ButtonPrefLowClear),
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    stylePack: stylePack?.With(
+                        buttonPreference: AnyUiButtonPreference.Image,
+                        textBoxStyle: LayoutHints.StyleTextBoxFor(stylePack.KeyHandling)),
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: LayoutHints.ButtonPrefLowClear),
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     auxButtonLambdaAsync: async (i) =>
                     {
@@ -671,13 +705,14 @@ namespace AasxPackageLogic
                             stack, "id (base64url)", idb64, null,
                             repo,
                             containingObject: identifiable,
-                            keyHandling: keyHandling,
+                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image)),
+                            // *D* keyHandling: keyHandling,
+                            // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
+                            // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                             keyVertCenter: true,
                             isValueReadOnly: true,
-                            buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
-                            textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                             bodyMargin: LayoutHints.BodyMarginOrdLarge,
-                            auxButtons: new AnyUiButtonHeaderList(IconPool.CopyToClipboard, "Copy to clipboard",
+                            auxButtons: new AnyUiButtonHeaderList(IconPool.CopyToClipboard, "Clipboard",
                                         "Copy id (base64url) to clipboard."),
                             auxButtonLambdaAsync: async (i) =>
                             {
@@ -719,8 +754,10 @@ namespace AasxPackageLogic
                     severityLevel: HintCheck.Severity.Notice )
             });
             if (this.SafeguardAccess(
-                    stack, repo, identifiable.Administration, "administration:", keyHandling: keyHandling,
-                    actionStr: "Create administration element!",
+                    stack, repo, identifiable.Administration, "administration:", // *D* keyHandling: keyHandling,
+                    actionStr: "Create administration element",
+                    helpText: "Add information for better life-cycle management.",
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -730,7 +767,7 @@ namespace AasxPackageLogic
                     }))
             {
                 // Allow administrative information to be deleted again
-                var childStack2 = AddBorderedGroupForIdtaSpec(stack, keyHandling,                    
+                var childStack2 = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,                    
                     "AdministrativeInformation",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.AdministrativeInformation,
@@ -739,7 +776,8 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
                     auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                         "More options in context menu.", preference: AnyUiButtonPreference.None),
                     auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
@@ -761,8 +799,9 @@ namespace AasxPackageLogic
                     childStack2, "version", identifiable.Administration.Version,
                     null, repo,
                     containingObject: identifiable.Administration,
-                    keyHandling: keyHandling,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -777,8 +816,9 @@ namespace AasxPackageLogic
                     childStack2, "revision", identifiable.Administration.Revision,
                     null, repo,
                     containingObject: identifiable.Administration,
-                    keyHandling: keyHandling,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -793,8 +833,9 @@ namespace AasxPackageLogic
                     childStack2, "templateId", identifiable.Administration.TemplateId,
                     null, repo,
                     containingObject: identifiable.Administration,
-                    keyHandling: keyHandling,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling), 
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling), 
                     bodyMargin: LayoutHints.BodyMarginOrdLarge,
                     setValueAsync: async (v) =>
                     {
@@ -806,8 +847,10 @@ namespace AasxPackageLogic
                     keyVertCenter: true);
 
                 if (this.SafeguardAccess(
-                    childStack2, repo, identifiable.Administration.Creator, "creator:", keyHandling: keyHandling,
-                    actionStr: "Create creator element!",
+                    childStack2, repo, identifiable.Administration.Creator, "creator:", // *D* keyHandling: keyHandling,
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    actionStr: "Create creator element",
+                    helpText: "Add information on subject ID of the subject responsible for making the element.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -828,14 +871,18 @@ namespace AasxPackageLogic
                         addExistingEntities: "All", // no restriction
                         relatedReferable: identifiable,
                         showRefSemId: false,
-                        keyHandling: keyHandling,
-                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                        buttonPreferenceLo: AnyUiButtonPreference.Image,
-                        keyStyleLeft: LayoutHints.StyleLeftKey,
-                        keyStyleAbove: LayoutHints.StyleHeadingItems,
-                        comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
-                        textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                        stylePack: stylePack.With(
+                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            buttonPreferenceLo: AnyUiButtonPreference.Image),
+                        // *D* keyHandling: keyHandling,
+                        // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                        // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                        // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                        // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                         bodyMargin: LayoutHints.BodyMarginLargeLarge,
                         auxContextHeader: new AnyUiContextMenuHeaderList(new[] {
                             new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete creator"),
@@ -863,7 +910,8 @@ namespace AasxPackageLogic
             bool dataSpecRefsAreUsual = false,
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null)
@@ -888,8 +936,10 @@ namespace AasxPackageLogic
                     breakIfTrue: true,
                     severityLevel: HintCheck.Severity.Notice) });
             if (this.SafeguardAccess(
-                    stack, this.repo, hasDataSpecification, "DataSpecification:", keyHandling: keyHandling,
-                    actionStr: "Create data spec!",
+                    stack, this.repo, hasDataSpecification, "DataSpecification:", // *D* keyHandling: keyHandling,
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    actionStr: "Add data specification IDs",
+                    helpText: "Add identification of data specification, which are not part of the metamodel.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -901,14 +951,21 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
+                AddHeadline(stack, // *D* keyHandling,
+                    "Data specification IDs",
+                    stylePack: stylePack,
+                    headingStyle: Set(LayoutHints.StyleHeadingItems, margin: new AnyUiThickness(0)),
+                    bodyMargin: LayoutHints.BodyMarginLargeOrd);
+
                 if (editMode)
                 {
                     // let the user control the number of references
                     this.AddActionPanel(
                         stack, "Data specs.:",
                         repo: repo, superMenu: superMenu,
-                        keyHandling: keyHandling,
-                        buttonOverStyle: LayoutHints.StyleButtonStandard,
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                        // *D* keyHandling: keyHandling,
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                         ticketMenu: new AasxMenu()
                             .AddAction("add-reference", "Add",
                                 icon: IconPool.Add,
@@ -930,6 +987,7 @@ namespace AasxPackageLogic
                             if (buttonNdx == 1)
                             {
                                 var pfn = Options.Curr.DataSpecPresetFile;
+                                pfn = PlatformSingleton.Curr.CompleteOptionsFN?.Invoke(pfn) ?? pfn;
                                 if (pfn == null || !System.IO.File.Exists(pfn))
                                 {
                                     Log.Singleton.Error(
@@ -1022,14 +1080,18 @@ namespace AasxPackageLogic
                                 addPresetNames: addPresetNames, addPresetKeyLists: addPresetKeyLists,
                                 relatedReferable: relatedReferable,
                                 showRefSemId: false,
-                                keyHandling: keyHandling,
-                                buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                                buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                                buttonPreferenceLo: AnyUiButtonPreference.Image,
-                                keyStyleLeft: LayoutHints.StyleLeftKey,
-                                keyStyleAbove: LayoutHints.StyleHeadingItems,
-                                textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                                comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                                stylePack: stylePack.With(
+                                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                                    buttonPreferenceLo: AnyUiButtonPreference.Image),
+                                // *D* keyHandling: keyHandling,
+                                // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                                // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                                // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                                // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                                // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                                // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                                // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                                 auxContextHeader: new AnyUiContextMenuHeaderList(new[] {
                                     new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete this DataSpec."),
@@ -1060,7 +1122,8 @@ namespace AasxPackageLogic
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
             bool suppressNoEdsWarning = false,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null)
@@ -1093,7 +1156,8 @@ namespace AasxPackageLogic
                 // let the user control the number of references
 
                 AddKeyButtons(stack, "Known extension:",
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     buttons: GenerateActionButton(
                         new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "Manage data specifications",
                                 "Manage records of data specification references and content", 
@@ -1178,7 +1242,9 @@ namespace AasxPackageLogic
                     // Reference
                     int currentI = i;
                     if (SafeguardAccess(
-                        stack, this.repo, hasDataSpecification[i].DataSpecification, "DataSpecification:", keyHandling: keyHandling,
+                        stack, this.repo, hasDataSpecification[i].DataSpecification, "DataSpecification:", 
+                        // *D* keyHandling: keyHandling,
+                        stylePack: stylePack,
                         actionStr: "Create (inner) data element!",
                         actionAsync: async (v) =>
                         {
@@ -1201,11 +1267,15 @@ namespace AasxPackageLogic
                             addPresetNames: addPresetNames, addPresetKeyLists: addPresetKeyLists,
                             relatedReferable: relatedReferable,
                             showRefSemId: false,
-                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                            buttonPreferenceLo: AnyUiButtonPreference.Image,
-                            textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                            comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                            stylePack: stylePack.With(
+                                buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                                buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                                buttonPreferenceLo: AnyUiButtonPreference.Image),
+                            // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                            // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                            // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                             bodyMargin: LayoutHints.BodyMarginLargeLarge);
                     }
 
@@ -1249,7 +1319,9 @@ namespace AasxPackageLogic
                             });
 
                         if (SafeguardAccess(
-                            stack, this.repo, (cntNone || cntMismatch) ? null : "NotNull", "Content:", keyHandling: keyHandling,
+                            stack, this.repo, (cntNone || cntMismatch) ? null : "NotNull", "Content:", 
+                            // *D* keyHandling: keyHandling,
+                            stylePack: stylePack,
                             actionStr: "Create (reset) content data element!",
                             actionAsync: async (v) =>
                             {
@@ -1265,7 +1337,9 @@ namespace AasxPackageLogic
                                     env, stack,
                                     hasDataSpecification[i].DataSpecificationContent
                                         as Aas.DataSpecificationIec61360,
-                                    relatedReferable: relatedReferable, superMenu: superMenu, keyHandling: keyHandling);
+                                    relatedReferable: relatedReferable, superMenu: superMenu,
+                                    stylePack: stylePack);
+                                    // *D* keyHandling: keyHandling);
 
                             //TODO (jtikekar, 0000-00-00): support DataSpecificationPhysicalUnit
 #if SupportDataSpecificationPhysicalUnit
@@ -1293,7 +1367,8 @@ namespace AasxPackageLogic
             string[] addPresetNames = null, Aas.Key[] addPresetKeys = null,
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null)
@@ -1301,7 +1376,8 @@ namespace AasxPackageLogic
 
             // hasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
             if (this.SafeguardAccess(
-                    stack, this.repo, references, $"{entityName}:", keyHandling: keyHandling,
+                    stack, this.repo, references, $"{entityName}:", // *D* keyHandling: keyHandling,
+
                     actionStr: $"Create {entityName} element!",
                     actionAsync: async (v) =>
                     {
@@ -1319,8 +1395,9 @@ namespace AasxPackageLogic
                     this.AddActionPanel(
                         stack, $"{entityName}:",
                         repo: repo, superMenu: superMenu,
-                        keyHandling: keyHandling,
-                        buttonOverStyle: LayoutHints.StyleButtonStandard,
+                        stylePack: stylePack,
+                        // *D* keyHandling: keyHandling,
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                         ticketMenu: new AasxMenu()
                             .AddAction("add-reference", "Add reference",
                                 icon: IconPool.Add, 
@@ -1368,14 +1445,18 @@ namespace AasxPackageLogic
                             "All",
                             relatedReferable: relatedReferable,
                             showRefSemId: false,
-                            keyHandling: keyHandling,
-                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                            buttonPreferenceLo: AnyUiButtonPreference.Image,
-                            keyStyleLeft: LayoutHints.StyleLeftKey,
-                            keyStyleAbove: LayoutHints.StyleHeadingItems,
-                            textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                            comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                            stylePack: stylePack.With(
+                                buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                                buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                                buttonPreferenceLo: AnyUiButtonPreference.Image),
+                            // *D* keyHandling: keyHandling,
+                            // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                            // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                            // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                            // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                            // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                             bodyMargin: LayoutHints.BodyMarginOrdLarge);
                     }
                 }
@@ -1431,24 +1512,26 @@ namespace AasxPackageLogic
             Action<Aas.ModellingKind> setOutput,
             string instanceExceptionStatement = null,
             Aas.IReferable relatedReferable = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null)
                 return;
 
             // members
-            AddHeadlineForIdtaSpec(stack, keyHandling,
+            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
                 "Kind of model information",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.HasKind,
                 LayoutHints.StyleHeadline2AboveHints,
                 "Determines if the Submodel is used for a Submodel template specification or for representing " +
-                    "instance date of an asset type, instance, ..", 
+                    "instance date of an asset type, instance, ..",
                 LayoutHints.StyleHeadlineHints,
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                stylePack: stylePack);
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             this.AddHintBubble(stack, hintMode, new[] {
                 new HintCheck(
@@ -1483,10 +1566,11 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionNone();
                     },
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
+                    // *D* keyHandling: keyHandling,
                     comboBoxItems: Enum.GetNames(typeof(Aas.ModellingKind)),
                     comboBoxMinWidth: 120,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack,
+                    // D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdLarge);
             }
         }
@@ -1503,7 +1587,8 @@ namespace AasxPackageLogic
             CopyPasteBuffer cpb = null,
             AasxMenu superMenu = null,
             Aas.IReferable relatedReferable = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null || semElem == null)
@@ -1514,18 +1599,19 @@ namespace AasxPackageLogic
             //
 
             // members
-            var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                 "Semantics information",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.HasSemantics,
                 LayoutHints.StyleHeadlineAboveHints,
                 "Identifies the semantic definition of a Submodel or SubmodelElement by referring to an " +
-                    "underlying, worldwide unique, concept of a known concept repository.", 
+                    "underlying, worldwide unique, concept of a known concept repository.",
                 LayoutHints.StyleHeadlineHints,
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                 borderStyle: LayoutHints.StyleBorderedBox,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             // hint
             this.AddHintBubble(
@@ -1557,8 +1643,9 @@ namespace AasxPackageLogic
 
             // add the keys
             if (this.SafeguardAccess(
-                    childStack, repo, semElem.SemanticId, "semanticId:", "Create w/ default!",
-                    async (v) =>
+                    childStack, repo, semElem.SemanticId, "semanticId:", "Add semantic information",
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    actionAsync: async (v) =>
                     {
                         await Task.Yield();
                         semElem.SemanticId = Options.Curr.GetDefaultEmptyReference();
@@ -1583,14 +1670,18 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionNavigateTo(new Aas.Reference(Aas.ReferenceTypes.ModelReference, new List<Aas.IKey>(kl)));
                     },
                     relatedReferable: relatedReferable,
-                    keyHandling: keyHandling,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    keyStyleLeft: LayoutHints.StyleLeftKey,
-                    keyStyleAbove: LayoutHints.StyleHeadingItems,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                    // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                    // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                    // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     auxContextHeader: new AnyUiContextMenuHeaderList(new[] {
                         new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete semanticId"),
                     }),
@@ -1608,11 +1699,6 @@ namespace AasxPackageLogic
             //
             // Supplemenatal SemanticId
             //
-
-            AddHeadline(childStack, keyHandling,
-                "Supplemental Semantic IDs",
-                headingStyle: Set(LayoutHints.StyleHeadingItems, margin: new AnyUiThickness(0)),
-                bodyMargin: LayoutHints.BodyMarginLargeOrd);
 
             // hasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
             this.AddHintBubble(childStack, hintMode, new[] {
@@ -1632,8 +1718,9 @@ namespace AasxPackageLogic
                     breakIfTrue: true),
             });
             if (this.SafeguardAccess(
-                    childStack, this.repo, semElem.SupplementalSemanticIds, "supplementalSem.Id:", keyHandling: keyHandling, 
-                    actionStr: "Create a supplementalSemanticId!",
+                    childStack, this.repo, semElem.SupplementalSemanticIds, "supplementalSem.Id:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    actionStr: "Add supplemental Semantic IDs",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -1642,6 +1729,12 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
+                AddHeadline(childStack, // *D* keyHandling,
+                    "Supplemental Semantic IDs",
+                    stylePack: stylePack,
+                    headingStyle: Set(LayoutHints.StyleHeadingItems, margin: new AnyUiThickness(0)),
+                    bodyMargin: LayoutHints.BodyMarginLargeOrd);
+
                 if (editMode)
                 {
                     // let the user control the number of references
@@ -1649,11 +1742,13 @@ namespace AasxPackageLogic
                         childStack, "supplementalSem.Id:",
                         repo: repo,
                         superMenu: superMenu,
-                        keyHandling: keyHandling,
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                        // *D* keyHandling: keyHandling,
                         ticketMenu: new AasxMenu()
-                            .AddAction("add-suppl", "Add", icon: IconPool.Add, help: "Add supplemantalSemanticId")
-                            .AddAction("delete-last-suppl", "Delete last",
-                                icon: IconPool.Delete, help: "Delete last supplemantalSemanticId"),
+                            .AddAction("add-suppl", "Add", icon: IconPool.Add, 
+                                help: "Add further supplemantalSemanticId element.")
+                            .AddAction("delete-last-suppl", "Delete last", icon: IconPool.Delete, 
+                                help: "Delete last supplemantalSemanticId element."),
                         buttonOverStyle: LayoutHints.StyleButtonAction,
                         actionAsync: async (buttonNdx) =>
                         {
@@ -1709,14 +1804,18 @@ namespace AasxPackageLogic
                                 return new AnyUiLambdaActionNavigateTo(new Aas.Reference(Aas.ReferenceTypes.ModelReference, new List<Aas.IKey>(kl)));
                             },
                             relatedReferable: relatedReferable,
-                            keyHandling: keyHandling,
-                            buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                            buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                            buttonPreferenceLo: AnyUiButtonPreference.Image,
-                            keyStyleLeft: LayoutHints.StyleLeftKey,
-                            keyStyleAbove: LayoutHints.StyleHeadingItems,
-                            comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
-                            textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                            stylePack: stylePack.With(
+                                buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                                buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                                buttonPreferenceLo: AnyUiButtonPreference.Image),
+                            // *D* keyHandling: keyHandling,
+                            // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                            // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                            // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                            // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                            // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                            // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                            // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
                             auxContextHeader: new AnyUiContextMenuHeaderList(new[] {
                                 new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete supplementalSemanticId"),
                             }),
@@ -1749,14 +1848,15 @@ namespace AasxPackageLogic
             Action<List<Aas.IQualifier>> setOutput,
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null)
                 return;
 
             // members
-            var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
                 $"{prefix}Qualifier information",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.Qualifiable,
@@ -1766,7 +1866,9 @@ namespace AasxPackageLogic
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                 borderStyle: LayoutHints.StyleBorderedBox,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                stylePack: stylePack.With(
+                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
                 auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                         "More options in context menu."),
                 auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
@@ -1799,8 +1901,10 @@ namespace AasxPackageLogic
                 });
 
             if (this.SafeguardAccess(
-                childStack, repo, qualifiers, "Qualifiers:", keyHandling: keyHandling,
-                actionStr: "Create a Qualifier!",
+                childStack, repo, qualifiers, "Qualifiers:", // *D* keyHandling: keyHandling,
+                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                actionStr: "Add a Qualifier",
+                helpText: "Add additional information to the value, concept or meta data of the element.",
                 actionAsync: async (v) =>
                 {
                     await Task.Yield();
@@ -1810,9 +1914,11 @@ namespace AasxPackageLogic
                 }))
             {
                 this.QualifierHelper(
-                    childStack, repo, 
+                    childStack, repo,
                     qualifiers, () => setOutput(null),
-                    relatedReferable: relatedReferable, superMenu: superMenu, keyHandling: keyHandling);
+                    relatedReferable: relatedReferable, superMenu: superMenu,
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
             }
 
         }
@@ -1861,7 +1967,8 @@ namespace AasxPackageLogic
             Aas.DataSpecificationIec61360 dsiec,
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null || dsiec == null)
@@ -1871,7 +1978,8 @@ namespace AasxPackageLogic
             this.AddGroup(stack, "Data Specification Content IEC61360:", levelColors.SubSection);
 
             AddKeyButtons(stack, "Actions:",
-                keyHandling: keyHandling,
+                stylePack: stylePack,
+                // *D* keyHandling: keyHandling,
                 buttons: GenerateActionButton(
                     new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "Manage content",
                             "Actions on data specification content attributes", AnyUiButtonPreference.Both, AnyUiHorizontalAlignment.Right),
@@ -1945,7 +2053,8 @@ namespace AasxPackageLogic
                         severityLevel: HintCheck.Severity.Notice)
                 });
             if (SafeguardAccess(
-                    stack, repo, dsiec.PreferredName, "preferredName:", keyHandling: keyHandling, 
+                    stack, repo, dsiec.PreferredName, "preferredName:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack,
                     actionStr: "Create preferredName!",
                     actionAsync: async (v) =>
                     {
@@ -1964,15 +2073,20 @@ namespace AasxPackageLogic
                         dsiec.PreferredName = ExtendILangStringPreferredNameTypeIec61360.CreateFrom(
                             lang: AdminShellUtil.GetDefaultLngIso639(), text: "");
                     },
-                    keyHandling: keyHandling,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    buttonPreferenceHi: AnyUiButtonPreference.Both,
-                    keyStyleLeft: LayoutHints.StyleLeftKey,
-                    keyStyleAbove: LayoutHints.StyleHeadingItems,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        buttonPreferenceHi: AnyUiButtonPreference.Both),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                    // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                    // *D* buttonPreferenceHi: AnyUiButtonPreference.Both,
+                    // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                    // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginLargeLarge);
 
             // ShortName
@@ -2003,7 +2117,8 @@ namespace AasxPackageLogic
                             "ShortNameTypeIEC61360 only allows 1..18 characters.")
                 });
             if (SafeguardAccess(
-                    stack, repo, dsiec.ShortName, "shortName:", keyHandling: keyHandling, 
+                    stack, repo, dsiec.ShortName, "shortName:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack,
                     actionStr: "Create shortName!",
                     actionAsync: async (v) =>
                     {
@@ -2017,15 +2132,20 @@ namespace AasxPackageLogic
                     stack, "shortName", dsiec.ShortName,
                     repo, relatedReferable: relatedReferable,
                     setNullList: () => dsiec.ShortName = null,
-                    keyHandling: keyHandling,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    buttonPreferenceHi: AnyUiButtonPreference.Both,
-                    keyStyleLeft: LayoutHints.StyleLeftKey,
-                    keyStyleAbove: LayoutHints.StyleHeadingItems,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        buttonPreferenceHi: AnyUiButtonPreference.Both),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                    // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                    // *D* buttonPreferenceHi: AnyUiButtonPreference.Both,
+                    // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                    // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginLargeLarge);
 
             // Unit
@@ -2048,7 +2168,8 @@ namespace AasxPackageLogic
                         "Please delete the data element or set the content.")
                         });
             if (SafeguardAccess(
-                stack, repo, dsiec.Unit, "unit:", keyHandling: keyHandling, 
+                stack, repo, dsiec.Unit, "unit:", // *D* keyHandling: keyHandling, 
+                stylePack: stylePack,
                 actionStr: "Create unit!",
                 actionAsync: async (v) =>
                 {
@@ -2069,10 +2190,11 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     auxButtons: new AnyUiButtonHeaderList(IconPool.Delete, "Delete", "Delete data element", AnyUiButtonPreference.Image),
                     auxButtonLambdaAsync: async (i) =>
@@ -2104,7 +2226,8 @@ namespace AasxPackageLogic
                         severityLevel: HintCheck.Severity.Notice)
                 });
             if (SafeguardAccess(
-                stack, repo, dsiec.UnitId, "unitId:", keyHandling: keyHandling, 
+                stack, repo, dsiec.UnitId, "unitId:", // *D* keyHandling: keyHandling, 
+                stylePack: stylePack,
                 actionStr: "Create unitId!",
                 actionAsync: async (v) =>
                 {
@@ -2124,14 +2247,18 @@ namespace AasxPackageLogic
                     highlightButton: AddKeyListKeys_Button.Existing,
                     addExistingEntities: Aas.Stringification.ToString(Aas.KeyTypes.GlobalReference),
                     relatedReferable: relatedReferable,
-                    keyHandling: keyHandling,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Image),
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    keyStyleLeft: LayoutHints.StyleLeftKey,
-                    keyStyleAbove: LayoutHints.StyleHeadingItems,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Image),
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
+                        buttonPreferenceLo: AnyUiButtonPreference.Image),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Image),
+                    // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                    // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                    // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginLargeLarge);
             }
 
@@ -2155,7 +2282,8 @@ namespace AasxPackageLogic
                         severityLevel: HintCheck.Severity.Notice)
                 });
             if (SafeguardAccess(
-                stack, repo, dsiec.SourceOfDefinition, "sourceOfDef.:", keyHandling: keyHandling, 
+                stack, repo, dsiec.SourceOfDefinition, "sourceOfDef.:", // *D* keyHandling: keyHandling, 
+                stylePack: stylePack,
                 actionStr: "Create sourceOfDefinition!",
                 actionAsync: async (v) =>
                 {
@@ -2176,10 +2304,11 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     auxButtons: new AnyUiButtonHeaderList(IconPool.Delete, "Delete", "Delete data element", AnyUiButtonPreference.Image),
                     auxButtonLambdaAsync: async (i) =>
@@ -2210,7 +2339,8 @@ namespace AasxPackageLogic
                         "Please delete the data element or set the content.")
                 });
             if (SafeguardAccess(
-                stack, repo, dsiec.Symbol, "symbol:", keyHandling: keyHandling, 
+                stack, repo, dsiec.Symbol, "symbol:", // *D* keyHandling: keyHandling, 
+                stylePack: stylePack,
                 actionStr: "Create symbol!",
                 actionAsync: async (v) =>
                 {
@@ -2231,10 +2361,11 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     auxButtons: new AnyUiButtonHeaderList(IconPool.Delete, "Delete", "Delete data element", AnyUiButtonPreference.Image),
                     auxButtonLambdaAsync: async (i) =>
@@ -2262,7 +2393,8 @@ namespace AasxPackageLogic
                         severityLevel: HintCheck.Severity.Notice)
                 });
             if (SafeguardAccess(
-                    stack, repo, dsiec.DataType, "dataType:", keyHandling: keyHandling, 
+                    stack, repo, dsiec.DataType, "dataType:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack,
                     actionStr: "Create dataType!",
                     actionAsync: async (v) =>
                     {
@@ -2291,10 +2423,11 @@ namespace AasxPackageLogic
                         (dt) => Aas.Stringification.ToString(dt)).ToArray(),
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdLarge,
                     auxButtons: new AnyUiButtonHeaderList(IconPool.Delete, "Delete", "Delete data element", AnyUiButtonPreference.Image),
                     auxButtonLambdaAsync: async (i) =>
@@ -2327,7 +2460,8 @@ namespace AasxPackageLogic
                             severityLevel: HintCheck.Severity.Notice)
                 });
             if (SafeguardAccess(
-                    stack, repo, dsiec.Definition, "definition:", keyHandling: keyHandling, 
+                    stack, repo, dsiec.Definition, "definition:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack,
                     actionStr: "Create definition!",
                     actionAsync: async (v) =>
                     {
@@ -2342,15 +2476,20 @@ namespace AasxPackageLogic
                     stack, "definition", dsiec.Definition,
                     repo, relatedReferable: relatedReferable,
                     setNullList: () => dsiec.Definition = null,
-                    keyHandling: keyHandling,
-                    buttonOverStyleHi: LayoutHints.StyleButtonAction,
-                    buttonOverStyleLo: LayoutHints.StyleButtonStandard,
-                    buttonPreferenceLo: AnyUiButtonPreference.Image,
-                    buttonPreferenceHi: AnyUiButtonPreference.Both,
-                    keyStyleLeft: LayoutHints.StyleLeftKey,
-                    keyStyleAbove: LayoutHints.StyleHeadingItems,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image,
+                        buttonPreferenceHi: AnyUiButtonPreference.Both),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                    // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                    // *D* buttonPreferenceLo: AnyUiButtonPreference.Image,
+                    // *D* buttonPreferenceHi: AnyUiButtonPreference.Both,
+                    // *D* keyStyleLeft: LayoutHints.StyleLeftKey,
+                    // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginLargeLarge);
 
             // ValueFormat
@@ -2363,7 +2502,8 @@ namespace AasxPackageLogic
                         "Please delete the data element or set the content.")
                 });
             if (SafeguardAccess(
-                    stack, repo, dsiec.ValueFormat, "valueFormat:", keyHandling: keyHandling, 
+                    stack, repo, dsiec.ValueFormat, "valueFormat:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack,
                     actionStr: "Create valueFormat!",
                     actionAsync: async (v) =>
                     {
@@ -2384,10 +2524,11 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     auxButtons: new AnyUiButtonHeaderList(IconPool.Delete, "Delete", "Delete data element", AnyUiButtonPreference.Image),
                     auxButtonLambdaAsync: async (i) =>
@@ -2429,7 +2570,8 @@ namespace AasxPackageLogic
                         severityLevel: HintCheck.Severity.Notice)
                 });
             if (SafeguardAccess(
-                    stack, repo, dsiec.ValueList?.ValueReferencePairs, "valueList:", keyHandling: keyHandling, 
+                    stack, repo, dsiec.ValueList?.ValueReferencePairs, "valueList:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack,
                     actionStr: "Create valueList!",
                     actionAsync: async (v) =>
                     {
@@ -2451,7 +2593,8 @@ namespace AasxPackageLogic
                     dsiec.ValueList.ValueReferencePairs,
                     relatedReferable: relatedReferable, superMenu: superMenu,
                     setValueList: (val) => dsiec.ValueList = val,
-                    keyHandling: keyHandling);
+                    stylePack: stylePack);
+                    // *D* keyHandling: keyHandling);
             }
 
             // Value
@@ -2475,7 +2618,8 @@ namespace AasxPackageLogic
                 stack, repo,
                 () => dsiec.Value == null,
                 "value:",
-                keyHandling: keyHandling,
+                // *D* keyHandling: keyHandling,
+                stylePack: stylePack,
                 actionStr: "Create value element!",
                 actionAsync: async (v) =>
                 {
@@ -2496,10 +2640,11 @@ namespace AasxPackageLogic
                     },
                     firstColumnWidth: FirstColumnWidth.No,
                     containingObject: dsiec,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     auxButtons: new AnyUiButtonHeaderList(IconPool.Delete, "Delete", "Delete data element", AnyUiButtonPreference.Image),
                     auxButtonLambdaAsync: async (i) =>
@@ -2529,7 +2674,8 @@ namespace AasxPackageLogic
                         severityLevel: HintCheck.Severity.Notice)
                 });
             if (SafeguardAccess(
-                    stack, repo, dsiec.LevelType, "levelType:", keyHandling: keyHandling, 
+                    stack, repo, dsiec.LevelType, "levelType:", // *D* keyHandling: keyHandling, 
+                    stylePack: stylePack,
                     actionStr: "Create levelType!",
                     actionAsync: async (v) =>
                     {
@@ -2539,7 +2685,7 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
-                var isFirstCol = keyHandling == KeyLabelHandling.FirstColumn;
+                var isFirstCol = (stylePack == null) || stylePack.HasKeyColumn(); // *D* keyHandling == KeyLabelHandling.FirstColumn;
                 var subg = AddSubGrid(stack, isFirstCol ? "levelType:" : "",
                     1, 6, new[] { "#", "#", "#", "#", "*", "#" },
                     paddingCaption: new AnyUiThickness(5, 0, 0, 0),
@@ -3211,7 +3357,8 @@ namespace AasxPackageLogic
             string valueContent,
             Action<string, string> setOutput,
             Aas.IReferable relatedReferable = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            StylePack stylePack = null)
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (stack == null)
@@ -3225,11 +3372,12 @@ namespace AasxPackageLogic
                 stack, "value", valuePath, null, repo,
                 containingObject: containingObject,
                 keyVertCenter: true,
-                keyHandling: keyHandling,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
-                textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                // *D* keyHandling: keyHandling,
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                 comboBoxMinWidth: 190,
-                comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                 bodyMargin: LayoutHints.BodyMarginOrdOrd,
                 setValueAsync: async (v) =>
                 {
@@ -3282,11 +3430,12 @@ namespace AasxPackageLogic
                 stack, "contentType", valueContent, null, repo,
                 containingObject: containingObject,
                 keyVertCenter: true,
-                keyHandling: keyHandling,
-                buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
-                textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                // *D* keyHandling: keyHandling,
+                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                 comboBoxMinWidth: 140,
-                comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                 bodyMargin: LayoutHints.BodyMarginOrdOrd,
                 setValueAsync: async (v) =>
                 {
@@ -3321,7 +3470,8 @@ namespace AasxPackageLogic
                 // Remove, create text, edit
                 // More file actions
                 AddKeyButtons(stack, "Actions",
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     buttons: GenerateActionButton(
                         new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "Maintain information",
                                 "Actions related to existing File information",
@@ -3502,24 +3652,26 @@ namespace AasxPackageLogic
                         }));
 
                 // Further file assistance
-                AddHeadline(stack, keyHandling,
+                AddHeadline(stack, // *D* keyHandling,
                     "Supplemental file assistance",
                     LayoutHints.StyleHeadline2AboveHints,
                     "Supplemental file assistance",
                     LayoutHints.StyleHeadlineHints,
                     hintMode: hintMode,
                     bodyMargin: LayoutHints.BodyMarginLargeOrd,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard);
+                    stylePack: stylePack);
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
 
                 AddKeyValue(
                     stack, "Target path", this.uploadAssistance.TargetPath, null, repo,
                     containingObject: this.uploadAssistance,
                     keyVertCenter: true,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
-                    textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
+                    // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
+                    // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     comboBoxMinWidth: 190,
-                    comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                     bodyMargin: LayoutHints.BodyMarginOrdOrd,
                     setValueAsync: async (v) =>
                     {
@@ -3542,7 +3694,8 @@ namespace AasxPackageLogic
                     }, minHeight: 40);
 
                 AddKeyButtons(stack, "Actions",
-                    keyHandling: keyHandling,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
                     buttons: GenerateActionButton(
                         new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "File assistance",
                                 "Actions related to add supplementary files",
