@@ -225,9 +225,11 @@ namespace AasxPackageExplorer
                             .Add("File", "OPC UA Nodeset2.xml file to write.")
                             .Add("Location", "Location selection", hidden: true))
                     .AddWpfBlazor(name: "CopyClipboardElementJson",
-                        header: "Export sel. elem. JSON to clipboard", inputGesture: "Shift+Ctrl+J")
+                        header: "Export selected elements as JSON to clipboard", inputGesture: "Shift+Ctrl+J")
                     .AddWpfBlazor(name: "CopyClipboardElementJsonValueOnly",
-                        header: "Export sel. elem. JSON value-only to clipboard", inputGesture: "Shift+Ctrl+Alt+J")
+                        header: "Export selected elements as JSON value-only to clipboard", inputGesture: "Shift+Ctrl+Alt+J")
+                    .AddWpfBlazor(name: "CopyClipboardElementJsonSchemaValueOnly",
+                        header: "Export selected elements as JSON Schema value-only to clipboard")
                     .AddWpfBlazor(name: "ExportGenericForms",
                         header: "Export Submodel as options for GenericForms …",
                         args: new AasxMenuListOfArgDefs()

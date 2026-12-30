@@ -1601,7 +1601,8 @@ namespace AasxPackageLogic
             }
 
             if (cmd == "copyclipboardelementjson"
-                || cmd == "copyclipboardelementjsonvalueonly")
+                || cmd == "copyclipboardelementjsonvalueonly"
+                || cmd == "copyclipboardelementjsonschemavalueonly")
             {
                 // get the selected element
                 var ve = MainWindow.GetDisplayElements()?.GetSelectedItem();
@@ -1644,8 +1645,15 @@ namespace AasxPackageLogic
 
                 if (cmd == "copyclipboardelementjsonvalueonly")
                 {
-                    format = "JSON (value-only)";
+                    format = "JSON (value-only, intended)";
                     var ex = new AasxSchemaExport.JsonValueOnly.ExportJsonValueOnly();
+                    jsonStr = ex.Export(mdo as IClass);
+                }
+
+                if (cmd == "copyclipboardelementjsonschemavalueonly")
+                {
+                    format = "JSON Schema (value-only, intended)";
+                    var ex = new AasxSchemaExport.JsonSchemaValueOnly.ExportJsonSchemaValueOnly();
                     jsonStr = ex.Export(mdo as IClass);
                 }
 
