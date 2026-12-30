@@ -3336,7 +3336,7 @@ namespace AasxPackageLogic
                     env.ConceptDescriptions, cd.GetCdReference());
 
             //
-            // prepare Section: Basic Submodel
+            // prepare Section: Basic CD
             // (but decide later when to add!)
             // 
             var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
@@ -3386,7 +3386,7 @@ namespace AasxPackageLogic
                     preventMove: preventMove,
                     superMenu: superMenu,
                     moveDoesNotModify: true,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    stylePack: stylePack,
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     postActionHookAsync: async (actionName, ticket) =>
@@ -3613,11 +3613,12 @@ namespace AasxPackageLogic
                 // (but decide later when to add!)
                 // 
                 var edsStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                    "CD embedded Data Descriptions",
+                    "CD embedded data descriptions",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.DataSpecs,
                     LayoutHints.StyleHeadlineAboveHints,
-                    "Embedded data specifications provide specific attribute information for concepts from concept repositories",
+                    "Embedded data specifications provide specific attribute information for concepts from concept repositories. " +
+                    "For example, using the IEC 61360 data specification, attributes for ECLASS concepts can be modelled.",
                     LayoutHints.StyleHeadlineHints,
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
@@ -3709,16 +3710,16 @@ namespace AasxPackageLogic
 
 			if (specialOrderSAMM_SMT)
             {
-				lambdaIdf();
 				lambdaRf(true);
+				lambdaIdf();
 				lambdaExtRecs();
 				lambdaIsCaseOf();
 				lambdaEDS(true);
 			}
 			else
             {
-                lambdaIdf();
                 lambdaRf(true);
+                lambdaIdf();
                 lambdaIsCaseOf();
 				lambdaEDS(false);
 				lambdaExtRecs();
@@ -6286,12 +6287,16 @@ namespace AasxPackageLogic
             VisualElementGeneric entity,
             IMainWindow mainWindow)
         {
-
+            // create a starting point for the style pack
             var stylePack = (new StylePack() { 
                     ButtonPreferenceLowClear = LayoutHints.ButtonPrefLowClear,
                     TextBoxStyle = LayoutHints.StyleTextBoxFor(keyHandling),
                     ComboBoxStyle = LayoutHints.StyleComboBoxFor(keyHandling),
-                }).With(
+                    ButtonOverStyleActionDropDown = LayoutHints.StyleButtonStandard.Copy().Modify(preference: AnyUiButtonPreference.Both),
+                    ButtonOverStyleSafeguardAddAction = LayoutHints.StyleButtonAction.Copy().Modify(preference: AnyUiButtonPreference.Both),
+                    ButtonOverStyleSafeguardAddStandard = LayoutHints.StyleButtonStandard.Copy().Modify(preference: AnyUiButtonPreference.Both),
+                    KeyStyleAbove = LayoutHints.StyleLabelAboveComplexWidget
+            }).With(
                     buttonOverStyle: LayoutHints.StyleButtonStandard,
                     keyLabelHandling: keyHandling);
 

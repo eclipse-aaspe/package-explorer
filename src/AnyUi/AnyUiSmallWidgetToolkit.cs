@@ -1148,15 +1148,32 @@ namespace AnyUi
             AnyUiThickness marginGrid = null,
             AnyUiThickness paddingCaption = null,
             bool keyVertCenter = false,
-            int minWidthFirstCol = -1)
+            int minWidthFirstCol = -1,
+            StylePack stylePack = null)
         {
-            var g = AddSmallGrid(1, 2, new[] { "#", "*" });
+            var g = AddSmallGrid(2, 2, new[] { "#", "*" });
 
             if (minWidthFirstCol > -1)
                 g.ColumnDefinitions[0].MinWidth = minWidthFirstCol;
 
-            AddSmallLabelTo(g, 0, 0, content: caption, padding: paddingCaption, verticalCenter: keyVertCenter);
-            var inner = AddSmallGridTo(g, 0, 1, rows, cols, colWidths, margin: marginGrid);
+            if (stylePack == null || stylePack.KeyHandling == KeyLabelHandling.FirstColumn)
+            {
+                AddSmallLabelTo(g, 1, 0, 
+                    content: caption,
+                    labelStyle: stylePack?.KeyStyleLeft,
+                    padding: paddingCaption, 
+                    verticalCenter: keyVertCenter);
+            }
+            else if (stylePack.KeyHandling == KeyLabelHandling.Above || stylePack.KeyHandling == KeyLabelHandling.Above_LabelPlate)
+            {
+                AddSmallLabelTo(g, 0, 1, 
+                    content: caption,
+                    labelStyle: stylePack?.KeyStyleAbove,
+                    padding: paddingCaption, 
+                    verticalCenter: keyVertCenter);
+            }
+                        
+            var inner = AddSmallGridTo(g, 1, 1, rows, cols, colWidths, margin: marginGrid);
 
             // in total
             view.Children.Add(g);

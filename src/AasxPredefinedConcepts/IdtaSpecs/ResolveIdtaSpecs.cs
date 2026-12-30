@@ -42,17 +42,21 @@ namespace AasxPredefinedConcepts.IdtaSpecs
         Referable,
         CD,
         DataSpecs,
+        IEC61360,
+        ValueListAttributes,
         OperationAttributes
     };
 
     public enum Version
     {
-        V3_1_2
+        V3_1_1,
+        V3_2
     }
 
     public enum Part
     {
-        Part1
+        Part1,
+        Part3a
     };
 
     public class IdtaSpecRecord
@@ -95,6 +99,12 @@ namespace AasxPredefinedConcepts.IdtaSpecs
         {
             Add(new IdtaSpecRecord(GeneralPart, GeneralVersion, concept, uris));
         }
+
+        public void Add(IdtaSpecRecordList list)
+        {
+            foreach (var item in list)
+                Add(item);
+        }
     }
 
     /// <summary>
@@ -108,35 +118,42 @@ namespace AasxPredefinedConcepts.IdtaSpecs
 
         public ResolveIdtaSpecs()
         {
-            // Part 1 - v3.1.2
-            var list = new IdtaSpecRecordList(Part.Part1, Version.V3_1_2);
-            var prefix = "https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.1.2/spec-metamodel/";
+            // Part 1 - v3.2
+            // TODO: pointless??
+            var list = new IdtaSpecRecordList(Part.Part1, Version.V3_2);
+            var prefix = "https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/spec-metamodel/";
             
-            Records.Add(Concept.AssetInformation,               prefix, "core.html#asset-information-attributes");
-            Records.Add(Concept.Resource,                       prefix, "core.html#resource-attributes");
-            Records.Add(Concept.AssetKind,                      prefix, "core.html#asset-kind-attributes");
-            Records.Add(Concept.SpecificAssetId,                prefix, "core.html#specific-asset-id-attributes");
-            Records.Add(Concept.Submodel,                       prefix, "core.html#submodel-attributes");
-            Records.Add(Concept.SubmodelElement,                prefix, "core.html#submodel-element-attributes");
-            Records.Add(Concept.SmeGeneral,                     prefix, "submodel-elements.html");
-            Records.Add(Concept.Property,                       prefix, "submodel-elements.html#property-attributes");
-            Records.Add(Concept.MultiLanguageProperty,          prefix, "submodel-elements.html#_multi_language_property_attributes");
-            Records.Add(Concept.Range,                          prefix, "submodel-elements.html#range-attributes");
-            Records.Add(Concept.SubmodelElementList,            prefix, "submodel-elements.html#submodel-element-list-attributes");
-            Records.Add(Concept.SubmodelElementCollection,      prefix, "submodel-elements.html#submodel-element-collection-attributes");
-            Records.Add(Concept.AdministrativeInformation,      prefix, "common.html#administrative-information-attributes");
-            Records.Add(Concept.HasDataSpecification,           prefix, "common.html#has-data-specification-attributes");
-            Records.Add(Concept.HasExtensions,                  prefix, "common.html#_has_extensions_attributes");
-            Records.Add(Concept.HasKind,                        prefix, "common.html#_has_kind_attributes");
-            Records.Add(Concept.HasSemantics,                   prefix, "common.html#has-semantics-attributes");
-            Records.Add(Concept.Identifiable,                   prefix, "common.html#identifiable-attributes");
-            Records.Add(Concept.Qualifiable,                    prefix, "common.html#qualifiable-attributes");
-            Records.Add(Concept.Qualifier,                      prefix, "common.html#qualifier-attributes");
-            Records.Add(Concept.Referable,                      prefix, "common.html#referable-attributes");
-            Records.Add(Concept.CD,                             prefix, "concept-description.html");
-            Records.Add(Concept.DataSpecs,                      
-                "https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.1.2/data-specifications.html");
-            Records.Add(Concept.OperationAttributes,            prefix, "submodel-elements.html#_operation_attributes");
+            list.Add(Concept.AssetInformation,               prefix, "core.html#asset-information-attributes");
+            list.Add(Concept.Resource,                       prefix, "core.html#resource-attributes");
+            list.Add(Concept.AssetKind,                      prefix, "core.html#asset-kind-attributes");
+            list.Add(Concept.SpecificAssetId,                prefix, "core.html#specific-asset-id-attributes");
+            list.Add(Concept.Submodel,                       prefix, "core.html#submodel-attributes");
+            list.Add(Concept.SubmodelElement,                prefix, "core.html#submodel-element-attributes");
+            list.Add(Concept.SmeGeneral,                     prefix, "submodel-elements.html");
+            list.Add(Concept.Property,                       prefix, "submodel-elements.html#property-attributes");
+            list.Add(Concept.MultiLanguageProperty,          prefix, "submodel-elements.html#_multi_language_property_attributes");
+            list.Add(Concept.Range,                          prefix, "submodel-elements.html#range-attributes");
+            list.Add(Concept.SubmodelElementList,            prefix, "submodel-elements.html#submodel-element-list-attributes");
+            list.Add(Concept.SubmodelElementCollection,      prefix, "submodel-elements.html#submodel-element-collection-attributes");
+            list.Add(Concept.AdministrativeInformation,      prefix, "common.html#administrative-information-attributes");
+            list.Add(Concept.HasDataSpecification,           prefix, "common.html#has-data-specification-attributes");
+            list.Add(Concept.HasExtensions,                  prefix, "common.html#_has_extensions_attributes");
+            list.Add(Concept.HasKind,                        prefix, "common.html#_has_kind_attributes");
+            list.Add(Concept.HasSemantics,                   prefix, "common.html#has-semantics-attributes");
+            list.Add(Concept.Identifiable,                   prefix, "common.html#identifiable-attributes");
+            list.Add(Concept.Qualifiable,                    prefix, "common.html#qualifiable-attributes");
+            list.Add(Concept.Qualifier,                      prefix, "common.html#qualifier-attributes");
+            list.Add(Concept.Referable,                      prefix, "common.html#referable-attributes");
+            list.Add(Concept.CD,                             prefix, "concept-description.html");
+            list.Add(Concept.DataSpecs,                      "https://industrialdigitaltwin.io/aas-specifications/IDTA-01001/v3.2/data-specifications.html");
+            list.Add(Concept.OperationAttributes,            prefix, "submodel-elements.html#_operation_attributes");
+
+            Records.Add(list);
+
+            Records.Add(Part.Part3a, Version.V3_1_1, Concept.IEC61360,
+                "https://industrialdigitaltwin.io/aas-specifications/IDTA-01003-a/v3.1.1/specification.html");            
+            Records.Add(Part.Part3a, Version.V3_1_1, Concept.ValueListAttributes,
+                "https://industrialdigitaltwin.io/aas-specifications/IDTA-01003-a/v3.1.1/specification.html#value-list-attributes");            
         }
 
         public string Resolve(Concept concept, Part part, Version? version)

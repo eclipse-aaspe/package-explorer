@@ -212,6 +212,11 @@ namespace AasxPackageLogic
         public AnyUiTextBox StyleTextBox = null;
 
         /// <summary>
+        /// Style of Labels above a complex group of widget.
+        /// </summary>
+        public AnyUiSelectableTextBlock StyleLabelAboveComplexWidget = null;
+
+        /// <summary>
         /// Display text and/or image for: medium clear/ obvious button
         /// </summary>
         public AnyUiButtonPreference ButtonPrefMediumClear = AnyUiButtonPreference.Both;
@@ -527,17 +532,24 @@ namespace AasxPackageLogic
                 view.Add(g);
 
                 // add labels
-                AddSmallLabelTo(g, 0, 1, content: heading, labelStyle: headingStyle);
+                AddSmallLabelTo(g, 0, 1, content: heading, labelStyle: headingStyle, verticalCenter: true);
 
                 if (headingLinkLambda != null)
+                {
+                    var ls = headingStyle?.Copy() ?? new AnyUiSelectableTextBlock();
+                    ls.Margin.Left += 8;
                     AnyUiUIElement.RegisterControl(
-                        AddSmallLabelTo(g, 0, 2, content: null, imageSourceFont: IconPool.Link.Modify(color: AnyUiIconColor.Intense), labelStyle: headingStyle, textAsHyperLink: true, verticalCenter: true),
-                        setValueAsync: async (o) => {
+                        AddSmallLabelTo(g, 0, 2, content: null,
+                            imageSourceFont: IconPool.Link.Modify(color: AnyUiIconColor.Intense),
+                            labelStyle: ls, textAsHyperLink: true, verticalCenter: true),
+                        setValueAsync: async (o) =>
+                        {
                             if (headingLinkLambda == null)
                                 return new AnyUiLambdaActionNone();
                             return await headingLinkLambda.Invoke(o);
                         });
-
+                }
+                
                 if (hint?.HasContent() == true)
                     Set(AddSmallLabelTo(g, 1, 1, content: hint, labelStyle: hintStyle), colSpan: 2);
 
@@ -628,6 +640,7 @@ namespace AasxPackageLogic
             string hint = null,
             AnyUiSelectableTextBlock hintStyle = null,
             bool hintMode = false,
+            AnyUiFrameworkElement iconElement = null,
             AnyUiThickness bodyMargin = null,
             AnyUiBorder borderStyle = null,
             StylePack stylePack = null,
@@ -657,8 +670,11 @@ namespace AasxPackageLogic
                     borderBrush: headingStyle?.Foreground, borderThickness: new AnyUiThickness(0,0,0,1));
 
                 // add icon?
-                if (false)
+                if (iconElement != null)
                 {
+                    AnyUiGrid.SetRow(iconElement, 0);
+                    AnyUiGrid.SetColumn(iconElement, 0);
+                    g.Children.Add(iconElement);
                 }
                 else
                 {
@@ -697,6 +713,15 @@ namespace AasxPackageLogic
 
                 var g = AddSmallGrid(3, 4, new[] { "#", "#", "*", "#", "#" }, margin: new AnyUiThickness(0, 0, 0, 0));
                 border.Child = g;
+
+                // add icon?
+                if (iconElement != null)
+                {
+                    AnyUiGrid.SetRow(iconElement, 0);
+                    AnyUiGrid.SetColumn(iconElement, 0);
+                    AnyUiGrid.SetRowSpan(iconElement, 2);
+                    g.Children.Add(iconElement);
+                }
 
                 // add labels
                 AddSmallLabelTo(g, 0, 1, content: heading, labelStyle: headingStyle, verticalCenter: true);
@@ -775,13 +800,13 @@ namespace AasxPackageLogic
                 parentView, // *D* keyHandling,
                 heading, headingStyle,
                 hint, hintStyle, hintMode,
-                bodyMargin,
-                borderStyle,
+                bodyMargin: bodyMargin,
+                borderStyle: borderStyle,
                 stylePack: stylePack,
                 // *D* buttonOverStyle,
-                auxContextButtonHeader,
-                auxContextMenuHeaders,
-                auxContextLambdaAsync,
+                auxContextButtonHeader: auxContextButtonHeader,
+                auxContextMenuHeaders: auxContextMenuHeaders,
+                auxContextLambdaAsync: auxContextLambdaAsync,
                 headingLinkLambda: async (o) => {
                     // duty
                     await Task.Yield();
@@ -1120,7 +1145,7 @@ namespace AasxPackageLogic
             // Grid
             var hasKeyCol = (stylePack == null) || (stylePack.KeyHandling == KeyLabelHandling.FirstColumn);
 
-            var g = AddSmallGrid(1, 2, new[] { "#", "*" }, 
+            var g = AddSmallGrid(2, 2, new[] { "#", "*" }, 
                         margin: bodyMargin);
             g.ColumnDefinitions[1].MinWidth = valueFieldsMinWidth;
 
@@ -1141,7 +1166,10 @@ namespace AasxPackageLogic
             // Label for key
             if (hasKeyCol)
             {
-                var klb = AddSmallLabelTo(g, 0, 0, padding: new AnyUiThickness(0, 0, 0, 0), content: "" + key + ":");
+                var klb = AddSmallLabelTo(g, 1, 0,
+                    setNoWrap: true,
+                    labelStyle: stylePack?.KeyStyleLeft,
+                    content: "" + key + ":");
                 if (keyVertCenter)
                 {
                     klb.VerticalAlignment = AnyUiVerticalAlignment.Center;
@@ -1149,13 +1177,23 @@ namespace AasxPackageLogic
                     klb.Margin = new AnyUiThickness(0, -1, 0, 0);
                 }
             }
+            else if (stylePack.KeyHandling == KeyLabelHandling.Above)
+            {
+                Set(
+                    AddSmallLabelTo(g, 0, 1,
+                        setNoWrap: true,
+                        verticalCenter: true,
+                        labelStyle: stylePack?.KeyStyleAbove,
+                        content: "" + key + ":"),
+                    colSpan: 2);
+            }
 
             // Label / TextBox for value
             if (repo == null)
             {
                 if (limitToOneRowForNoEdit)
                     value = AdminShellUtil.RemoveNewLinesAndLimit("" + value, 120, ellipsis: "\u2026");
-                AddSmallLabelTo(g, 0, 1, padding: new AnyUiThickness(0, 0, 0, 0), content: "" + value,
+                AddSmallLabelTo(g, 1, 1, padding: new AnyUiThickness(0, 0, 0, 0), content: "" + value,
                     verticalCenter: true);
             }
             else if (comboBoxItems != null)
@@ -1171,7 +1209,7 @@ namespace AasxPackageLogic
 
                 // use combo box
                 var cb = AddSmallComboBoxTo(
-                    g, 0, 1,
+                    g, 1, 1,
                     margin: NormalOrCapa(
                         new AnyUiThickness(4, 2, 2, 2),
                         AnyUiContextCapability.Blazor, new AnyUiThickness(4, 0, 2, 0),
@@ -1200,7 +1238,7 @@ namespace AasxPackageLogic
             {
                 // use plain text box
                 var tb = AddSmallTextBoxTo(
-                    g, 0, 1, margin: new AnyUiThickness(0, 2, 4, 2), text: "" + value, 
+                    g, 1, 1, margin: new AnyUiThickness(0, 2, 4, 2), text: "" + value, 
                     isValReadOnly: isValueReadOnly,  
                     stylePack: stylePack,
                     // *D* textBoxStyle: textBoxStyle, 
@@ -1236,7 +1274,7 @@ namespace AasxPackageLogic
 
                         var b = AnyUiUIElement.RegisterControl(
                             AddSmallButtonTo(
-                                g, 0, 2 + i,
+                                g, 1, 2 + i,
                                 margin: new AnyUiThickness(2, 2, 2, 2),
                                 padding: new AnyUiThickness(5, 0, 5, 0),
                                 stylePack: stylePack,
@@ -1254,7 +1292,7 @@ namespace AasxPackageLogic
                             i++, ab.ImageSource as AnyUiImageSourceFont, ab.Text));
 
                     AddSmallContextMenuItemTo(
-                                g, 0, 2,
+                                g, 1, 2,
                                 header: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                                         "More options in context menu."),
                                 stylePack: stylePack,
@@ -1714,7 +1752,7 @@ namespace AasxPackageLogic
             Aas.IReferable relatedReferable = null,
             Action setNullList = null,
 			Func<Aas.IReferable, AnyUiLambdaActionBase> emitCustomEvent = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
             StylePack stylePack = null,
             // *D* AnyUiButtonOverStyle buttonOverStyleLo = null,
             // *D* AnyUiButtonOverStyle buttonOverStyleHi = null,
@@ -1755,17 +1793,18 @@ namespace AasxPackageLogic
             // Grid (first column is for potential label)
             var g = AddSmallGrid(rows + rowsAdd, 5, new[] { "#", "#", "*" , "#", "#" }, 
                         margin: bodyMargin);
-            if (keyHandling == KeyLabelHandling.FirstColumn)
+            
+            if (stylePack == null || stylePack.KeyHandling == KeyLabelHandling.FirstColumn)
                 MaintainFirstColumnWidth(g, null);
 
             // populate key
-            if (keyHandling == KeyLabelHandling.FirstColumn)
+            if (stylePack == null || stylePack.KeyHandling == KeyLabelHandling.FirstColumn)
                 AddSmallLabelTo(g, 1, 0, 
                     setNoWrap: true,
                     verticalCenter: true,
                     labelStyle: stylePack?.KeyStyleLeft,
                     content: "" + key + ":");
-            else if (keyHandling == KeyLabelHandling.Above || keyHandling == KeyLabelHandling.Above_LabelPlate)
+            else if (stylePack.KeyHandling == KeyLabelHandling.Above || stylePack.KeyHandling == KeyLabelHandling.Above_LabelPlate)
                 Set(
                     AddSmallLabelTo(g, 0, 1, 
                         setNoWrap: true,
@@ -2254,7 +2293,7 @@ namespace AasxPackageLogic
             int maxNumOfKey = int.MaxValue,
             FirstColumnWidth? firstColumnWidth = null,
             StylePack stylePack = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
             // *D* AnyUiButtonOverStyle buttonOverStyleLo = null,
             // *D* AnyUiButtonOverStyle buttonOverStyleHi = null,
             // *D* AnyUiButtonPreference buttonPreferenceLo = AnyUiButtonPreference.None,
@@ -2291,7 +2330,7 @@ namespace AasxPackageLogic
             MaintainFirstColumnWidth(g, firstColumnWidth);
 
             // populate key
-            if (keyHandling == KeyLabelHandling.FirstColumn)
+            if (stylePack == null || stylePack.KeyHandling == KeyLabelHandling.FirstColumn)
             {
                 if (firstColumnWidth != FirstColumnWidth.No)
                     AddSmallLabelTo(g, 1, 0, 
@@ -2299,7 +2338,7 @@ namespace AasxPackageLogic
                         content: "" + key + ":",
                         labelStyle: stylePack?.KeyStyleLeft);
             }
-            else if (keyHandling == KeyLabelHandling.Above || keyHandling == KeyLabelHandling.Above_LabelPlate)
+            else if (stylePack.KeyHandling == KeyLabelHandling.Above || stylePack.KeyHandling == KeyLabelHandling.Above_LabelPlate)
             {
                 AddSmallLabelTo(g, 0, 1,
                     verticalAlignment: AnyUiVerticalAlignment.Center,

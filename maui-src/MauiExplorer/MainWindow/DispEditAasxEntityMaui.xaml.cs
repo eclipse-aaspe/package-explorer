@@ -7,6 +7,7 @@ using AasxPackageLogic;
 using AasxPackageLogic.PackageCentral;
 using AdminShellNS;
 using AnyUi;
+using Extensions;
 using static AasxPackageLogic.DispEditHelperBasics;
 using Aas = AasCore.Aas3_1;
 
@@ -520,8 +521,9 @@ public partial class DispEditAasxEntityMaui : ContentView
             // enable outer Border
             BorderRadius = 8,
             BorderPadding = new AnyUiThickness(0,-4,0,0),
-            BorderColor = AnyUiBrushes.MiddleGray,
-            Background = AnyUiBrushes.White,
+            BorderColor = AnyUiBrushes.LightGray,
+            BorderWidth = 1.0,
+            Background = new AnyUiBrush(0xffF2F5FF),
             PlateLabel = new()
             {
                 Margin = new AnyUiThickness(10, -5, 0, 0),
@@ -529,6 +531,14 @@ public partial class DispEditAasxEntityMaui : ContentView
                 Background = AnyUiBrushes.White,
                 Foreground = AnyUiDisplayContextMaui.GetAnyUiBrush(XamlHelpers.GetDynamicRessource("Primary", Colors.Blue))
             }
+        };
+        
+        // Text blocks
+        _helper.LayoutHints.StyleLabelAboveComplexWidget = new()
+        {
+            Margin = new AnyUiThickness(0, 8, 0, 8),
+            Background = AnyUiBrushes.Transparent,
+            Foreground = AnyUiDisplayContextMaui.GetAnyUiBrush(XamlHelpers.GetDynamicRessource("Primary", Colors.Blue))
         };
 
         // Combo Boxes
@@ -546,7 +556,7 @@ public partial class DispEditAasxEntityMaui : ContentView
             BorderRadius = 8,
             BorderPadding = new AnyUiThickness(0, -4, 0, 0),
             BorderColor = AnyUiBrushes.LightGray,
-            Background = AnyUiBrushes.White,
+            Background = new AnyUiBrush(0xffF2F5FF),
             PlateLabel = new()
             {
                 Margin = new AnyUiThickness(10, -5, 0, 0),

@@ -1132,6 +1132,24 @@ namespace AnyUi
         public AnyUiButtonOverStyle ButtonOverStyleHi = null;
 
         /// <summary>
+        /// Button style for Safeguard() functions adding a new entity, which should be supposed to the user.
+        /// A higher level function will set the <c>ButtonOverStyle</c> according to this.
+        /// </summary>
+        public AnyUiButtonOverStyle ButtonOverStyleSafeguardAddAction = null;
+
+        /// <summary>
+        /// Button style for buttons, which typically trigger a drop-down menu providing a range
+        /// of actions to an data element.
+        /// </summary>
+        public AnyUiButtonOverStyle ButtonOverStyleActionDropDown = null;
+
+        /// <summary>
+        /// Button style for Safeguard() functions adding a new entity, which could be used by the user.
+        /// A higher level function will set the <c>ButtonOverStyle</c> according to this.
+        /// </summary>
+        public AnyUiButtonOverStyle ButtonOverStyleSafeguardAddStandard = null;
+
+        /// <summary>
         /// Button preference for lower significance buttons, when there is more than one choice of buttons.
         /// A higher level function will set the <c>ButtonOverStyle</c> according to this.
         /// </summary>

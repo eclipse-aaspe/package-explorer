@@ -383,7 +383,8 @@ namespace AasxPackageLogic
 			AddKeyValue(
 				g1stack, "" + caption, 
 				value: "" + sr?.Value, null, repo,
-                async (v) =>
+				stylePack: stylePack,
+                setValueAsync: async (v) =>
 				{
                     await Task.Yield();
                     setValue?.Invoke(createInstance?.Invoke((string)v));
@@ -434,13 +435,16 @@ namespace AasxPackageLogic
 			Aas.IReferable relatedReferable,
 			List<T> value,
 			Action<List<T>> setValue,
-			Func<string, T> createInstance) where T : ExtIdfReference
+			Func<string, T> createInstance,
+			StylePack stylePack = null) where T : ExtIdfReference
 		{
 			this.AddVerticalSpace(stack);
 
 			if (this.SafeguardAccess(stack, repo, value, "" + caption + ":",
-				"Create data element!",
-                async (v) => {
+				actionStr: $"Add {caption}",
+				helpText: $"Add elements of {caption} to a list.",
+				stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddAction),
+                actionAsync: async (v) => {
                     await Task.Yield();
                     setValue?.Invoke(new List<T>(new T[] { createInstance?.Invoke("") }));
 					return new AnyUiLambdaActionRedrawEntity();
@@ -448,16 +452,19 @@ namespace AasxPackageLogic
 			{
 				// Head
 				var sg = this.AddSubGrid(stack, "" + caption + ":",
-				rows: 1 + 2 * value.Count, cols: 2,
-				minWidthFirstCol: GetWidth(FirstColumnWidth.Standard),
-				paddingCaption: new AnyUiThickness(5, 0, 0, 0),
-				colWidths: new[] { "*", "#" });
+					rows: 1 + 2 * value.Count, cols: 2,
+					stylePack: stylePack,
+					minWidthFirstCol: GetWidth(FirstColumnWidth.Standard),
+					paddingCaption: new AnyUiThickness(5, 0, 0, 0),
+					colWidths: new[] { "*", "#" });
 
 				AnyUiUIElement.RegisterControl(
 					AddSmallButtonTo(sg, 0, 1,
+					stylePack: stylePack,
 					margin: new AnyUiThickness(2, 2, 2, 2),
 					padding: new AnyUiThickness(1, 0, 1, 0),
-					content: "\u2795"),
+                    header: new AnyUiButtonHeader(IconPool.AddBlank, "Add blank",
+                                "Add new list element.")),
 					async (v) =>
 					{
                         await Task.Yield();
@@ -480,7 +487,7 @@ namespace AasxPackageLogic
 						$"[{1 + lsri}]",
 						recInst, relatedReferable,
 						value[lsri],
-						firstColumnWidth: FirstColumnWidth.Small,
+						stylePack: stylePack,
 						showButtons: false,
 						setValue: (v) => {
 							value[theLsri] = v;
@@ -500,6 +507,7 @@ namespace AasxPackageLogic
 					// button [hamburger]
 					AddSmallContextMenuItemTo(
 						sg, 1 + 2 * lsri, 1,
+						stylePack: stylePack,
                         header: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                                         "More options in context menu."),
                         menuHeaders: new AnyUiContextMenuHeaderList(new[] {
@@ -793,7 +801,8 @@ namespace AasxPackageLogic
 							pii.SetValue(recInst, v);
 							setValue?.Invoke(recInst);
 						},
-						createInstance: (eir) => new ExtIdfCardinalityReference(eir));
+						createInstance: (eir) => new ExtIdfCardinalityReference(eir),
+						stylePack: stylePack);
 				}
 
 				// single IdfReference?
@@ -817,7 +826,8 @@ namespace AasxPackageLogic
 							pii.SetValue(recInst, v);
 							setValue?.Invoke(recInst);
 						},
-						createInstance: (eir) => new ExtIdfReference(eir));
+						createInstance: (eir) => new ExtIdfReference(eir),
+						stylePack: stylePack);
 				}
 
 				// single string?
@@ -864,7 +874,7 @@ namespace AasxPackageLogic
 							limitToOneRowForNoEdit: true,
 							maxLines: isMultiLineAttr.MaxLines.Value,
 							keyVertCenter: true,
-                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                            stylePack: stylePack,
                             // *D* keyHandling: keyHandling,
                             // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                             // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -1047,8 +1057,9 @@ namespace AasxPackageLogic
 					hintLambda(enumList == null || enumList.Count < 1);
 
 					if (this.SafeguardAccess(stack, repo, enumList, "" + pii.Name + ":",
-						"Create data element!",
-                        async (v) =>
+						stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+						actionStr: $"Add {pii.Name}",
+                        actionAsync: async (v) =>
 						{
                             await Task.Yield();
                             var newList = Activator.CreateInstance(pii.PropertyType) as IList;
@@ -1070,7 +1081,9 @@ namespace AasxPackageLogic
 							AddSmallButtonTo(sg, 0, 1,
 								margin: new AnyUiThickness(2, 2, 2, 2),
 								padding: new AnyUiThickness(5, 0, 5, 0),
-								content: "Add blank"),
+								stylePack: stylePack,
+                                header: new AnyUiButtonHeader(IconPool.AddBlank, "Add blank",
+                                            "Add new list element.")),
 								async (v) =>
 								{
                                     await Task.Yield();
@@ -1087,7 +1100,8 @@ namespace AasxPackageLogic
 							ExtensionHelperAddEnumField(
 								sg, 1 + enumListItem, 0,
 								"" + pii.Name,
-								typeForEnum: singleEnumType,
+                                stylePack: stylePack,
+                                typeForEnum: singleEnumType,
 								enumValue: enumList[enumListItem],
 								setEnumValue: (o) =>
 								{
@@ -1101,7 +1115,9 @@ namespace AasxPackageLogic
 								AddSmallButtonTo(sg, 1 + enumListItem, 1,
 									margin: new AnyUiThickness(2, 2, 2, 2),
 									padding: new AnyUiThickness(5, 0, 5, 0),
-									content: "-"),
+                                    stylePack: stylePack,
+									header: new AnyUiButtonHeader(IconPool.Delete, "Delete",
+                                            "Delete list element.")),
 									async (v) =>
 									{
                                         await Task.Yield();
@@ -1204,8 +1220,9 @@ namespace AasxPackageLogic
 							.AddAction("delete-last", "Delete last",
 								icon: IconPool.Delete,
 								help: "Deletes last extension."),
-						buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-										preference: AnyUiButtonPreference.Both),
+						stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+						// *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
+						// *D* 				preference: AnyUiButtonPreference.Both),
 						padding: new AnyUiThickness(5, 0, 5, 0),
 						ticketActionAsync: async (buttonNdx, ticket) =>
 						{
@@ -1363,17 +1380,26 @@ namespace AasxPackageLogic
 							},
 							HorizontalAlignment = AnyUiHorizontalAlignment.Center,
 							VerticalAlignment = AnyUiVerticalAlignment.Center,
-							Margin = new AnyUiThickness(5, 0, 10, 0),
+							Margin = new AnyUiThickness(5, 6, 10, 0),
 							SkipForTarget = AnyUiTargetPlatform.Browser
 						};
 
 					// make visual group
-					this.AddGroup(stack, $"Known extension [{exti + 1}]: {esd.GetSelfName()}",
-						levelColors.SubSection.Bg, levelColors.SubSection.Fg, iconElement: iconElem);
+					// *D* this.AddGroup(stack, $"Known extension [{exti + 1}]: {esd.GetSelfName()}",
+					// *D* 	levelColors.SubSection.Bg, levelColors.SubSection.Fg, iconElement: iconElem);
+
+					var subStack = AddBorderedGroup(stack,
+						$"Known extension {exti + 1}: {esd.GetSelfName()}", LayoutHints.StyleHeadlineAboveHints,
+						"Use provided attributes to edit extension.", LayoutHints.StyleHeadlineHints,
+						iconElement: iconElem,
+						hintMode: true,
+						bodyMargin: LayoutHints.BodyMarginLargeLarge,
+						borderStyle: LayoutHints.StyleBorderedBox,
+						stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
 
 					// edit
 					ExtensionHelperAddEditFieldsByReflection(
-						env, stack,
+						env, subStack,
 						packages.QuickLookupFirstIdent,
 						recInst: recInst,
 						relatedReferable: relatedReferable,

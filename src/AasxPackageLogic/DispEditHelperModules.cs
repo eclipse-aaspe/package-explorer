@@ -284,7 +284,7 @@ namespace AasxPackageLogic
             if (SafeguardAccess(stack, repo, referable.DisplayName, "displayName:", "Add displayName",
                 helpText: "Add human readable name of the Referable in multiple languages.",
                 // *D* keyHandling : keyHandling, 
-                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                 actionAsync: async (v) =>
             {
                 await Task.Yield();
@@ -340,7 +340,7 @@ namespace AasxPackageLogic
             });
             if (SafeguardAccess(stack, repo, referable.Description, "description:", "Add description", 
                     helpText: "Add description for consumers to understand the nature of Referable.",
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                     actionAsync: async (v) =>
             {
                 await Task.Yield();
@@ -757,7 +757,7 @@ namespace AasxPackageLogic
                     stack, repo, identifiable.Administration, "administration:", // *D* keyHandling: keyHandling,
                     actionStr: "Create administration element",
                     helpText: "Add information for better life-cycle management.",
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -848,7 +848,7 @@ namespace AasxPackageLogic
 
                 if (this.SafeguardAccess(
                     childStack2, repo, identifiable.Administration.Creator, "creator:", // *D* keyHandling: keyHandling,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                     actionStr: "Create creator element",
                     helpText: "Add information on subject ID of the subject responsible for making the element.",
                     actionAsync: async (v) =>
@@ -937,7 +937,7 @@ namespace AasxPackageLogic
                     severityLevel: HintCheck.Severity.Notice) });
             if (this.SafeguardAccess(
                     stack, this.repo, hasDataSpecification, "DataSpecification:", // *D* keyHandling: keyHandling,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                     actionStr: "Add data specification IDs",
                     helpText: "Add identification of data specification, which are not part of the metamodel.",
                     actionAsync: async (v) =>
@@ -1150,12 +1150,14 @@ namespace AasxPackageLogic
                         "Please create this data element."),
                 });
 
+            bool hasItems = (hasDataSpecification != null && hasDataSpecification.Count > 0);
+
             // Head control. Allow menu, even if list is null!
             if (editMode)
             {
                 // let the user control the number of references
 
-                AddKeyButtons(stack, "Known extension:",
+                AddKeyButtons(stack, "",
                     stylePack: stylePack,
                     // *D* keyHandling: keyHandling,
                     buttons: GenerateActionButton(
@@ -1177,8 +1179,11 @@ namespace AasxPackageLogic
                             .AddAction("delete-last", "Delete last record",
                                 icon: IconPool.Delete,
                                 help: "Deletes last record (data specification reference and content)."),
-                        buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                        preference: AnyUiButtonPreference.Both),
+                        stylePack: stylePack.With(buttonOverStyle: 
+                            (hasItems) ? LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both)
+                                       : LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
+                        // *D*                 preference: AnyUiButtonPreference.Both),
                         padding: new AnyUiThickness(5, 0, 5, 0),
                         ticketActionAsync: async (buttonNdx, ticket) =>
                         {
@@ -1232,17 +1237,33 @@ namespace AasxPackageLogic
             }
 
             // now use the normal mechanism to deal with editMode or not ..
-            if (hasDataSpecification != null && hasDataSpecification.Count > 0)
+            if (hasItems)
             {
                 for (int i = 0; i < hasDataSpecification.Count; i++)
                 {
-                    // indicate
-                    this.AddGroup(stack, $"dataSpec.[{i}] / Reference:", levelColors.SubSection);
+                    // Make a border around each (lengthy) data spec
+                    var childStack = AddBorderedGroup(stack, // *D* keyHandling,                    
+                        $"Reference for the data specification #{1 + i}",
+                        LayoutHints.StyleHeadlineAboveHints,
+                        "References and attributes for data template outside the meta-model.", LayoutHints.StyleHeadlineHints,
+                        hintMode: true,
+                        bodyMargin: LayoutHints.BodyMarginLargeLarge,
+                        borderStyle: LayoutHints.StyleBorderedBox,
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
+                        auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
+                        new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
+                        }),
+                        auxContextLambdaAsync: async (o) =>
+                        {
+                            await Task.Yield();
+                            return new AnyUiLambdaActionNone();
+                        });
 
                     // Reference
                     int currentI = i;
                     if (SafeguardAccess(
-                        stack, this.repo, hasDataSpecification[i].DataSpecification, "DataSpecification:", 
+                        childStack, this.repo, hasDataSpecification[i].DataSpecification, "DataSpecification:", 
                         // *D* keyHandling: keyHandling,
                         stylePack: stylePack,
                         actionStr: "Create (inner) data element!",
@@ -1255,7 +1276,7 @@ namespace AasxPackageLogic
                         }))
                     {
                         AddKeyReference(
-                            stack, String.Format("dataSpec.[{0}]", i),
+                            childStack, String.Format("dataSpec.[{0}]", i),
                             hasDataSpecification[i].DataSpecification,
                             () =>
                             {
@@ -1268,6 +1289,7 @@ namespace AasxPackageLogic
                             relatedReferable: relatedReferable,
                             showRefSemId: false,
                             stylePack: stylePack.With(
+                                keyLabelHandling: KeyLabelHandling.No,
                                 buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                 buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                                 buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1280,13 +1302,14 @@ namespace AasxPackageLogic
                     }
 
                     // indicate new section
-                    AddGroup(stack, $"dataSpec.[{i}] / Content:", levelColors.SubSection);
+                    // *D* AddGroup(stack, $"dataSpec.[{i}] / Content:", levelColors.SubSection);
 
+                    // enumerate content
                     var cntByDs = ExtendIDataSpecificationContent.GuessContentTypeFor(
                                     hasDataSpecification[i].DataSpecificationContent);
 
                     AddHintBubble(
-                        stack, hintMode, new[] {
+                        childStack, hintMode, new[] {
                         new HintCheck(
                             () => cntByDs == ExtendIDataSpecificationContent.ContentTypes.NoInfo,
                             "No valid data specification Reference could be identified. Thus, no content " +
@@ -1294,6 +1317,7 @@ namespace AasxPackageLogic
                         });
 
                     // edit content?
+                    bool foundContent = false;
                     if (cntByDs != ExtendIDataSpecificationContent.ContentTypes.NoInfo)
                     {
                         var cntNone = hasDataSpecification[i].DataSpecificationContent == null;
@@ -1318,8 +1342,9 @@ namespace AasxPackageLogic
                                 "of data specification.")
                             });
 
+
                         if (SafeguardAccess(
-                            stack, this.repo, (cntNone || cntMismatch) ? null : "NotNull", "Content:", 
+                            childStack, this.repo, (cntNone || cntMismatch) ? null : "NotNull", "Content:", 
                             // *D* keyHandling: keyHandling,
                             stylePack: stylePack,
                             actionStr: "Create (reset) content data element!",
@@ -1333,24 +1358,43 @@ namespace AasxPackageLogic
                             }))
                         {
                             if (cntByDs == ExtendIDataSpecificationContent.ContentTypes.Iec61360)
+                            {
+                                foundContent = true;
                                 this.DisplayOrEditEntityDataSpecificationIec61360(
-                                    env, stack,
+                                    env, childStack,
                                     hasDataSpecification[i].DataSpecificationContent
                                         as Aas.DataSpecificationIec61360,
                                     relatedReferable: relatedReferable, superMenu: superMenu,
                                     stylePack: stylePack);
                                     // *D* keyHandling: keyHandling);
+                            }
 
                             //TODO (jtikekar, 0000-00-00): support DataSpecificationPhysicalUnit
 #if SupportDataSpecificationPhysicalUnit
                             if (cntByDs == ExtendIDataSpecificationContent.ContentTypes.PhysicalUnit)
+                            {
+                                foundContent = true;
                                 this.DisplayOrEditEntityDataSpecificationPhysicalUnit(
                                     stack,
                                     hasDataSpecification[i].DataSpecificationContent
                                         as Aas.DataSpecificationPhysicalUnit,
                                     relatedReferable: relatedReferable); 
+                            }
 #endif
                         }
+                    }
+
+                    // Display something
+                    if (!foundContent)
+                    {
+                        AddHeadline(childStack, // *D* keyHandling,
+                            "No further content available!",
+                            LayoutHints.StyleHeadlineAboveHints,
+                            "For external reference, no attribute template is supported.",
+                            LayoutHints.StyleHeadlineHints,
+                            hintMode: true,
+                            stylePack: stylePack,
+                            bodyMargin: LayoutHints.BodyMarginLargeOrd);
                     }
                 }
             }            
@@ -1377,8 +1421,9 @@ namespace AasxPackageLogic
             // hasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
             if (this.SafeguardAccess(
                     stack, this.repo, references, $"{entityName}:", // *D* keyHandling: keyHandling,
-
-                    actionStr: $"Create {entityName} element!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+                    helpText: "Reference to an external definition the concept is compatible to or was derived from.",
+                    actionStr: $"Add {entityName} element",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -1644,7 +1689,7 @@ namespace AasxPackageLogic
             // add the keys
             if (this.SafeguardAccess(
                     childStack, repo, semElem.SemanticId, "semanticId:", "Add semantic information",
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -1719,7 +1764,7 @@ namespace AasxPackageLogic
             });
             if (this.SafeguardAccess(
                     childStack, this.repo, semElem.SupplementalSemanticIds, "supplementalSem.Id:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                     actionStr: "Add supplemental Semantic IDs",
                     actionAsync: async (v) =>
                     {
@@ -1782,7 +1827,7 @@ namespace AasxPackageLogic
 
                         // edit field
                         AddKeyReference(
-                            childStack, String.Format("Suppl.Sem.Id[{0}]", i),
+                            childStack, String.Format("Suppl.Sem.ID[{0}]", i),
                             semElem.SupplementalSemanticIds[i], 
                             () =>
                             {
@@ -1902,7 +1947,7 @@ namespace AasxPackageLogic
 
             if (this.SafeguardAccess(
                 childStack, repo, qualifiers, "Qualifiers:", // *D* keyHandling: keyHandling,
-                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                 actionStr: "Add a Qualifier",
                 helpText: "Add additional information to the value, concept or meta data of the element.",
                 actionAsync: async (v) =>
@@ -1975,22 +2020,33 @@ namespace AasxPackageLogic
                 return;
 
             // members
-            this.AddGroup(stack, "Data Specification Content IEC61360:", levelColors.SubSection);
+            // *D* this.AddGroup(stack, "Data Specification Content IEC61360:", levelColors.SubSection);
+            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
+                    "Content for IEC 61360 and ISO 13854 concepts",
+                    AasxPredefinedConcepts.IdtaSpecs.Part.Part3a,
+                    AasxPredefinedConcepts.IdtaSpecs.Concept.IEC61360,
+                    LayoutHints.StyleHeadlineAboveHints,
+                    "Attributes defined by the data specification template for IEC 61360 properties.",
+                    LayoutHints.StyleHeadlineHints,
+                    hintMode: true,
+                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
 
             AddKeyButtons(stack, "Actions:",
                 stylePack: stylePack,
                 // *D* keyHandling: keyHandling,
                 buttons: GenerateActionButton(
                     new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "Manage content",
-                            "Actions on data specification content attributes", AnyUiButtonPreference.Both, AnyUiHorizontalAlignment.Right),
+                            "Actions on IEC 61360 data specification template attributes", AnyUiButtonPreference.Both, AnyUiHorizontalAlignment.Right),
                     repo: repo,
                     superMenu: superMenu,
                     ticketMenu: new AasxMenu()
                         .AddAction("delete-invalid-iec61360", "Delete invalid (empty)",
                                     icon: IconPool.AutoDetect,
                                     help: "Delete element attrributes which are invalid because of being empty."),
-                    buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                    preference: AnyUiButtonPreference.Both),
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
+                    // *D*                 preference: AnyUiButtonPreference.Both),
                     ticketActionAsync: async (buttonNdx, ticket) =>
                     {
                         await Task.Yield();
@@ -2054,8 +2110,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                     stack, repo, dsiec.PreferredName, "preferredName:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack,
-                    actionStr: "Create preferredName!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddAction),
+                    actionStr: "Add preferredName",
+                    helpText: "Preferred name to show for the concept in multiple languages.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -2118,8 +2175,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                     stack, repo, dsiec.ShortName, "shortName:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack,
-                    actionStr: "Create shortName!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                    actionStr: "Add shortName",
+                    helpText: "Short name for the concept to show in constrained user interfaces.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -2169,8 +2227,9 @@ namespace AasxPackageLogic
                         });
             if (SafeguardAccess(
                 stack, repo, dsiec.Unit, "unit:", // *D* keyHandling: keyHandling, 
-                stylePack: stylePack,
-                actionStr: "Create unit!",
+                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                actionStr: "Add unit",
+                helpText: "Unit of measurement of the concept as human readable string.",
                 actionAsync: async (v) =>
                 {
                     await Task.Yield();
@@ -2227,8 +2286,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                 stack, repo, dsiec.UnitId, "unitId:", // *D* keyHandling: keyHandling, 
-                stylePack: stylePack,
-                actionStr: "Create unitId!",
+                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                actionStr: "Add unitId",
+                helpText: "Reference to a concept of a unit of measurement.",
                 actionAsync: async (v) =>
                 {
                     await Task.Yield();
@@ -2283,8 +2343,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                 stack, repo, dsiec.SourceOfDefinition, "sourceOfDef.:", // *D* keyHandling: keyHandling, 
-                stylePack: stylePack,
-                actionStr: "Create sourceOfDefinition!",
+                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                actionStr: "Add sourceOfDefinition",
+                helpText: "Informal link to a document source defining the concept.",
                 actionAsync: async (v) =>
                 {
                     await Task.Yield();
@@ -2340,8 +2401,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                 stack, repo, dsiec.Symbol, "symbol:", // *D* keyHandling: keyHandling, 
-                stylePack: stylePack,
-                actionStr: "Create symbol!",
+                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                actionStr: "Add symbol",
+                helpText: "A preferred letter symbol for the information described by the concept.",
                 actionAsync: async (v) =>
                 {
                     await Task.Yield();
@@ -2394,8 +2456,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                     stack, repo, dsiec.DataType, "dataType:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack,
-                    actionStr: "Create dataType!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                    actionStr: "Add dataType",
+                    helpText: "IEC 61360 datatype for the concept.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -2461,8 +2524,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                     stack, repo, dsiec.Definition, "definition:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack,
-                    actionStr: "Create definition!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddAction),
+                    actionStr: "Add definition",
+                    helpText: "Concise definition of the concept provided im multiple langauges",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -2503,8 +2567,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                     stack, repo, dsiec.ValueFormat, "valueFormat:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack,
-                    actionStr: "Create valueFormat!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                    actionStr: "Add valueFormat",
+                    helpText: "The IEC 61360 format how values shall be provided to concept.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -2571,8 +2636,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                     stack, repo, dsiec.ValueList?.ValueReferencePairs, "valueList:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack,
-                    actionStr: "Create valueList!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                    actionStr: "Add valueList",
+                    helpText: "List of concepts representing discrete enumeration values for the concept.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -2586,7 +2652,17 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
-                this.AddGroup(stack, "IEC61360 value list items", levelColors.SubSection);
+                // *D* this.AddGroup(stack, "IEC61360 value list items", levelColors.SubSection);
+                AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
+                    "Value list pairs",
+                    AasxPredefinedConcepts.IdtaSpecs.Part.Part3a,
+                    AasxPredefinedConcepts.IdtaSpecs.Concept.ValueListAttributes,
+                    LayoutHints.StyleHeadlineAboveHints,
+                    "Value list pairs constitute an enumeration type for a IEC 61360 concept.",
+                    LayoutHints.StyleHeadlineHints,
+                    hintMode: true,
+                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
+                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
 
                 ValueListHelper(
                     env, stack, repo, "valueList",
@@ -2619,8 +2695,9 @@ namespace AasxPackageLogic
                 () => dsiec.Value == null,
                 "value:",
                 // *D* keyHandling: keyHandling,
-                stylePack: stylePack,
-                actionStr: "Create value element!",
+                stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                actionStr: "Add value",
+                helpText: "Value information for a concept which stands for a discrete value concept, e.g. in a enumeration.",
                 actionAsync: async (v) =>
                 {
                     await Task.Yield();
@@ -2675,8 +2752,9 @@ namespace AasxPackageLogic
                 });
             if (SafeguardAccess(
                     stack, repo, dsiec.LevelType, "levelType:", // *D* keyHandling: keyHandling, 
-                    stylePack: stylePack,
-                    actionStr: "Create levelType!",
+                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
+                    actionStr: "Add levelType",
+                    helpText: "IEC 61360 level type value information.",
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();

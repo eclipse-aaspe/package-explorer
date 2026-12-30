@@ -1759,22 +1759,23 @@ namespace AasxPackageLogic
                         superMenu: superMenu,
                         ticketMenu: new AasxMenu()
                             .AddAction("value-list-item-add-blank", "Add blank",
-                            icon: IconPool.AddBlank,
-                            help: "Adds a blank value list item.")
-                        .AddAction("value-list-item-paste-single", "Paste from clipboard",
-                            icon: IconPool.Paste,
-                            help: "Adds a single value list item from the clipboard.")
-                        .AddAction("value-list-item-paste-multiple", "Paste multiple",
-                            icon: IconPool.PasteMultiple,
-                            help: "Adds a single value list item from the clipboard.")
-                        .AddAction("delete-value-list-item", "Delete last",
-                            icon: IconPool.Delete,
-                            help: "Deletes the last value list item in the list.")
-                        .AddAction("create-cds", "Items to CDs",
-                            icon: IconPool.Migrate,
-                            help: "For each Value /Reference pair, create a separate ConceptDescription."),
-                        buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                        preference: AnyUiButtonPreference.Both),
+                                icon: IconPool.AddBlank,
+                                help: "Adds a blank value list item.")
+                            .AddAction("value-list-item-paste-single", "Paste from clipboard",
+                                icon: IconPool.Paste,
+                                help: "Adds a single value list item from the clipboard.")
+                            .AddAction("value-list-item-paste-multiple", "Paste multiple",
+                                icon: IconPool.PasteMultiple,
+                                help: "Adds a single value list item from the clipboard.")
+                            .AddAction("delete-value-list-item", "Delete last",
+                                icon: IconPool.Delete,
+                                help: "Deletes the last value list item in the list.")
+                            .AddAction("create-cds", "Items to CDs",
+                                icon: IconPool.Migrate,
+                                help: "For each Value /Reference pair, create a separate ConceptDescription."),
+                        stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
+                        // *D*                 preference: AnyUiButtonPreference.Both),
                         ticketActionAsync: async (buttonNdx, ticket) =>
                         {
                             if (buttonNdx == 0)
@@ -1875,76 +1876,80 @@ namespace AasxPackageLogic
             for (int i = 0; i < valuePairs.Count; i++)
             {
                 var vp = valuePairs[i];
-                var substack = AddSubStackPanel(stack, "", minWidthFirstCol: GetWidth(FirstColumnWidth.Small));
 
+                // *D* var substack = AddSubStackPanel(stack, "", minWidthFirstCol: GetWidth(FirstColumnWidth.Small));
                 int storedI = i;
                 var txt = AdminShellUtil.ShortenWithEllipses(valuePairs[i].Value, 30);
-                AddGroup(
-                    substack, $"Pair {1 + i}: {txt}",
-                    levelColors.SubSubSection.Bg, levelColors.SubSubSection.Fg, requestContextMenu: repo != null,
-                    contextMenuText: "\u22ee",
-                    menuHeaders: new AnyUiContextMenuHeaderList(new[] {
+                var substack = AddBorderedGroup(stack, // *D* keyHandling,
+                    $"Pair #{1+i}: {txt}", LayoutHints.StyleHeadlineAboveHints,
+                    "Single value list pair consting of a value and (optionally) valueId.", LayoutHints.StyleHeadlineHints,
+                    hintMode: true,
+                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
+                    borderStyle: LayoutHints.StyleBorderedBox,
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                    auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
+                        "More options in context menu."),
+                    auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
                         new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
                         new AnyUiContextMenuHeaderIconSource(1, IconPool.MoveUp, "Move Up"),
                         new AnyUiContextMenuHeaderIconSource(2, IconPool.MoveDown, "Move Down"),
                         new AnyUiContextMenuHeaderIconSource(3, IconPool.CopyToClipboard, "Copy to clipboard"),
                         new AnyUiContextMenuHeaderIconSource(4, IconPool.Paste, "Paste from clipboard"),
                     }),
-                    menuItemLambdaAsync: async (o) =>
+                    auxContextLambdaAsync: async (o) =>
                     {
-                        var action = false;
+                    var action = false;
 
-                        if (o is int ti)
-                            switch (ti)
-                            {
-                                case 0:
-                                    valuePairs.Remove(vp);
-                                    if (valuePairs.Count < 1)
-                                        setValueList?.Invoke(null);
+                    if (o is int ti)
+                        switch (ti)
+                        {
+                            case 0:
+                                valuePairs.Remove(vp);
+                                if (valuePairs.Count < 1)
+                                    setValueList?.Invoke(null);
+                                action = true;
+                                break;
+                            case 1:
+                                var resu = this.MoveElementInListUpwards<Aas.IValueReferencePair>(
+                                    valuePairs, valuePairs[storedI]);
+                                if (resu > -1)
+                                {
                                     action = true;
-                                    break;
-                                case 1:
-                                    var resu = this.MoveElementInListUpwards<Aas.IValueReferencePair>(
-                                        valuePairs, valuePairs[storedI]);
-                                    if (resu > -1)
-                                    {
-                                        action = true;
-                                    }
-                                    break;
-                                case 2:
-                                    var resd = this.MoveElementInListDownwards<Aas.IValueReferencePair>(
-                                        valuePairs, valuePairs[storedI]);
-                                    if (resd > -1)
-                                    {
-                                        action = true;
-                                    }
-                                    break;
-                                case 3:
+                                }
+                                break;
+                            case 2:
+                                var resd = this.MoveElementInListDownwards<Aas.IValueReferencePair>(
+                                    valuePairs, valuePairs[storedI]);
+                                if (resd > -1)
+                                {
+                                    action = true;
+                                }
+                                break;
+                            case 3:
+                                var jsonStr = Aas.Jsonization.Serialize.ToJsonObject(valuePairs[storedI])
+                                        .ToJsonString(new System.Text.Json.JsonSerializerOptions()
+                                        {
+                                            WriteIndented = true
+                                        });
 
-                                    var jsonStr = Aas.Jsonization.Serialize.ToJsonObject(valuePairs[storedI])
-                                            .ToJsonString(new System.Text.Json.JsonSerializerOptions()
-                                            {
-                                                WriteIndented = true
-                                            });
+                                await context.ClipboardSetAsync(new AnyUiClipboardData(jsonStr));
+                                Log.Singleton.Info("Value pair serialized to clipboard.");
+                                break;
+                            case 4:
+                                try
+                                {
+                                    var jsonInput = (await context.ClipboardGetAsync())?.Text;
+                                    action = PasteValueReferencePairTextIntoExisting(jsonInput, valuePairs[storedI]);
+                                    if (action)
+                                        Log.Singleton.Info("Value pair taken from clipboard.");
+                                }
+                                catch (Exception ex)
+                                {
+                                    Log.Singleton.Error(ex, "while accessing ValueReferencePair data in clipboard");
+                                }
+                                break;
 
-                                    await context.ClipboardSetAsync(new AnyUiClipboardData(jsonStr));
-                                    Log.Singleton.Info("Value pair serialized to clipboard.");
-                                    break;
-                                case 4:
-                                    try
-                                    {
-                                        var jsonInput = (await context.ClipboardGetAsync())?.Text;
-                                        action = PasteValueReferencePairTextIntoExisting(jsonInput, valuePairs[storedI]);
-                                        if (action)
-                                            Log.Singleton.Info("Value pair taken from clipboard.");
-                                    }
-                                    catch (Exception ex)
-                                    {
-                                        Log.Singleton.Error(ex, "while accessing ValueReferencePair data in clipboard");
-                                    }
-                                    break;
-
-                            }
+                        }
 
                         if (action)
                         {
@@ -1952,9 +1957,7 @@ namespace AasxPackageLogic
                             return new AnyUiLambdaActionRedrawEntity();
                         }
                         return new AnyUiLambdaActionNone();
-                    },
-                    margin: new AnyUiThickness(2, 2, 2, 2),
-                    padding: new AnyUiThickness(5, 0, 5, 0));
+                    });
 
                 AddKeyValue(
                     substack, "value", vp.Value, null, repo,
