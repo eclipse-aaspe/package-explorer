@@ -125,7 +125,7 @@ Note: The references in this sections are only for reference. Inspect only, if w
 
 ## Development roadmap for Claude assistence
 
-The following targets will be interesting to inspect/ help with Claude code assistence.
+The following development goals will be interesting to inspect/ help with Claude code assistence.
 
 1. Make display of MAUI contents faster. When a AAS tree item is activated (e.g. Submodel), it takes 1-2 seconds until the contents are presented by MAUI. This is way too long for a vivid user experience. It will be the "go" or "no-go" for user acceptance of MAUI platform. About 100-200 UI elements are arranged by AnyUI in a quite complicated Grid widget hierarchy. Either break down to multiple pages. Or: find a faster way of rendering such complicated Grid widget hierarchy.
 2. Complete MAUI style rendering in the call hierarchy of AasxPackageLogic. A "StylePack" entity is propagated along the call-tree, conveying UI styles down to the basic widget creation. Idea is to have different styles for mobile, tablet, PC application. This is implemented for Submodel and ConceptDescription, but also shall be implemented for SubmodelElement, AAS, .. pages.
@@ -138,3 +138,16 @@ The following targets will be interesting to inspect/ help with Claude code assi
 9. Add a head-less, command line outer application frame to AasxPackageLogic. Allow some command line editing of AAS in console, think of: GNU debugger/ GDB. Extend the scripting language (AasxScript.cs) for this.
 10. Implement test cases. Right now, unclear, how and which scope.
 
+## Branches and scope of Claude actions.
+
+* Restrict file opening, reading, browsing to given OS pathes/ branches
+
+Branch "A": MIHO/MauiExplorerClaude1 in "C:\HOMI\Develop\Aasx\alt8-branch"
+
+Github: https://github.com/eclipse-aaspe/package-explorer
+
+* Plan first, get acknowledgement, then implement
+* Maintain the architecture as given above
+* Be aware of the upcoming development goals, but focus on the current one.
+
+Current development goal: 1. Make display of MAUI contents faster. 
