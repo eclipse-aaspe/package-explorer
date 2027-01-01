@@ -32,3 +32,10 @@ sample-aasx/
 /src/MsaglWpfControl/Properties/AssemblyInfo.cs
 /.vs/AASPE_Code/v17/.wsuo
 /.vs
+
+# Backup AASX
+backup/*.aasx
+
+# Claude Code, personal files
+CLAUDE.local.md
+.claude/settings.local.json

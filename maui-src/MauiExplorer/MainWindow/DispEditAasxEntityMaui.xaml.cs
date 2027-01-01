@@ -50,6 +50,11 @@ public partial class DispEditAasxEntityMaui : ContentView
 
     protected DispMauiRows _collectionRows = new();
 
+    // CLAUDE
+    // only set, if enabled by the options
+    protected KeptRowsPresenter? _keptRows = null;
+    protected object? _keptRowsEnvironment = null;
+
     public DispEditAasxEntityMaui()
 	{
 		InitializeComponent();
@@ -407,6 +412,9 @@ public partial class DispEditAasxEntityMaui : ContentView
         //
         // Start
         //
+
+        // CLAUDE
+        var timing = RenderTiming.Begin();
 
         await Task.Yield();
 
@@ -769,6 +777,9 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         var inhibitRenderStackToPanel = false;
 
+        // CLAUDE
+        timing?.Mark(RenderTiming.Phase.Prep);
+
         if (entities.ExactlyOne)
         {
             //
@@ -870,6 +881,10 @@ public partial class DispEditAasxEntityMaui : ContentView
                 superMenu: superMenu);
         }
 
+        // CLAUDE
+        timing?.Mark(RenderTiming.Phase.Build);
+        PrepareKeptRows();
+
         // now render master stack
         // render Any UI to MAUI
         if (!inhibitRenderStackToPanel)
@@ -879,6 +894,13 @@ public partial class DispEditAasxEntityMaui : ContentView
             _collectionRows = new();
             
             VisualElement? spwpf = null;
+            // CLAUDE
+            if (_keptRows != null)
+            {
+                ShowKeptRows(displayContext, stack, entities, timing,
+                    editMode, options: $"{editMode}|{hintMode}|{showIriMode}|{checkSmt}|{floatingLabelsMode}");
+            }
+            else
             if (renderHints.useInnerGrid
                 && stack?.Children != null
                 && stack.Children.Count == 1
@@ -904,15 +926,23 @@ public partial class DispEditAasxEntityMaui : ContentView
             // RootCollection.ItemsSource = null;
             // RootCollection.ItemsSource = _collectionRows;
 
-            BindableLayout.SetItemsSource(RootScrollLayout, null);
-            BindableLayout.SetItemsSource(RootScrollLayout, _collectionRows);
+            // CLAUDE: condition and timing
+            if (_keptRows == null)
+            {
+                timing?.Mark(RenderTiming.Phase.Create);
+                BindableLayout.SetItemsSource(RootScrollLayout, null);
+                BindableLayout.SetItemsSource(RootScrollLayout, _collectionRows);
+                timing?.Mark(RenderTiming.Phase.Attach);
+                timing?.WatchUntilVisible(RootScrollLayout, entities, editMode, _collectionRows.Count);
+            }
         }
 
         // keep the stack
         _lastRenderedRootElement = stack;
 
         // try re-set the scroll position
-        if (_lastUsedScrollPosition != null)
+        // CLAUDE: not for kept rows
+        if (_lastUsedScrollPosition != null && _keptRows == null)
         {
             // await rendering of the UI task
             await Task.Yield();
@@ -928,6 +958,50 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         // return render hints
         return renderHints;
+    }
+
+    // CLAUDE
+    /// <summary>
+    /// The options are not available before the first display.
+    /// </summary>
+    private void PrepareKeptRows()
+    {
+        if (_keptRows == null && Options.Curr.MauiKeepControls)
+        {
+            // rows are managed by the presenter
+            BindableLayout.SetItemsSource(RootScrollLayout, null);
+            _keptRows = new KeptRowsPresenter(RootScroll, RootScrollLayout, Options.Curr.MauiKeepPages);
+        }
+
+        // do not hold the data of a closed package
+        var environment = _packages?.Main?.AasEnv;
+        if (!ReferenceEquals(environment, _keptRowsEnvironment))
+            _keptRows?.ClearKeptPages();
+        _keptRowsEnvironment = environment;
+    }
+
+    // CLAUDE
+    /// <summary>
+    /// Shows the children of the stack as rows and keeps unchanged controls.
+    /// </summary>
+    private void ShowKeptRows(
+        AnyUiDisplayContextMaui displayContext, AnyUiStackPanel stack,
+        ListOfVisualElementBasic entities, RenderTiming? timing, bool editMode, string options)
+    {
+        // plugins manage their elements on their own, therefore always display anew
+        KeptRowsPresenter.PageKey? key = null;
+        if (entities.ExactlyOne && entities.First() is VisualElementGeneric entity
+            && entity is not VisualElementPluginExtension
+            && entity.GetMainDataObject() is object content)
+        {
+            var kind = entity.GetType().Name + (entity as VisualElementEnvironmentItem)?.theItemType;
+            key = new KeptRowsPresenter.PageKey(content, kind, options);
+        }
+
+        _keptRows!.Show(stack, key,
+            (el) => displayContext.GetOrCreateMauiElement(el, renderDefaults: _renderDefaults), timing);
+        timing?.WatchUntilVisible(_keptRows.CurrentLayout, entities, editMode, stack.Children.Count, layoutDone: true);
+        _ = _keptRows.FillRemainingAsync(timing);
     }
 
     public Tuple<AnyUiDisplayContextMaui, AnyUiUIElement?>? GetLastRenderedRoot()
@@ -952,6 +1026,16 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         // no plugin
         //// DisposeLoadedPlugin();
+
+        // CLAUDE
+        // update the displayed controls directly?
+        if (_keptRows?.TryUpdateStatus(root, mode, (el) => dcmaui.GetOrCreateMauiElement(
+                el, allowCreate: false, mode: mode,
+                updateElemsOnly: updateElemsOnly, renderDefaults: _renderDefaults)) == true)
+        {
+            _helper.ShowLastHighlights();
+            return;
+        }
 
         // redisplay
         // MasterPanel.Content = null;

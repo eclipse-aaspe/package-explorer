@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiTestTree"
              x:Class="MauiTestTree.DispEditAasxEntityMaui">
 
     <!--
@@ -38,7 +39,8 @@
 
             <BindableLayout.ItemTemplate>
                 <DataTemplate>
-                    <ContentView Content="{Binding Content}" Padding="0,0,16,0"/>
+                    <!-- CLAUDE: was ContentView -->
+                    <local:MeasuredRowView Content="{Binding Content}" Padding="0,0,16,0"/>
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
 

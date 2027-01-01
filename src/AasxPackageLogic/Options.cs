@@ -635,6 +635,18 @@ namespace AasxPackageLogic
             Cmd = "-app-theme")]
         public string AppTheme = "";
 
+        // CLAUDE
+        [OptionDescription(Description =
+            "MAUI only: When activated, the element panel keeps unchanged controls instead of creating all " +
+            "of them again after each change, and carries the scroll position over to the next element.")]
+        public bool MauiKeepControls = false;
+
+        // CLAUDE
+        [OptionDescription(Description =
+            "MAUI only: Number of previously displayed elements, for which the controls are kept in memory in " +
+            "order to return to them faster. 0 turns this off. Only effective with MauiKeepControls.")]
+        public int MauiKeepPages = 5;
+
         [OptionDescription(Description =
             "When activated, the UI will show verbose information on (secure) connect procedures. " +
             "When de-activated, default answers to questions within these procedures will be given",

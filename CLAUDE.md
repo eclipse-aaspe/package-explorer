@@ -40,14 +40,14 @@ Right now, the organization of the file-system tree is quite flat, the tree of h
 
 - Base code: Section holding basic libraries, to be used by all other pieces of software. Idea is, that also other applications could use these projects (nugets?).
 -- AasCore.Aas3_1: source classes of the AAS meta-model V3.1 and serializations, as provided by: https://github.com/eclipse-aascw/aas-core3.1-csharp. Manually extended by required interfaces and attributes!
--- AasCore.Aas3_2: (newest branches) source classes of the AAS meta-model V3.1 and serializations, as provided by:  https://github.com/eclipse-aascw/aas-core3.2-csharp. Manually extended by some single attributes, where a source code generator generates partial classes to extend the aas core works.
--- AasCore.Samm2_2_0: Provided classes to handle SAMM (semantic aspect meta model), as defined here: https://github.com/eclipse-esmf/esmf-semantic-aspect-meta-model
+-- AasCore.Aas3_2: (newest branches, not on this branch) source classes of the AAS meta-model V3.1 and serializations, as provided by:  https://github.com/eclipse-aascw/aas-core3.2-csharp. Manually extended by some single attributes, where a source code generator generates partial classes to extend the aas core works.
+-- AasxCore.Samm2_2_0: Provided classes to handle SAMM (semantic aspect meta model), as defined here: https://github.com/eclipse-esmf/esmf-semantic-aspect-meta-model
 -- AasxCsharpLibrary: Library encapsulating Aas3.1 and Aas3.2 as well as older version and allow reading/ writing AASX package files and XML/ JSON formats. All other functionalitis shall use AasxCsharpLibrary.
 -- AnyUI: technology-independent class hierarchy of UI widgets and definition of user dialogues.
 -- AasxIntegrationBase: Definition of plug-in interfaces, general options handling, user forms based on AnyUI technology.
 -- AasxIntegrationBaseGdi: Helper classes for WPF/ GDI image handling etc.
 -- AasxIntegrationBaseMaui: Helper classes for MAUI image and windows handling etc.
--- AasxSourceGenerators: Roslyn source generators for Aas3_2 partial classes.
+-- AasxSourceGenerators: (not on this branch) Roslyn source generators for Aas3_2 partial classes.
 
 - DataStore: Section holding libraries, which define storage of semanticId-related information. Idea is, that also other applications could use these projects (nugets?).
 -- AasxPredefinedConcepts: Project providing many, many (!) classes and instances for storing mappings, semanticIds and ConceptDescriptions defined by multiple Submodel templates (SMT) in multiple versions. 
@@ -71,25 +71,7 @@ Right now, the organization of the file-system tree is quite flat, the tree of h
 -- WpfMtpControl: WPF Rendering of MTP (module type package) for process industry: https://www.namur.net/de/arbeitsfelder-und-projektgruppen/fokusthemen/automatisierung-modularer-anlagen-mtp.html
 
 - Plugins: Projects defining a .NET DLL based plugin interface (based on AasxIntegrationBase.IAasxPluginInterface). Each plugin shall only access projects from base code, data store and functional libaries.
-Note: The references in this sections are only for reference. Inspect only, if working on particular Submodel/ Plugin is required.
--- AasxIntegrationEmptrySample: Best practice example. To be copied and modified.
--- AasxPluginAdvancedTextEditor: Wrapping AvalonEdit based on SharpDevelop. Idea is to provide support in editing AAS Blobs in XML/ JSON/ script code with syntax highlighting.
--- AasxPluginAssetInterfaceDescription: SMT AssetInterfaceDescription, including data access via OPC UA/ MQTT/ REST/ MODBUS/ BACnet. See: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/10/IDTA-02017_Submodel_Asset-Interfaces-Description.pdf
--- AasxPluginBomStructure: Editing and visualization (see MSAGL) of bill-of-material structures, see: https://industrialdigitaltwin.org/wp-content/uploads/2023/04/IDTA-02011-1-0_Submodel_HierarchicalStructuresEnablingBoM.pdf
--- AasxPluginContactInformation: Editing and visualization of contact information, see: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2022/10/IDTA-02002-1-0_Submodel_ContactInformation.pdf
--- AasxPluginDigitalNameplate: Visualization of the contents of SMT digital nameplate, see: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/12/IDTA-02006-4-0_Submodel_Digital-Nameplate.pdf
--- AasxPluginDocumentShelf: Editing and visualization of SMT Handover documentation, see: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2025/07/IDTA-02004-2-0_Submodel_Handover-Documentation.pdf
--- AasxPluginExportTable: Import and export of table data in text/ LaTex/ Word/ Excel formats. Export of UML class diagrams in PlantUml. Export of SMT specifications in AsciiDoc.
--- AasxPluginGenericForms: Arbitrary Submodel (templates) could be used to generate a JSON based form description. This form description could be looked up by semanticIds and used to edit the Submodels based on these semanticIds.
--- AasxPluginImageMap: Will look for a especially annotated image file. Will provide a graphical view on that image and will allow editing certain region of interest (polygons!, circles!) to automate navigation within AASPE.
--- AasxPluginKnownSubmodels: Maintains an options file with semanticId definitions in order to recognize known Submodel templpates (SMT). Will provide a visual info screen for these.
--- AasxPluginMtpViewer: Wrapper for WpfMtpControl to show MTP files, see: https://industrialdigitaltwin.org/wp-content/uploads/2022/10/IDTA-02001-1-0_Submodel_MTP.pdf
--- AasxPluginPlotting: Plotting of line charts according to stored time series data; also: event treggered update of those charts. See: https://industrialdigitaltwin.org/wp-content/uploads/2023/03/IDTA-02008-1-1_Submodel_TimeSeriesData.pdf
--- AasxPluginProductChangeNotifications: UI presentation of the contents of SMT product change notifications, see: https://industrialdigitaltwin.org/en/wp-content/uploads/sites/2/2026/04/IDTA_02036_Submodel_ProductChangeNotifications.pdf
--- AasxPluginSmdExporter: Export of simulation model related data
--- AasxPluginTechnicalData: UI presentation of technical data items, see: https://industrialdigitaltwin.org/wp-content/uploads/2025/03/IDTA-02003_Generic-Frame-for-Technical-Data.pdf
--- AasxPluginUaNetClient: Interface to AasxOpcUa2Client, allowing other plug-ins to access OPC UA online data
--- AasxPluginWebBrowser: Plug-in wrapping the Chromium browser and rendering it to WPF; allowing to exclude ~100 MB of binary data from the AASPE core functionality
+Note: The list of plugins with links to the Submodel templates is in .claude/rules/plugins.md. Inspect only, if working on particular Submodel/ Plugin is required.
 
 - ProgsCommandLine: Apps/ programs with command line interface
 -- AasxToolkit: Outdated command line application to generate, import and export AASX file. Now substituted by the AASPE scripting functionalities.
@@ -101,7 +83,7 @@ Note: The references in this sections are only for reference. Inspect only, if w
 -- WpfMtpVisuViewer: Development tool and wrapper of WpfMtpControl, to test rendering of MTP files.
 -- WpfXamlTool: Development tool to play with XAML definitions
 -- es6numberserializer, jsoncanonicalizer, SSIExtension: libraries used for the IT security functions. A liitle unclear.
--- BlazorExploer: Outer application frame for the Blazor environment, wrapping the AasxPackageLogic but re-implementing the structures of AasxWpfControlLibrary. Most functions adhere to the variable/ function names in AasxWpfControlLibrary.
+-- BlazorExplorer: Outer application frame for the Blazor environment, wrapping the AasxPackageLogic but re-implementing the structures of AasxWpfControlLibrary. Most functions adhere to the variable/ function names in AasxWpfControlLibrary.
 -- MauiExplorer: Outer application frame for MAUI environment for Android/ iOS/ macOS. 
 
 ## Exemplary walk thru of the functionalities
@@ -117,7 +99,7 @@ Note: The references in this sections are only for reference. Inspect only, if w
 
 ## Architecture
 
-- PackageExplorer-MainWindow_and_Menues.puml provides an overview on the architecture
+- src/AasxPackageExplorer/UML/PackageExplorer-MainWindow_and_Menues.puml provides an overview on the architecture
 - The architecture boundaries between BaseCode / DataStore / FunctionalLibs/ Plugins/ ProgsUserInterface shall be maintained
 - particularly: Plugins shall only access BaseCode / DataStore / FunctionalLibs and normally shall not interconnect with other plugins
 - particularly: Main applications shall be as lean as possible; larger libraries/ dependencies to be wrapped by a plugin
@@ -138,16 +120,29 @@ The following development goals will be interesting to inspect/ help with Claude
 9. Add a head-less, command line outer application frame to AasxPackageLogic. Allow some command line editing of AAS in console, think of: GNU debugger/ GDB. Extend the scripting language (AasxScript.cs) for this.
 10. Implement test cases. Right now, unclear, how and which scope.
 
-## Branches and scope of Claude actions.
+## Build and run
 
-* Restrict file opening, reading, browsing to given OS pathes/ branches
+Run from the repository root. MAUI Explorer for Windows, Release:
 
-Branch "A": MIHO/MauiExplorerClaude1 in "C:\HOMI\Develop\Aasx\alt8-branch"
+    dotnet build maui-src/MauiExplorer/MauiExplorer.csproj -c Release -f net11.0-windows10.0.19041.0
 
-Github: https://github.com/eclipse-aaspe/package-explorer
+* Expected result: 0 errors, but several hundred existing warnings. Report only new ones.
+* Output: maui-src/MauiExplorer/bin/Release/net11.0-windows10.0.19041.0/win-x64/MauiExplorer.exe
+* Solutions: maui-src/MauiExplorer.sln (MAUI) and src/AasxPackageExplorer.sln (WPF, Blazor, plugins)
+* Most projects target .NET 11. The .NET 9 text in maui-src/Reame.MAUI.md is outdated.
+* The only test project is src/AasxDictionaryImport.Tests. No tests cover MAUI or AnyUI.
+
+## MAUI render path
+
+Selecting a tree item runs through:
+1. `MainPage.PrepareDispEditEntity` (maui-src/MauiExplorer/MainWindow/MainPage.xaml.cs)
+2. `DispEditAasxEntityMaui.DisplayOrEditVisualAasxElement` (same folder): AasxPackageLogic builds the AnyUI stack, then one row is created per stack child
+3. `AnyUiDisplayContextMaui.GetOrCreateMauiElement` (maui-src/MauiExplorer/AnyUi/AnyUiMaui.cs)
+4. Render records per widget type (maui-src/MauiExplorer/AnyUi/AnyUiMaui_RenderRecs.cs)
+
+## Working rules for Claude
 
 * Plan first, get acknowledgement, then implement
 * Maintain the architecture as given above
-* Be aware of the upcoming development goals, but focus on the current one.
-
-Current development goal: 1. Make display of MAUI contents faster. 
+* Be aware of the upcoming development goals, but focus on the current one (see CLAUDE.local.md, if present).
+* Do not read or edit unless asked: `obsolete/`, `src/AasxServer.DomainModelV3_0_RC02/`, and the very large `xmlization.cs`, `jsonization.cs`, `verification.cs` in `src/AasCore.Aas3_1/`. Search in them instead of reading them whole.

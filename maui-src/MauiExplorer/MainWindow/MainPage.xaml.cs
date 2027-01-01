@@ -1392,6 +1392,9 @@ namespace MauiTestTree
         {
             Trace.WriteLine("*0*");
 
+            // CLAUDE
+            RenderTiming.WatchClicks(DisplayElements);
+
             // create a log file?
             if (Options.Curr.LogFile?.HasContent() == true)
                 try
@@ -3986,6 +3989,9 @@ namespace MauiTestTree
 
             if (DisplayElements == null || sender != DisplayElements)
                 return;
+
+            // CLAUDE
+            RenderTiming.MarkSelection();
 
             // try identify the business object
             if (DisplayElements.SelectedItem != null)
