@@ -260,6 +260,10 @@ namespace AasxPackageExplorer
                         header: "Copy selected element JSON to clipboard", 
                         help: "Serializes element as JSON to copies it to the system clip board.",
                         inputGesture: "Shift+Ctrl+C")
+                    .Add(AasxMenuFilter.All, name: "ScreenshotContentToClipboard",
+                        header: "Copy content panel as bitmap to clipboard",
+                        help: "Takes a screen shot of the content panel and copies it to the system clip board.",
+                        inputGesture: "Shift+Ctrl+T")
                     .Add(AasxMenuFilter.All, name: "ExportGenericForms",
                         header: "Export Submodel as options for GenericForms …",
                         help: "With GenericForms, users can fill out Submodels in a form-like manner. " +

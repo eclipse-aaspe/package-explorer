@@ -1649,6 +1649,16 @@ namespace AasxPackageLogic
                 }
             }
 
+            // CLAUDE
+            if (cmd == "screenshotcontenttoclipboard")
+            {
+                if (await MainWindow.ScreenshotContentToClipboardAsync())
+                    Log.Singleton.Info("Copied content panel as bitmap to clipboard.");
+                else
+                    Log.Singleton.Info("Content panel could not be copied as bitmap to clipboard, " +
+                        "or function is not available for this application.");
+            }
+
             if (cmd == "exportgenericforms")
             {
                 // start

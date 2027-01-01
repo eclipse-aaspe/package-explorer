@@ -34,6 +34,7 @@ namespace AasxPredefinedConcepts.IdtaSpecs
         AdministrativeInformation,
         HasDataSpecification,
         HasExtensions,
+        SammExtensions,
         HasKind,
         HasSemantics,
         Identifiable,
@@ -50,13 +51,15 @@ namespace AasxPredefinedConcepts.IdtaSpecs
     public enum Version
     {
         V3_1_1,
-        V3_2
+        V3_2,
+        NotSpecified
     }
 
     public enum Part
     {
         Part1,
-        Part3a
+        Part3a,
+        GuidelineSAMM
     };
 
     public class IdtaSpecRecord
@@ -154,6 +157,9 @@ namespace AasxPredefinedConcepts.IdtaSpecs
                 "https://industrialdigitaltwin.io/aas-specifications/IDTA-01003-a/v3.1.1/specification.html");            
             Records.Add(Part.Part3a, Version.V3_1_1, Concept.ValueListAttributes,
                 "https://industrialdigitaltwin.io/aas-specifications/IDTA-01003-a/v3.1.1/specification.html#value-list-attributes");            
+
+            Records.Add(Part.GuidelineSAMM, Version.NotSpecified, Concept.ValueListAttributes,
+                "https://industrialdigitaltwin.io/aas-guides-antora/AAS_SAMM_Guideline/1.0/aas-samm-concept-descriptions.html");            
         }
 
         public string Resolve(Concept concept, Part part, Version? version)

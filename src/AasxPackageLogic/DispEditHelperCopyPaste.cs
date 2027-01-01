@@ -486,8 +486,10 @@ namespace AasxPackageLogic
             Aas.ISubmodelElement sme,
             string label = "Buffer:",
             AasxMenu superMenu = null,
-            AnyUiButtonOverStyle buttonOverStyle = null,
-            KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
+            // CLAUDE
+            StylePack stylePack = null)
+            // *D* AnyUiButtonOverStyle buttonOverStyle = null,
+            // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
             if (parentContainer == null || cpbInternal == null || sme == null)
@@ -498,9 +500,12 @@ namespace AasxPackageLogic
                 stack, label,
                 repo: repo, superMenu: superMenu,
                 useWrapFlexPanel: false,
-                keyHandling: keyHandling,
-                buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(
-                                    preference: AnyUiButtonPreference.Image),
+                // CLAUDE
+                stylePack: stylePack?.ModifyButtonOverStyle((os) => os.Modify(
+                                    preference: AnyUiButtonPreference.Image)),
+                // *D* keyHandling: keyHandling,
+                // *D* buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(
+                // *D*                     preference: AnyUiButtonPreference.Image),
                 ticketMenu: new AasxMenu()
                     .AddAction("aas-elem-cut", "Cut",
                         "Removes the currently selected element and places it in the paste buffer.",
@@ -781,7 +786,8 @@ namespace AasxPackageLogic
                 repo: repo,
                 superMenu: superMenu,
                 useWrapFlexPanel: false,
-                stylePack: stylePack.ModifyButtonOverStyle((os) => os.Modify(
+                // CLAUDE: may be null
+                stylePack: stylePack?.ModifyButtonOverStyle((os) => os.Modify(
                                     preference: AnyUiButtonPreference.Image)),
                 // *D* keyHandling: keyHandling,
                 // *D* buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(preference: AnyUiButtonPreference.Image),

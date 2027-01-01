@@ -647,6 +647,14 @@ namespace AasxPackageLogic
             "order to return to them faster. 0 turns this off. Only effective with MauiKeepControls.")]
         public int MauiKeepPages = 5;
 
+        // CLAUDE
+        [OptionDescription(Description =
+            "MAUI only: If not empty, run a render test at start of the application instead of loading AASX files. " +
+            "All kinds of elements are displayed and saved as pictures and texts to this folder. They are compared " +
+            "with the sub folder 'reference', if existing. Result is in 'report.txt'.",
+            Arg = "<path>")]
+        public string MauiRenderTest = "";
+
         [OptionDescription(Description =
             "When activated, the UI will show verbose information on (secure) connect procedures. " +
             "When de-activated, default answers to questions within these procedures will be given",

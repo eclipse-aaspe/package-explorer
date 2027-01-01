@@ -246,7 +246,7 @@ namespace AasxPackageLogic
 				null, repo,
 				containingObject: recInst,
                 keyVertCenter: true,
-                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                 // *D* keyHandling: keyHandling,
                 // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                 // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -658,7 +658,7 @@ namespace AasxPackageLogic
 						AddKeyListLangStr<Aas.ILangStringTextType>(
 							stack, "" + pii.Name, forth, repo, relatedReferable,
 							setNullList: () => lambdaSetValue(null),
-                            stylePack: stylePack.With(
+                            stylePack: stylePack?.With( // CLAUDE
 								buttonOverStyleHi: LayoutHints.StyleButtonAction,
 								buttonOverStyleLo: LayoutHints.StyleButtonStandard,
 								buttonPreferenceLo: AnyUiButtonPreference.Image,
@@ -954,7 +954,7 @@ namespace AasxPackageLogic
 						ExtensionHelperAddScalarField(
 							stack, pii, recInst, setValue,
 							isNullable: true,
-                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                            stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                             // *D* keyHandling: keyHandling,
                             toStringRepr: (o) =>
 							{
@@ -970,7 +970,7 @@ namespace AasxPackageLogic
 					ExtensionHelperAddScalarField(
 						stack, pii, recInst, setValue,
 						isNullable: false,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         toStringRepr: (o) => ((uint)o).ToString(),
 						fromStrRepr: (s) => { if (uint.TryParse(s, out var res)) return res; else return null; });
@@ -979,7 +979,7 @@ namespace AasxPackageLogic
 					ExtensionHelperAddScalarField(
 						stack, pii, recInst, setValue,
 						isNullable: false,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         toStringRepr: (o) => ((int)o).ToString(),
 						fromStrRepr: (s) => { if (int.TryParse(s, out var res)) return res; else return null; });
@@ -988,7 +988,7 @@ namespace AasxPackageLogic
 					ExtensionHelperAddScalarField(
 						stack, pii, recInst, setValue,
 						isNullable: false,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         toStringRepr: (o) => ((double)o).ToString("G16", CultureInfo.InvariantCulture),
 						fromStrRepr: (s) => { 

@@ -263,7 +263,7 @@ namespace MauiTestTree
                 if (p == "Alt")
                     mods = mods | KeyboardAcceleratorModifiers.Alt;
                 if (p == "Shift")
-                    mods = mods | KeyboardAcceleratorModifiers.Ctrl;
+                    mods = mods | KeyboardAcceleratorModifiers.Shift; // CLAUDE: was Ctrl
                 if (p == "Cmd")
                     mods = mods | KeyboardAcceleratorModifiers.Cmd;
                 else if (p == parts.LastOrDefault())
@@ -1809,6 +1809,9 @@ namespace MauiTestTree
             // pump all pending log messages (from plugins) into the
             // log / status line, before setting the last information
             MainTimer_HandleLogMessages();
+
+            // CLAUDE: render test instead of loading?
+            if (Options.Curr.MauiRenderTest?.HasContent() == true) { await RunRenderTestAsync(Options.Curr.MauiRenderTest); return; }
 
             // Try to load?            
             if (Options.Curr.AasxToLoad?.HasContent() == true)
@@ -4508,14 +4511,28 @@ namespace MauiTestTree
             if (ucfoc == null || !(uc is Page page))
                 return;
 
+            // CLAUDE: signals, that the page of the dialog is really closed
+            var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
             // before starting, care for closing the dialog
             ucfoc.ControlClosed += async () =>
             {
-                await Navigation.PopModalAsync();
+                // CLAUDE: try/finally added
+                try
+                {
+                    await Navigation.PopModalAsync();
+                }
+                finally
+                {
+                    closed.TrySetResult();
+                }
             };
 
             // start the page
             _ = await ucfoc.MauiShowPageAsync(Navigation);
+
+            // CLAUDE: caller might quit the application or open the next dialog, so close this one first
+            await closed.Task;
 
             // result available
             return;

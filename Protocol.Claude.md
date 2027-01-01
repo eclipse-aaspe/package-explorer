@@ -175,3 +175,85 @@ Measurements of the self-test with 5 kept pages, in ms:
 * **Auxiliary package:** kept pages are also dropped when the auxiliary package changes, and also if nothing is selected (`PrepareKeptRows` in `DispEditAasxEntityMaui.xaml.cs`).
 * Automatic self-test in the app (Release, 5 kept pages, test code removed again), all 11 checks passed: resizing larger and smaller on a short page (2000 -> 2000), real scrolling on a short and on a large page is taken over, page gets shorter at its end, pages dropped when setting and removing the auxiliary package. The auxiliary package was an empty one set by code, not loaded via the menu.
 * `KeepMauiRows.Claude.md` adapted.
+
+### StylePack for SubmodelElements (roadmap goal 2), Plan 1
+
+Changed: 7 files `src/AasxPackageLogic/DispEditHelper*.cs`. Not committed by Claude.
+
+* `DisplayOrEditAasEntitySubmodelElement` and `DisplayOrEditAasEntityOperationVariable` take `StylePack stylePack = null` and forward it. `DisplayOrEditCommonEntity` passes it to both, and to a directly selected ConceptDescription.
+* Modified only where the Submodel page does it, too: boxes, references, In/Out/InOut buttons.
+* Helper functions, which could not take a StylePack, take it now (e.g. `AddKeyInfo`, `AddSmallCheckBox`, `AddGroup`, `DispSmeCutCopyPasteHelper`, `DispSmeListAddNewHelper`, `SpecificAssetIdHelper`, `DisplayOrEditEntityCheckValue`).
+* Replaced old arguments (`keyHandling`, `buttonOverStyle` ..) are commented out with `// *D*`, on caller and callee side. The user deletes them later.
+* Decision of the user: a missing StylePack stays null, no function creates one by itself. All accesses are `stylePack?.`. Only `DisplayOrEditCommonEntity` creates the StylePack.
+* Fixed: `NullReferenceException` in edit mode for AAS, ConceptDescription and OperationVariable, and in view mode for AAS and ConceptDescription.
+* Fixed: with floating labels and edit mode off, `AddKeyValue` showed the value without its key. Now `key: value`.
+
+Without StylePack on purpose: the info lines "# of input/output/in-out vars.", "# of statements", "Statements" and "Value" of Capability.
+
+Tests:
+
+* Console test outside of the repository, old against new code: 238 pages (20 SubmodelElements of all types, OperationVariable, ConceptDescription, Submodel, AAS, AssetInformation; edit/view, WPF/MAUI styles, floating labels on/off, StylePack null). New: 0 exceptions. Old: 21 exceptions. For the WPF styles, the test had to set heading styles (see first finding).
+* Self-test in the MAUI app (Release, test code removed again): 96 of 96 pages displayed, with label of id/idShort.
+* MAUI Debug and Release, WPF: 0 errors, no new warnings. WPF and Blazor were not started.
+
+Findings, not changed:
+
+* `AddHeadline` (`DispEditHelperBasics.cs`): `ls.Margin.Left += 8` fails, if no heading style is set. WPF and Blazor set none, so their pages with a link in the heading should fail with a `NullReferenceException`. Old code has the same. Only seen in the console test, not in the WPF app.
+* Blazor does not build, also before this change: `BlazorSession.cs:523`, `Startup.cs:44` (3 errors).
+* `StylePack.With(buttonPreference: ..)` changes the shared style. Now visible on SubmodelElement pages in MAUI: for a relationship, "Add blank" has text and icon for `first`, but only the icon for `second`. Is item 5 of Plan 2.
+* `SafeguardAccess` calls without StylePack (AAS and AssetInformation pages, `kind:` of Submodel and others) show their "Add" button without action style in MAUI, until they get a StylePack.
+
+Open: visual check by the user; Plan 2 only after a separate OK.
+
+### Two findings fixed (after OK of the user)
+
+* **Crash in headings with a link (WPF, Blazor):** `AddHeadline` and `AddBorderedGroup` (`DispEditHelperBasics.cs`) create an empty margin, if no heading style is set.
+* **Different buttons on one page (MAUI):** `StylePack.With(buttonPreference: ..)` (`AnyUiBase.cs`) copies the button style before changing it. This was item 5 of Plan 2. Side effect: other buttons, which lost their text by the same fault (e.g. "SAMM records"), show text and icon again.
+* Console test, now without heading styles for WPF: 238 pages, 0 exceptions. Before the fix: 92 exceptions, all with WPF styles. The content of the WPF pages is unchanged.
+* MAUI Debug and Release, WPF: 0 errors, no new warnings. Blazor: same 3 errors as before. No app was started.
+
+### Permanent render test for MAUI
+
+* New option `MauiRenderTest` = folder (`Options.cs`, default empty = off), to be set in `MauiExplorer.options.json`, e.g. `"MauiRenderTest": "C:\\Temp\\RenderTest"`. New file `maui-src/MauiExplorer/UtilsDebug/RenderTest.cs`, called in `Window_Loaded` of `MainPage.xaml.cs`.
+* At start, the app displays a test environment in memory instead of loading AASX files: 25 elements (20 SubmodelElements, OperationVariable, ConceptDescription, Submodel, AAS, AssetInformation), each in edit and view mode, with and without floating labels. 100 pages, about 75 s. The app stays open.
+* Result per page: `.png` (complete page) and `.txt` (visible texts and icons). Summary in `report.txt`.
+* Comparing: copy the files of a good run into the sub folder `reference`. Later runs are compared with it. To accept wanted changes, replace the files in `reference`.
+* Texts are compared exactly. Pictures of the same code differ slightly in each run (edges of letters), therefore a picture only counts as different, if at least half of the pixels of a 16x16 tile changed. Changes of thin lines only are not found.
+* Checked: same code against itself: 100 of 100 OK. Old code (`b1c9d7ca`) against current code: changes are found, see `report.txt`. The old code fails on 10 pages (AAS, ConceptDescription, OperationVariable in edit mode; AAS, ConceptDescription in view mode).
+* Pictures of this comparison: `C:\HOMI\Develop\Aasx\MauiRenderTest`, old code in `reference`.
+* Limits: only MAUI styles, tested only on Windows. On other platforms, pictures which are not exactly the same count as different. Splitting of too high pages into several pictures was never needed, so it is not tested.
+* `MauiExplorer.options.json` of the user was changed only during the runs and restored.
+* MAUI Debug and Release, WPF: 0 errors. Blazor: same 3 errors as before.
+
+### Command "Copy content panel as bitmap to clipboard" (MAUI)
+
+* Menu entry `ScreenshotContentToClipboard` (`ExplorerMenuFactory.cs`) was added by the user. New function `ScreenshotContentToClipboardAsync` in `IMainWindow`, with an empty default (returns `false`). `MainWindowAnyUiDialogs.cs` calls it and writes the result to the log. WPF and Blazor use the empty default.
+* MAUI: new file `maui-src/MauiExplorer/MainWindow/MainPage.Screenshot.cs`. Copies the complete page, also the parts scrolled out of view. Windows only; other platforms return `false`.
+* If Windows cannot capture a page in one piece, it is captured part by part while scrolling, and joined. The user sees the scrolling; the scroll position is restored afterwards.
+* The capture code was moved out of `RenderTest.cs`, both use it now. So the render test always writes one picture per page. This replaces the remark on several pictures above.
+* Self-test in the MAUI app (Release, Windows, test code removed again), started via the command dispatcher, picture read back from the clipboard: AssetInformation (473 high, 0.5 s), HandoverDocumentation (1862, 0.5 s), Nameplate (7938, joined from parts, 4.9 s). Sizes are right, no gaps seen, scroll position unchanged, picture still in the clipboard after the app was stopped.
+* Render test again: 100 of 100 OK. MAUI Debug and Release, WPF: 0 errors, no new warnings. Blazor: same 3 errors as before.
+* Not tested: dark theme, menu click and key press.
+
+Finding, not changed: `ParseWpfInputGesture` (`MainPage.xaml.cs:265`) registers "Shift" as Ctrl. So in MAUI, Shift+Ctrl+T is registered as Ctrl+T and Shift+Ctrl+C as Ctrl+C. Ctrl+Shift+H, L and O are registered the same as Ctrl+H, L and O.
+
+### Shortcuts with Shift (MAUI)
+
+* Fixed, after OK of the user: `ParseWpfInputGesture` (`MainPage.xaml.cs`) registers "Shift" as Shift, no longer as Ctrl.
+* **Shift+Ctrl+T still does not work.** Test with real key presses (Release, Windows, temporary logging removed again): the keys arrive in the window, but no tested menu shortcut starts its command: Ctrl+O, F12 (top level of the menu), Shift+Ctrl+T, Ctrl+Shift+P (sub menus). So the finding above on wrongly registered shortcuts had no visible effect up to now.
+* Cause not found yet. Not tested: if shortcuts work after the menu was opened once. The menu entry itself is the way to go until then.
+* MAUI Debug and Release: 0 errors, no new warnings. WPF and Blazor do not use this file.
+
+### Exception when closing the application (MAUI)
+
+* Reported by the user: closing the window and answering "Yes" stops the VS debugger in `App.g.i.cs`. Older fault.
+* Cause: `ObjectDisposedException` ('IServiceProvider'). The dialog reported "Yes" before its page was removed. The application quit at once, and removing the page afterwards failed.
+* Fixed: `StartFlyoverModalAsync` (`MainPage.xaml.cs`) returns only after the page of the dialog is removed. This applies to all dialogs started by this function.
+* Test (Debug, Windows, exceptions recorded from outside, no test code in the repository): before the fix, the exception was reproduced. After the fix: "No" keeps the app open and the dialog is gone; closing again with "Yes" ends the app with exit code 0, without this exception.
+* MAUI Debug and Release: 0 errors, no new warnings. WPF and Blazor do not use this file.
+* Not tested: closing with Nameplate selected (the test could not select it), the other kinds of dialogs, run in the VS debugger.
+
+Findings, not changed:
+
+* `SelectFromRepositoryFlyoutPage.xaml.cs` (lines 86, 96, 178) closes on Ctrl+Enter, Escape and click on an item without reporting a result. By reading the code, the caller then waits forever. Not tested.
+* `Window_Destroying` (`App.xaml.cs`) runs the closing code a second time, and the main timer is never stopped. No exception by them in the test.

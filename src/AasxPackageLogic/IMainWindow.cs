@@ -58,6 +58,16 @@ namespace AasxPackageExplorer
         /// </summary>
         void SaveScreenshot(string filename = "noname");
 
+        // CLAUDE
+        /// <summary>
+        /// Take a picture of the complete content panel (right side) and copy it to the system clipboard.
+        /// </summary>
+        /// <returns><c>false</c>, if not available for the application or not successful</returns>
+        public Task<bool> ScreenshotContentToClipboardAsync()
+        {
+            return Task.FromResult(false);
+        }
+
         /// <summary>
         /// Make sure the file repo is visible
         /// </summary>

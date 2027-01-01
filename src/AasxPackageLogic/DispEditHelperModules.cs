@@ -204,7 +204,7 @@ namespace AasxPackageLogic
                     return new AnyUiLambdaActionNone();
                 },
                 keyVertCenter: true,
-                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                 // *D* keyHandling: keyHandling,
                 // *D* buttonOverStyle: LayoutHints.StyleButtonStandard, 
                 // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -298,7 +298,7 @@ namespace AasxPackageLogic
                     stack, "displayName", referable.DisplayName,
                     repo, relatedReferable: referable,
                     setNullList: () => referable.DisplayName = null,
-                    stylePack: stylePack.With(
+                    stylePack: stylePack?.With( // CLAUDE
                         buttonOverStyleHi: LayoutHints.StyleButtonAction,
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                         buttonPreferenceLo: AnyUiButtonPreference.Image,
@@ -364,7 +364,7 @@ namespace AasxPackageLogic
                     stack, "description", referable.Description,
                     repo, relatedReferable: referable,
                     setNullList: () => referable.Description = null,
-                    stylePack: stylePack.With(
+                    stylePack: stylePack?.With( // CLAUDE
                         buttonOverStyleHi: LayoutHints.StyleButtonAction,
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                         buttonPreferenceLo: AnyUiButtonPreference.Image,
@@ -427,7 +427,7 @@ namespace AasxPackageLogic
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                 borderStyle: LayoutHints.StyleBorderedBox,
-                stylePack: stylePack.With(LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)));
+                stylePack: stylePack?.With(LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image))); // CLAUDE
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
 
             var allowAddBlank = true;
@@ -705,7 +705,7 @@ namespace AasxPackageLogic
                             stack, "id (base64url)", idb64, null,
                             repo,
                             containingObject: identifiable,
-                            stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image)),
+                            stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image)), // CLAUDE
                             // *D* keyHandling: keyHandling,
                             // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
                             // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -776,7 +776,7 @@ namespace AasxPackageLogic
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop), // CLAUDE
                     // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
                     auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                         "More options in context menu.", preference: AnyUiButtonPreference.None),
@@ -871,7 +871,7 @@ namespace AasxPackageLogic
                         addExistingEntities: "All", // no restriction
                         relatedReferable: identifiable,
                         showRefSemId: false,
-                        stylePack: stylePack.With(
+                        stylePack: stylePack?.With( // CLAUDE
                             buttonOverStyleHi: LayoutHints.StyleButtonAction,
                             buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                             buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -963,7 +963,7 @@ namespace AasxPackageLogic
                     this.AddActionPanel(
                         stack, "Data specs.:",
                         repo: repo, superMenu: superMenu,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                         ticketMenu: new AasxMenu()
@@ -1080,7 +1080,7 @@ namespace AasxPackageLogic
                                 addPresetNames: addPresetNames, addPresetKeyLists: addPresetKeyLists,
                                 relatedReferable: relatedReferable,
                                 showRefSemId: false,
-                                stylePack: stylePack.With(
+                                stylePack: stylePack?.With( // CLAUDE
                                     buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                     buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                                     buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1179,7 +1179,7 @@ namespace AasxPackageLogic
                             .AddAction("delete-last", "Delete last record",
                                 icon: IconPool.Delete,
                                 help: "Deletes last record (data specification reference and content)."),
-                        stylePack: stylePack.With(buttonOverStyle: 
+                        stylePack: stylePack?.With(buttonOverStyle: // CLAUDE
                             (hasItems) ? LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both)
                                        : LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
                         // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
@@ -1249,7 +1249,7 @@ namespace AasxPackageLogic
                         hintMode: true,
                         bodyMargin: LayoutHints.BodyMarginLargeLarge,
                         borderStyle: LayoutHints.StyleBorderedBox,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop), // CLAUDE
                         // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
                         auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
                         new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
@@ -1288,7 +1288,7 @@ namespace AasxPackageLogic
                             addPresetNames: addPresetNames, addPresetKeyLists: addPresetKeyLists,
                             relatedReferable: relatedReferable,
                             showRefSemId: false,
-                            stylePack: stylePack.With(
+                            stylePack: stylePack?.With( // CLAUDE
                                 keyLabelHandling: KeyLabelHandling.No,
                                 buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                 buttonOverStyleLo: LayoutHints.StyleButtonStandard,
@@ -1490,7 +1490,7 @@ namespace AasxPackageLogic
                             "All",
                             relatedReferable: relatedReferable,
                             showRefSemId: false,
-                            stylePack: stylePack.With(
+                            stylePack: stylePack?.With( // CLAUDE
                                 buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                 buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                                 buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1655,7 +1655,7 @@ namespace AasxPackageLogic
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                 borderStyle: LayoutHints.StyleBorderedBox,
-                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             // hint
@@ -1715,7 +1715,7 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionNavigateTo(new Aas.Reference(Aas.ReferenceTypes.ModelReference, new List<Aas.IKey>(kl)));
                     },
                     relatedReferable: relatedReferable,
-                    stylePack: stylePack.With(
+                    stylePack: stylePack?.With( // CLAUDE
                         buttonOverStyleHi: LayoutHints.StyleButtonAction,
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                         buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1787,14 +1787,15 @@ namespace AasxPackageLogic
                         childStack, "supplementalSem.Id:",
                         repo: repo,
                         superMenu: superMenu,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         ticketMenu: new AasxMenu()
                             .AddAction("add-suppl", "Add", icon: IconPool.Add, 
                                 help: "Add further supplemantalSemanticId element.")
                             .AddAction("delete-last-suppl", "Delete last", icon: IconPool.Delete, 
                                 help: "Delete last supplemantalSemanticId element."),
-                        buttonOverStyle: LayoutHints.StyleButtonAction,
+                        // CLAUDE: was overruled by the style pack
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonAction,
                         actionAsync: async (buttonNdx) =>
                         {
                             await Task.Yield();
@@ -1849,7 +1850,7 @@ namespace AasxPackageLogic
                                 return new AnyUiLambdaActionNavigateTo(new Aas.Reference(Aas.ReferenceTypes.ModelReference, new List<Aas.IKey>(kl)));
                             },
                             relatedReferable: relatedReferable,
-                            stylePack: stylePack.With(
+                            stylePack: stylePack?.With( // CLAUDE
                                 buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                 buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                                 buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1911,7 +1912,7 @@ namespace AasxPackageLogic
                 hintMode: true,
                 bodyMargin: LayoutHints.BodyMarginLargeLarge,
                 borderStyle: LayoutHints.StyleBorderedBox,
-                stylePack: stylePack.With(
+                stylePack: stylePack?.With( // CLAUDE
                     buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
                 auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
@@ -1976,7 +1977,9 @@ namespace AasxPackageLogic
             List<Aas.ISpecificAssetId> pairs,
             Action<List<Aas.ISpecificAssetId>> setOutput,
             string key = "IdentifierKeyValuePairs",
-            Aas.IReferable relatedReferable = null)
+            Aas.IReferable relatedReferable = null,
+            // CLAUDE
+            StylePack stylePack = null)
         {
             // access
             if (stack == null)
@@ -1993,11 +1996,15 @@ namespace AasxPackageLogic
                     setOutput?.Invoke(new List<Aas.ISpecificAssetId>());
                     this.AddDiaryEntry(relatedReferable, new DiaryEntryStructChange());
                     return new AnyUiLambdaActionRedrawEntity();
-                }))
+                },
+                // CLAUDE
+                stylePack: stylePack))
             {
                 this.SpecificAssetIdHelper(stack, repo, pairs,
                     key: key,
-                    relatedReferable: relatedReferable);
+                    relatedReferable: relatedReferable,
+                    // CLAUDE
+                    stylePack: stylePack);
             }
 
         }
@@ -2030,7 +2037,7 @@ namespace AasxPackageLogic
                     LayoutHints.StyleHeadlineHints,
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
 
             AddKeyButtons(stack, "Actions:",
                 stylePack: stylePack,
@@ -2130,7 +2137,7 @@ namespace AasxPackageLogic
                         dsiec.PreferredName = ExtendILangStringPreferredNameTypeIec61360.CreateFrom(
                             lang: AdminShellUtil.GetDefaultLngIso639(), text: "");
                     },
-                    stylePack: stylePack.With(
+                    stylePack: stylePack?.With( // CLAUDE
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                         buttonOverStyleHi: LayoutHints.StyleButtonAction,
                         buttonPreferenceLo: AnyUiButtonPreference.Image,
@@ -2190,7 +2197,7 @@ namespace AasxPackageLogic
                     stack, "shortName", dsiec.ShortName,
                     repo, relatedReferable: relatedReferable,
                     setNullList: () => dsiec.ShortName = null,
-                    stylePack: stylePack.With(
+                    stylePack: stylePack?.With( // CLAUDE
                         buttonOverStyleHi: LayoutHints.StyleButtonAction,
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                         buttonPreferenceLo: AnyUiButtonPreference.Image,
@@ -2249,7 +2256,7 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -2307,7 +2314,7 @@ namespace AasxPackageLogic
                     highlightButton: AddKeyListKeys_Button.Existing,
                     addExistingEntities: Aas.Stringification.ToString(Aas.KeyTypes.GlobalReference),
                     relatedReferable: relatedReferable,
-                    stylePack: stylePack.With(
+                    stylePack: stylePack?.With( // CLAUDE
                         buttonOverStyleHi: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Image),
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
                         buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -2365,7 +2372,7 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -2423,7 +2430,7 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -2486,7 +2493,7 @@ namespace AasxPackageLogic
                         (dt) => Aas.Stringification.ToString(dt)).ToArray(),
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -2540,7 +2547,7 @@ namespace AasxPackageLogic
                     stack, "definition", dsiec.Definition,
                     repo, relatedReferable: relatedReferable,
                     setNullList: () => dsiec.Definition = null,
-                    stylePack: stylePack.With(
+                    stylePack: stylePack?.With( // CLAUDE
                         buttonOverStyleHi: LayoutHints.StyleButtonAction,
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                         buttonPreferenceLo: AnyUiButtonPreference.Image,
@@ -2589,7 +2596,7 @@ namespace AasxPackageLogic
                     },
                     containingObject: dsiec,
                     keyVertCenter: true,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -2662,7 +2669,7 @@ namespace AasxPackageLogic
                     LayoutHints.StyleHeadlineHints,
                     hintMode: true,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
 
                 ValueListHelper(
                     env, stack, repo, "valueList",
@@ -2717,7 +2724,7 @@ namespace AasxPackageLogic
                     },
                     firstColumnWidth: FirstColumnWidth.No,
                     containingObject: dsiec,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonStandard),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -3450,7 +3457,7 @@ namespace AasxPackageLogic
                 stack, "value", valuePath, null, repo,
                 containingObject: containingObject,
                 keyVertCenter: true,
-                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)), // CLAUDE
                 // *D* keyHandling: keyHandling,
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
                 // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -3508,7 +3515,7 @@ namespace AasxPackageLogic
                 stack, "contentType", valueContent, null, repo,
                 containingObject: containingObject,
                 keyVertCenter: true,
-                stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)), // CLAUDE
                 // *D* keyHandling: keyHandling,
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
                 // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -3569,8 +3576,10 @@ namespace AasxPackageLogic
                             .AddAction("centralize-file", "Centralize file",
                                 icon: IconPool.Migrate,
                                 help: "Rename file, copy it to central file storage and potentially delete supplemental file."),
-                        buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                        preference: AnyUiButtonPreference.Both),
+                        // CLAUDE
+                        stylePack: stylePack,
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
+                        // *D*     preference: AnyUiButtonPreference.Both),
                         padding: new AnyUiThickness(5, 0, 5, 0),
                         ticketActionAsync: async (buttonNdx, ticket) =>
                         {
@@ -3744,7 +3753,7 @@ namespace AasxPackageLogic
                     stack, "Target path", this.uploadAssistance.TargetPath, null, repo,
                     containingObject: this.uploadAssistance,
                     keyVertCenter: true,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -3787,8 +3796,10 @@ namespace AasxPackageLogic
                         .AddAction("add-to-aasx", "Add or update to AASX",
                             icon: IconPool.Add,
                             help: "Add or update file given by selected filename to the AAS environment."),
-                        buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                        preference: AnyUiButtonPreference.Both),
+                        // CLAUDE
+                        stylePack: stylePack,
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
+                        // *D*     preference: AnyUiButtonPreference.Both),
                         padding: new AnyUiThickness(5, 0, 5, 0),
                         ticketActionAsync: async (buttonNdx, ticket) =>
                         {
@@ -3951,7 +3962,9 @@ namespace AasxPackageLogic
             Aas.IEnvironment env, AnyUiStackPanel stack,
 			DisplayOrEditEntityCheckValueHandle handle,
 			Aas.IReferable rf,
-			bool update = false)
+			bool update = false,
+			// CLAUDE
+			StylePack stylePack = null)
         {
             // access
             if (stack == null || rf == null || handle == null)
@@ -4012,7 +4025,9 @@ namespace AasxPackageLogic
 			var g = AddSubGrid(stack, "SMT value check:",
 				rows: 1, cols: 2, new[] { "*", "#" },
 				paddingCaption: new AnyUiThickness(6, 0, 0, 0),
-				minWidthFirstCol: GetWidth(FirstColumnWidth.Standard));
+				minWidthFirstCol: GetWidth(FirstColumnWidth.Standard),
+			    // CLAUDE
+			    stylePack: stylePack);
 
             g.DebugTag = "TEST2";
 
@@ -4038,7 +4053,9 @@ namespace AasxPackageLogic
 				AddSmallButtonTo(g, 0, 1,
 					margin: new AnyUiThickness(2, 2, 2, 2),
 					padding: new AnyUiThickness(5, 0, 5, 0),
-					content: "\u2261"),
+					content: "\u2261",
+				    // CLAUDE
+				    stylePack: stylePack),
 					setValueAsync: async (v) =>
 					{
                         await Task.Yield();

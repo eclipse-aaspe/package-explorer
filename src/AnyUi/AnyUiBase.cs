@@ -1218,7 +1218,11 @@ namespace AnyUi
                 res.ComboBoxStyle = comboBoxStyle;
 
             if (buttonPreference.HasValue && res.ButtonOverStyle?.Style != null)
+            {
+                // CLAUDE: copy first, as the style is shared with other buttons
+                res.ButtonOverStyle = res.ButtonOverStyle.Copy();
                 res.ButtonOverStyle.Style.Preference = buttonPreference.Value;
+            }
 
             if (keyLabelHandling.HasValue)
                 res.KeyHandling = keyLabelHandling.Value;

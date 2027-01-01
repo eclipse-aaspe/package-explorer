@@ -988,7 +988,7 @@ namespace AasxPackageLogic
 				return;
 
 			// members
-			this.AddGroup(stack, "SAMM extensions \u00ab experimental \u00bb :", levelColors.MainSection);
+			// *D* this.AddGroup(stack, "SAMM extensions \u00ab experimental \u00bb :", levelColors.MainSection);
 
 			this.AddHintBubble(
 				stack, hintMode,
@@ -1044,9 +1044,11 @@ namespace AasxPackageLogic
                         .AddAction("delete-last", "Delete last extension",
                             icon: IconPool.Delete,
                             help: "Deletes last extension."),
-                        buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
-                                        preference: AnyUiButtonPreference.Both),
-						ticketActionAsync: async (buttonNdx, ticket) =>
+                        // CLAUDE
+                        stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+                        // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(
+                        // *D*     preference: AnyUiButtonPreference.Both),
+                        ticketActionAsync: async (buttonNdx, ticket) =>
 						{
 							Samm.ModelElement newChar = null;
 							switch (buttonNdx)

@@ -176,7 +176,7 @@ namespace AasxPackageLogic
                     stack, "Qualifier entities:",
                     repo: repo,
                     superMenu: superMenu,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     ticketMenu: new AasxMenu()
@@ -386,7 +386,7 @@ namespace AasxPackageLogic
 
                 if (this.SafeguardAccess(
                     childStack, repo, qual.Kind, "kind:", // *D* keyHandling: keyHandling,
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                     actionStr: "Add kind attribute",
                     helpText: "Control if the qualifier information is towards the single value or the concept.",
                     actionAsync: async (v) =>
@@ -420,7 +420,7 @@ namespace AasxPackageLogic
                     childStack, repo,
                     lambdaIsNone: () => qual.SemanticId == null || qual.SemanticId.IsEmpty(),
                     key: "semanticId:",
-                    stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     actionStr: "Add semanticId",
                     helpText: "Add worldwide unique sementic ID to the Qualifier.",
@@ -535,7 +535,7 @@ namespace AasxPackageLogic
                     },
                     keyVertCenter: true,
                     limitToOneRowForNoEdit: true,
-                    stylePack: stylePack.ModifyButtonOverStyle((os) => os.Modify(preference: AnyUiButtonPreference.Image)),
+                    stylePack: stylePack?.ModifyButtonOverStyle((os) => os.Modify(preference: AnyUiButtonPreference.Image)), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
                     // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -567,7 +567,7 @@ namespace AasxPackageLogic
 
                 if (SafeguardAccess(
                         childStack, repo, qual.ValueId, "valueId:", // *D* keyHandling: keyHandling,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)),
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                         actionStr: "Add value ID",
                         helpText: "Add a worldwide unique ID to the value given by the Qualifier.",
                         actionAsync: async (v) =>
@@ -588,7 +588,7 @@ namespace AasxPackageLogic
                         addExistingEntities: "All",
                         showRefSemId: false,
                         relatedReferable: relatedReferable,
-                        stylePack: stylePack.With(
+                        stylePack: stylePack?.With( // CLAUDE
                             buttonOverStyleHi: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Image),
                             buttonOverStyleLo: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
                             buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -693,7 +693,12 @@ namespace AasxPackageLogic
                     highlightButton: AddKeyListKeys_Button.Existing,
                     addExistingEntities: "All",
                     showRefSemId: false,
-                    relatedReferable: relatedReferable);
+                    relatedReferable: relatedReferable,
+                    // CLAUDE
+                    stylePack: stylePack?.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image));
             }
 
             // Name
@@ -713,7 +718,9 @@ namespace AasxPackageLogic
                     pair.Name = v as string;
                     this.AddDiaryEntry(relatedReferable, new DiaryEntryStructChange());
                     return new AnyUiLambdaActionNone();
-                });
+                },
+                // CLAUDE
+                stylePack: stylePack);
 
             // Value
 
@@ -725,7 +732,9 @@ namespace AasxPackageLogic
                     pair.Value = v as string;
                     this.AddDiaryEntry(relatedReferable, new DiaryEntryStructChange());
                     return new AnyUiLambdaActionNone();
-                });
+                },
+                // CLAUDE
+                stylePack: stylePack);
 
             if (SafeguardAccess(
                     substack, repo, pair.ExternalSubjectId, "externalSubjectId:", "Create data element!",
@@ -747,7 +756,12 @@ namespace AasxPackageLogic
                     highlightButton: AddKeyListKeys_Button.Blank,
                     addExistingEntities: "All", 
                     showRefSemId: false,
-                    relatedReferable: relatedReferable);
+                    relatedReferable: relatedReferable,
+                    // CLAUDE
+                    stylePack: stylePack?.With(
+                        buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                        buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                        buttonPreferenceLo: AnyUiButtonPreference.Image));
             }
 
         }
@@ -757,7 +771,9 @@ namespace AasxPackageLogic
             List<Aas.ISpecificAssetId> pairs,
             string key = "IdentifierKeyValuePairs",
             Aas.IReferable relatedReferable = null,
-            bool constrainToOne = false)
+            bool constrainToOne = false,
+            // CLAUDE
+            StylePack stylePack = null)
         {
             if (editMode)
             {
@@ -839,7 +855,9 @@ namespace AasxPackageLogic
                             pairs.RemoveAt(pairs.Count - 1);
 
                         return new AnyUiLambdaActionRedrawEntity();
-                    });
+                    },
+                    // CLAUDE
+                    stylePack: stylePack);
             }
 
             for (int i = 0; i < pairs.Count; i++)
@@ -924,7 +942,9 @@ namespace AasxPackageLogic
                     padding: new AnyUiThickness(5, 0, 5, 0));
 
                 // extra function for single pair, because of special cases (sigh!)
-                SpecificAssetIdSingleItemHelper(substack, repo, pair, relatedReferable);
+                SpecificAssetIdSingleItemHelper(substack, repo, pair, relatedReferable,
+                    // CLAUDE
+                    stylePack: stylePack);
             }
 
         }
@@ -1000,8 +1020,10 @@ namespace AasxPackageLogic
                     stack, "Extension entities:",
                     repo: repo,
                     superMenu: superMenu,
-                    keyHandling: keyHandling,
-                    buttonOverStyle: LayoutHints.StyleButtonStandard,
+                    // CLAUDE
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling,
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     ticketMenu: new AasxMenu()
                         .AddAction("extension-blank", "Add blank",
                             icon: IconPool.Add,
@@ -1244,7 +1266,7 @@ namespace AasxPackageLogic
                             highlightButton: AddKeyListKeys_Button.Existing,
                             addExistingEntities: "All", 
                             relatedReferable: relatedReferable,
-                            stylePack: stylePack.With(
+                            stylePack: stylePack?.With( // CLAUDE
                                 buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                                 buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                 buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1286,7 +1308,7 @@ namespace AasxPackageLogic
                         substack, "name", extension.Name, null, repo,
                         containingObject: extension,
                         keyVertCenter: true,
-                        stylePack: stylePack.With(buttonPreference: LayoutHints.ButtonPrefLowClear),
+                        stylePack: stylePack?.With(buttonPreference: LayoutHints.ButtonPrefLowClear), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: LayoutHints.ButtonPrefLowClear),
                         // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -1309,7 +1331,7 @@ namespace AasxPackageLogic
                         //TODO (jtikekar, 0000-00-00): change
                         comboBoxItems: ExtendStringification.DataTypeXsdToStringArray().ToArray(),
                         comboBoxMinWidth: 190,
-                        stylePack: stylePack.With(buttonPreference: LayoutHints.ButtonPrefLowClear),
+                        stylePack: stylePack?.With(buttonPreference: LayoutHints.ButtonPrefLowClear), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: LayoutHints.ButtonPrefLowClear),
                         // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
@@ -1338,7 +1360,7 @@ namespace AasxPackageLogic
                         },
                         limitToOneRowForNoEdit: true,
                         auxButtons: new AnyUiButtonHeaderList(IconPool.MultiLineEdit, "Edit multiline", "Edit in multiline editor"),
-                        stylePack: stylePack.With(buttonPreference: AnyUiButtonPreference.Image),
+                        stylePack: stylePack?.With(buttonPreference: AnyUiButtonPreference.Image), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         // *D* buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
                         // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
@@ -1438,7 +1460,7 @@ namespace AasxPackageLogic
                                         highlightButton: AddKeyListKeys_Button.Existing,
                                         addExistingEntities: "All", 
                                         showRefSemId: false,
-                                        stylePack: stylePack.With(
+                                        stylePack: stylePack?.With( // CLAUDE
                                             buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                             buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                                             buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -2168,7 +2190,8 @@ namespace AasxPackageLogic
                 AddSmallButton(
                     header: new AnyUiButtonHeader(IconPool.ContextMenuDropDown, "Add SME", "Add SubmodelElement", 
                         imagePosition: AnyUiHorizontalAlignment.Right, preference: preference),
-                    stylePack: stylePack.ModifyButtonOverStyle((os) => os.Modify(preference: AnyUiButtonPreference.Both)),
+                    // CLAUDE: may be null
+                    stylePack: stylePack?.ModifyButtonOverStyle((os) => os.Modify(preference: AnyUiButtonPreference.Both)),
                     // *D* buttonOverStyle: (buttonOverStyle ?? LayoutHints.StyleButtonAction).Modify(preference: AnyUiButtonPreference.Both),
                     padding: new AnyUiThickness(5,0,5,0)),
                 superMenu, 
@@ -2245,7 +2268,9 @@ namespace AasxPackageLogic
             List<T> smeList,
             Action<List<T>> setOutput = null,
             AasxMenu superMenu = null,
-            Aas.IReference basedOnSemanticId = null) where T : class, ISubmodelElement
+            Aas.IReference basedOnSemanticId = null,
+            // CLAUDE
+            StylePack stylePack = null) where T : class, ISubmodelElement
         {
             // access
             if (stack == null)
@@ -2434,7 +2459,9 @@ namespace AasxPackageLogic
                     }
 
                     return new AnyUiLambdaActionNone();
-                });
+                },
+                // CLAUDE
+                stylePack: stylePack);
         }
 
         public static Tuple<Aas.ISubmodel, Aas.IReference> DispEditHelperCreateSubmodelFromSmtSamm(
