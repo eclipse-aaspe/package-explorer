@@ -115,3 +115,63 @@ User observations:
 1. Carry the scroll position over to the next element.
 2. Keep the controls of the last displayed pages, so that returning to them does not create them again.
 3. Create large boxes in smaller steps.
+
+### Prototype B, second step: carry over the scroll position, keep pages
+
+Steps 1 and 2 of the proposal above were confirmed and implemented; step 3 (large boxes in smaller steps) is still open.
+
+* **Scroll position:** carried over to the next element, also when it is displayed for the first time. This replaces the position per element. A short page shows its end, but the position chosen by the user is not lost. If the user scrolls on the next element, the new position applies.
+* **Keep pages:** the controls of the last displayed elements stay in memory as hidden pages. When returning, they are compared with the new AnyUI tree and only differences are updated, as for an edit. All pages are dropped when another package is loaded. Plugin panels are not kept.
+* **Options** in `src/AasxPackageLogic/Options.cs`, replacing the environment variable `AASPE_KEEP_CONTROLS`:
+
+| Option | Default | Effect |
+|---|---|---|
+| `MauiKeepControls` | `false` | keep unchanged controls, carry over the scroll position |
+| `MauiKeepPages` | `5` | number of previous elements kept in memory, 0 = off |
+
+* MAUI reads the options only from `MauiExplorer.options.json` in its app data folder; command line arguments are ignored.
+* All code by Claude is tagged with `// CLAUDE` (new files: `// CLAUDE: whole file`). This applies to future code as well.
+* Timings are appended to `render-timing-6.csv`, with new columns for the kind of display (new, same, returned), the number of kept pages and the memory.
+
+Automatic self-test in the app (Release, test code removed again), run with 5 and with 0 kept pages. All checks passed: scroll position carried over in all cases, edits on a returned page go to the right entry, also if the data was changed while the page was hidden.
+
+Measurements of the self-test with 5 kept pages, in ms:
+
+| Action | Visible | All rows created |
+|---|---|---|
+| "Nameplate" (1423 elements), new | 444-634 | 1788-2095 |
+| "Nameplate", returned (3 passes) | 219-403 | 105-279 |
+| `AssetInformation`, new / returned | 118 / 53 | 85 / 24 |
+| "ContactInformations", new / returned | 229-278 / 75 | 268-400 / 36 |
+
+("All rows created" can be shorter than "visible", because the frame is rendered afterwards.)
+
+* Memory of the app: 320-350 MB at the end of both runs, so no extra use by the kept pages was seen.
+* Debug and Release build with 0 errors and no new warnings. The final build without test code was not started by Claude.
+
+## 2027-01-01
+
+* The user committed the work of both days via Visual Studio (`8be5c01e`).
+* Left out: `backup/backup000.aasx`, probably an automatic backup of the app (option `BackupDir`).
+
+### Open points
+
+* User test of the second step (compare Submodels at the same scroll position, edit after switching back, watch for freezes).
+* The first display of a large element still takes about 2 s until all rows are created and can freeze briefly; also when returning after more than 5 other elements. Possible next step: create large boxes in smaller steps.
+* Before merging to `main`: set `RenderTiming.Enabled = false`.
+* Plugin panels, Android and iOS are not tested with `MauiKeepControls`.
+* Undo in MAUI and the possible error on the AAS page (see findings of 2026-12-31) are not changed.
+
+### Documentation
+
+* New file `KeepMauiRows.Claude.md`: idea of keeping MAUI rows, 5 possible problems with debugging and fixes, rules for new render records.
+* Found by reading the code while writing it, not tested and not changed:
+  * Resizing the window while a short page shows its end can be taken as a scroll of the user; the former position would be lost.
+  * Kept pages are dropped when the main package changes, but not when only the auxiliary package changes.
+
+### Both weak points fixed
+
+* **Resizing the window:** the position is now checked at each scroll event (`NotePosition` in `KeptRowsPresenter.cs`), not only when displaying. If the page is at its end and too short for the wanted position, the wanted position is kept. Side effect: scrolling to the very end of a short page does not change the wanted position, if this is further down.
+* **Auxiliary package:** kept pages are also dropped when the auxiliary package changes, and also if nothing is selected (`PrepareKeptRows` in `DispEditAasxEntityMaui.xaml.cs`).
+* Automatic self-test in the app (Release, 5 kept pages, test code removed again), all 11 checks passed: resizing larger and smaller on a short page (2000 -> 2000), real scrolling on a short and on a large page is taken over, page gets shorter at its end, pages dropped when setting and removing the auxiliary package. The auxiliary package was an empty one set by code, not loaded via the menu.
+* `KeepMauiRows.Claude.md` adapted.

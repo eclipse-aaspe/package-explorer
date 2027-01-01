@@ -53,7 +53,7 @@ public partial class DispEditAasxEntityMaui : ContentView
     // CLAUDE
     // only set, if enabled by the options
     protected KeptRowsPresenter? _keptRows = null;
-    protected object? _keptRowsEnvironment = null;
+    protected (object? main, object? aux) _keptRowsEnvironments = (null, null);
 
     public DispEditAasxEntityMaui()
 	{
@@ -430,6 +430,9 @@ public partial class DispEditAasxEntityMaui : ContentView
             _helper.highlightField = hightlightField;
             _helper.appEventsProvider = appEventProvider;
         }
+
+        // CLAUDE: also, if nothing is to be displayed
+        PrepareKeptRows();
 
         // primary access
         var renderHints = new DisplayRenderHints();
@@ -883,7 +886,6 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         // CLAUDE
         timing?.Mark(RenderTiming.Phase.Build);
-        PrepareKeptRows();
 
         // now render master stack
         // render Any UI to MAUI
@@ -974,10 +976,11 @@ public partial class DispEditAasxEntityMaui : ContentView
         }
 
         // do not hold the data of a closed package
-        var environment = _packages?.Main?.AasEnv;
-        if (!ReferenceEquals(environment, _keptRowsEnvironment))
+        (object? main, object? aux) environments = (_packages?.Main?.AasEnv, _packages?.Aux?.AasEnv);
+        if (!ReferenceEquals(environments.main, _keptRowsEnvironments.main)
+            || !ReferenceEquals(environments.aux, _keptRowsEnvironments.aux))
             _keptRows?.ClearKeptPages();
-        _keptRowsEnvironment = environment;
+        _keptRowsEnvironments = environments;
     }
 
     // CLAUDE

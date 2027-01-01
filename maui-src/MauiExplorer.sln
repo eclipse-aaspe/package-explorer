@@ -1,13 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.13.12514.329 stable
+VisualStudioVersion = 18.13.12514.329
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FunctionZero.Maui.Controls", "FunctionZero.Maui.Controls\FunctionZero.Maui.Controls.csproj", "{D591C1B2-6F98-6BBA-0A15-6EA5F10495F2}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Projektmappenelemente", "Projektmappenelemente", "{84D27F74-D2BA-6C25-2661-968F101900D9}"
 	ProjectSection(SolutionItems) = preProject
 		Claude.md = Claude.md
+		..\KeepMauiRows.Claude.md = ..\KeepMauiRows.Claude.md
+		..\Protocol.Claude.md = ..\Protocol.Claude.md
 		Reame.MAUI.md = Reame.MAUI.md
 	EndProjectSection
 EndProject

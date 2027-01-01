@@ -85,6 +85,9 @@ public class KeptRowsPresenter
     private double _wantedPosition = 0;
     private double _reachedPosition = 0;
 
+    // rows or pages are being exchanged, scroll events are not caused by the user
+    private bool _adjusting = false;
+
     /// <summary>
     /// Number of hidden pages.
     /// </summary>
@@ -103,6 +106,7 @@ public class KeptRowsPresenter
         _maxKeptPages = Math.Max(0, maxKeptPages);
         _scroll = scroll;
         _layout = layout;
+        _scroll.Scrolled += (s, e) => NotePosition();
     }
 
     /// <summary>
@@ -113,11 +117,24 @@ public class KeptRowsPresenter
         AnyUiStackPanel root, PageKey? key, Func<AnyUiUIElement, VisualElement?> create, RenderTiming? timing)
     {
         _generation++;
+        NotePosition();
+        _adjusting = true;
+        try
+        {
+            ShowPage(root, key, create, timing);
+        }
+        finally
+        {
+            _adjusting = false;
+        }
 
-        // scrolled by the user?
-        if (Math.Abs(ScrollPosition - _reachedPosition) > 0.5)
-            _wantedPosition = _reachedPosition = ScrollPosition;
+        // an edit may have made the page shorter
+        NotePosition();
+    }
 
+    private void ShowPage(
+        AnyUiStackPanel root, PageKey? key, Func<AnyUiUIElement, VisualElement?> create, RenderTiming? timing)
+    {
         timing?.Mark(RenderTiming.Phase.Create);
         var last = _page;
         var page = last?.CanReuse == true && key?.IsSame(last.Key) == true
@@ -404,6 +421,20 @@ public class KeptRowsPresenter
 
     private void FillKeepingPosition(Page page, Row row)
     {
+        NotePosition();
+        _adjusting = true;
+        try
+        {
+            FillAndCorrect(page, row);
+        }
+        finally
+        {
+            _adjusting = false;
+        }
+    }
+
+    private void FillAndCorrect(Page page, Row row)
+    {
         var position = ScrollPosition;
         var before = row.View.Height;
         var isAbove = row.View.Y + before <= position;
@@ -414,9 +445,8 @@ public class KeptRowsPresenter
         if (isAbove && Math.Abs(delta) > 0.5)
         {
             // only a correction, not a scroll of the user
-            var byUser = position - _reachedPosition;
             ScrollTo(position + delta);
-            _reachedPosition = ScrollPosition - byUser;
+            _reachedPosition = ScrollPosition;
         }
     }
 
@@ -454,11 +484,29 @@ public class KeptRowsPresenter
         => key != null && _heights.TryGetValue(key.Content, out var kinds)
             && kinds.TryGetValue(key.Kind, out var heights) ? heights : null;
 
+    /// <summary>
+    /// Takes over the position, if scrolled by the user. If the page only is at its end, because it
+    /// is too short for the wanted position (e.g. after resizing the window), this is kept.
+    /// </summary>
+    private void NotePosition()
+    {
+        var position = ScrollPosition;
+        if (_adjusting || Math.Abs(position - _reachedPosition) <= 0.5)
+            return;
+
+        _reachedPosition = position;
+        var isAtEnd = position >= EndPosition - 0.5;
+        if (!isAtEnd || _wantedPosition < position)
+            _wantedPosition = position;
+    }
+
 #if WINDOWS
     private Microsoft.UI.Xaml.Controls.ScrollViewer? Native
         => _scroll.Handler?.PlatformView as Microsoft.UI.Xaml.Controls.ScrollViewer;
 
     private double ScrollPosition => Native?.VerticalOffset ?? _scroll.ScrollY;
+
+    private double EndPosition => Native?.ScrollableHeight ?? 0;
 
     private void UpdateLayout() => Native?.UpdateLayout();
 
@@ -471,6 +519,8 @@ public class KeptRowsPresenter
     }
 #else
     private double ScrollPosition => _scroll.ScrollY;
+
+    private double EndPosition => Math.Max(0, _scroll.ContentSize.Height - _scroll.Height);
 
     private void UpdateLayout() { }
 
