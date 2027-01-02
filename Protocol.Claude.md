@@ -257,3 +257,132 @@ Findings, not changed:
 
 * `SelectFromRepositoryFlyoutPage.xaml.cs` (lines 86, 96, 178) closes on Ctrl+Enter, Escape and click on an item without reporting a result. By reading the code, the caller then waits forever. Not tested.
 * `Window_Destroying` (`App.xaml.cs`) runs the closing code a second time, and the main timer is never stopped. No exception by them in the test.
+
+### Conventional scrollbars (MAUI on Windows)
+
+* `maui-src/MauiExplorer/Platforms/Windows/App.xaml`: own template for `ScrollBar`. Always visible at full width (16 units) if there is something to scroll, with track, thumb and arrow buttons. Own colours for light and dark theme. The former style (half-transparent black, green) is commented out.
+* `ScrollViewerScrollBarMargin` is set to 0. WinUI has 1, which left a gap between bar and border.
+* No change for tree and content panel: the content panel keeps 16 units free, the rows of the tree are cut at the right anyway.
+* Applies to all scrollbars of the app on Windows, also in dialogs.
+* Test (Release, Windows, light theme, Nameplate selected), tree and content panel: bar visible without the mouse; arrows, click on track, mouse wheel and dragging the thumb work.
+* MAUI Debug and Release: 0 errors, no new warnings.
+* Not tested: dialogs (a bar could cover up to 16 units at the right), horizontal bars, dark theme, touch.
+* Width and colours: see `AasxScrollBar..` at the top of `App.xaml`.
+* Android and iPad: not changed. Android can show a permanent native bar; for iPad an own control would be needed.
+
+Addition to "Shortcuts with Shift (MAUI)": likely cause found by reading the code. `GenerateMainMenu` (`MainPage.xaml.cs`) creates the menu bar, and with it the shortcuts, only for `ScreenIdiom` = Desktop. The options file used in the test has `"ScreenIdiom": "Phone"`. So the key test could not work. Shortcuts in Desktop mode are not tested yet.
+
+### New look of the content panel: design and mock-up (no app code changed)
+
+* Goal: lighter look, focus on the edit fields, no loss of information density.
+* Agreed design:
+  * Two tinted bands, separated by a 6px white stripe: element (pale blue), ConceptDescription (light brown).
+  * Small white cards on the bands, without border line, never nested. Long lists: one card per entry.
+  * Light blue fields with the label inside. Height to be tested with 38 units (today 36), not above 40. Blue border only for the active field.
+  * Missing attributes share one row of buttons. No card for a single button: unused groups share one card.
+  * Dark grey headlines. Hint texts stay in the concept, later only with the "hints" option.
+  * All colours by purpose in `Colors.xaml`, so that companies can use their own scheme. Red only for errors.
+* Mock-up: `MauiStyleMockup.Claude.html` in the repository root, opens locally in a browser. Switches for width, field height, hints, brown shade and colour scheme. "Today" is the real picture `edit-float-Property` of the render test, without the stray "ValueId:" bar at the end.
+* Page heights in units, PC width, field height 38:
+
+| Hints | Today | New |
+|---|---|---|
+| on | 2695 | 1534 (-43 %) |
+| off | 2359 (recommendations cut out of the picture) | 1121 (-52 %) |
+
+* Field height 36 or 40 changes the page height by only 20 units.
+* Checked in Edge for all widths, field heights and hint settings: labels and values fit into the fields. At phone width, long URLs are cut, as in any text field.
+* Not checked: MAUI itself. Real heights, Android and speed need the prototype.
+
+#### Mock-up, round 2 (2027-01-02)
+
+Decided by the user:
+
+* ConceptDescription: sand (`#F3ECE5`). Labels inside the field, to be checked on Android after the first prototype in the app.
+* Hint of a headline: right of it on PC, below it on mobile. Becomes a variable in `StylePack`.
+* Recommendations: "i" in a circle, text in a second column. Errors (red): own symbol in a circle.
+* Short button texts ("+ displayName"). Several buttons in one row only, if the source code does not get more complicated.
+* Key of a reference (e.g. "semanticId") optionally as label of the first combobox: function argument.
+* Boxes:
+  * Property (SME): Referable, Semantics, Value, Qualifiers (SME), Extensions (SME), button "data specification IDs" on the band. Later for Submodel: Identifiable, Administrative information.
+  * ConceptDescription: Referable, Identifiable, Administrative information, button "isCaseOf" on the band, Embedded data specifications, one card per data specification with its content (IEC 61360).
+  * Buttons on the band have a 4px white border. Qualifiers and Extensions have a 3-dot menu at the right.
+
+Added by Claude, to be confirmed: cards "SAMM Extensions" and "Extensions (CD)" at the end, as they exist today; one card per Qualifier.
+
+New switches in the mock-up: data (as in the picture / more filled in), key of references, add buttons, error symbol. The switch for the brown shade is removed.
+
+Page heights, PC width, field height 38, same data as in the picture:
+
+| Hints | Today | New |
+|---|---|---|
+| on | 2695 | 1838 (-32 %) |
+| off | 2359 | 1498 (-36 %) |
+
+* Higher than round 1, because there are more cards.
+* Key in the first combobox instead of an own line: saves 38 units, with more data 95.
+* Buttons in one row instead of one per line: saves 72 units, with more data 326 (mostly the unused attributes of IEC 61360).
+* All 64 combinations of data, key, buttons, width, hints and field height 38/40 checked in Edge: nothing cut except long URLs on the phone.
+
+Buttons in one row, idea for the app (from reading the code, not tried): `SafeguardAccess` already puts each button into its own wrap panel. If the previous element of the stack is such a panel, it can add the button there instead; recommendations in between move above the panel. The calls and the editing code after them stay as they are. To be switched by `StylePack`, so that WPF and Blazor keep their layout.
+
+Finding, not changed: `DispEditHelperModules.cs:1872`, menu "Delete supplementalSemanticId" sets `semElem.SemanticId = null`, i.e. it deletes the main semanticId instead of the supplemental one. Found by reading, not tested.
+
+#### Mock-up, round 3 (2027-01-02)
+
+Decided by the user, now fixed in the mock-up (switches for these removed; width, hints, data and colours remain):
+
+* Field height 38. Key of references on an own line. Error symbol: lightning.
+* "+" buttons in one row, but a recommendation splits the row: recommendation, next row its "+" button.
+* 9 units of white space before each "suppl.Sem.ID[..]" and before "valueId".
+* "+ suppl. semanticId" stands before the references "suppl.Sem.ID[0]" ..
+
+Page heights, PC width: hints on 1961 (today 2695, -27 %), hints off 1536 (today 2359, -35 %).
+
+Checked in Edge for all 8 combinations of data, width and hints: the spaces are 9 units, each recommendation is followed by its button in an own row, nothing cut except long URLs on the phone.
+
+Effect on the idea for `SafeguardAccess`: simpler than in round 2. A button is added to the previous panel only if that is directly before it. A recommendation in between starts a new row by itself, so nothing has to be moved.
+
+#### Mock-up, round 4 (2027-01-02)
+
+* Decided by the user: only one level of cards. Each Qualifier, SAMM extension and extension has its own card.
+* Shown one after the other in the mock-up, to be decided:
+  * 1a/2a: heading card (headline and button), then one card per entry.
+  * 1b/2b: no heading card, the button stands on the outer region with a white recess, then one card per entry.
+* New switch "Groups of entries": both, only a, only b. "Extensions (SME)" follows the switch for a or b. Example entries have nonsense content.
+* Page heights, PC width, same data as in the picture: hints on a 1973, b 1802 (today 2695); hints off a 1556, b 1374 (today 2359).
+* Checked in Edge for all 24 combinations of data, groups, width and hints: nothing cut except long URLs on the phone.
+
+### Fix: "Delete supplementalSemanticId" deleted the main semanticId
+
+* `src/AasxPackageLogic/DispEditHelperModules.cs`, `DisplayOrEditEntitySemanticId`: the menu now removes the chosen supplemental semanticId. If it was the last one, the list is set to null. Affects WPF, Blazor and MAUI.
+* Test with a small program outside the repository, which calls the menu function: before, the main semanticId was null and the list unchanged; after, the main one stays and the right entry is removed (3 entries: middle and last; 1 entry), with and without floating labels.
+* The other delete menus for single references were compared by reading: they delete the right element.
+* MAUI Release and WPF Debug: 0 errors, no new warnings. Blazor: only the 3 errors known from before (`BlazorSession.cs:523`, `Startup.cs:44`). MAUI Debug not built.
+* Not tested in the running app.
+
+#### Mock-up, round 5 (2027-01-02)
+
+* Decided by the user: the 3-dot menu of Qualifiers and Extensions is shown only if there are entries. "Content for IEC 61360" is bold, as second headline of its card.
+* Claude did the same for the 3-dot menu of "Administrative information".
+* New variant c, to be decided: headline with LINK and hint on the outer region, below it the button with white recess, then one card per entry. Also for data specification IDs, isCaseOf and Embedded data specifications.
+* Switch "Groups of entries": all (a, b, c one after the other), only a, only b, only c.
+* "Data specification IDs" and "isCaseOf" have no headline hint today; the texts in the mock-up are proposals by Claude.
+* Page heights, PC width, same data as in the picture:
+
+| Hints | Today | a | b | c |
+|---|---|---|---|---|
+| on | 2695 | 1967 | 1806 | 2004 |
+| off | 2359 | 1550 | 1378 | 1571 |
+
+* Checked in Edge for all 32 combinations of data, groups, width and hints: nothing cut except long URLs on the phone.
+
+#### Mock-up, round 6 (2027-01-02)
+
+* The user leans to variant a (heading cards, then one card per entry). No 3-dot buttons on the outer region. Variants b and c are removed from the mock-up.
+* Two entries per list for Qualifiers and Extensions. The reference below "Embedded data specifications" is treated as a list entry, too.
+* New switch "List entries", to be decided: 6px indent (wish of the user), coloured edge, joined block, tinted heading card, nothing.
+* All but the indent keep the left alignment. Height is the same for all; "joined block" saves 4 units per entry.
+* Page heights, PC width, same data as in the picture: hints on 1961 (today 2695), hints off 1544 (today 2359).
+* Checked in Edge for all 40 combinations of data, list entries, width and hints: indent is exactly 6 units, nothing cut except long URLs on the phone.
+* For the app: "joined block" needs different radii per corner, AnyUI has only one radius per border today. "Coloured edge" needs one more element per card.

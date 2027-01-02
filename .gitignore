@@ -39,3 +39,4 @@ backup/*.aasx
 # Claude Code, personal files
 CLAUDE.local.md
 .claude/settings.local.json
+/MauiStyleMockup.Claude.html

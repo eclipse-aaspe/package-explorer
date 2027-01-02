@@ -9,10 +9,212 @@
     <!-- see: https://github.com/dotnet/maui/issues/18101 -->
     <maui:MauiWinUIApplication.Resources>
         <ResourceDictionary>
+            <!-- CLAUDE: replaced by the conventional scroll bars below
             <Style TargetType="ScrollBar">
                 <Setter Property="Background" Value="#60000000" />
                 <Setter Property="Foreground" Value="Green" />
             </Style>
+            -->
+
+            <!-- CLAUDE: begin of conventional scroll bars: always visible, full width, with arrows.
+                 The template has no visual states for hiding/ shrinking the bar. The names of
+                 the parts (e.g. VerticalThumb) are required by WinUI. -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AasxScrollBarTrack" Color="#F0F0F0" />
+                    <SolidColorBrush x:Key="AasxScrollBarThumb" Color="#C1C1C1" />
+                    <SolidColorBrush x:Key="AasxScrollBarThumbHover" Color="#A8A8A8" />
+                    <SolidColorBrush x:Key="AasxScrollBarThumbPressed" Color="#787878" />
+                    <SolidColorBrush x:Key="AasxScrollBarButtonHover" Color="#DADADA" />
+                    <SolidColorBrush x:Key="AasxScrollBarArrow" Color="#505050" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="AasxScrollBarTrack" Color="#2B2B2B" />
+                    <SolidColorBrush x:Key="AasxScrollBarThumb" Color="#5F5F5F" />
+                    <SolidColorBrush x:Key="AasxScrollBarThumbHover" Color="#7A7A7A" />
+                    <SolidColorBrush x:Key="AasxScrollBarThumbPressed" Color="#A0A0A0" />
+                    <SolidColorBrush x:Key="AasxScrollBarButtonHover" Color="#3D3D3D" />
+                    <SolidColorBrush x:Key="AasxScrollBarArrow" Color="#C8C8C8" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <x:Double x:Key="AasxScrollBarSize">16</x:Double>
+            <!-- no gap between bar and border, is 1 in WinUI -->
+            <Thickness x:Key="ScrollViewerScrollBarMargin">0</Thickness>
+
+            <ControlTemplate x:Key="AasxScrollBarTrackPart" TargetType="RepeatButton">
+                <Grid Background="Transparent" />
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="AasxScrollBarThumbVertical" TargetType="Thumb">
+                <Grid Background="Transparent">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="ThumbVisual.Fill" Value="{ThemeResource AasxScrollBarThumbHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="ThumbVisual.Fill" Value="{ThemeResource AasxScrollBarThumbPressed}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Rectangle x:Name="ThumbVisual" Margin="2,0,2,0" Fill="{ThemeResource AasxScrollBarThumb}" />
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="AasxScrollBarThumbHorizontal" TargetType="Thumb">
+                <Grid Background="Transparent">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="ThumbVisual.Fill" Value="{ThemeResource AasxScrollBarThumbHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="ThumbVisual.Fill" Value="{ThemeResource AasxScrollBarThumbPressed}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Rectangle x:Name="ThumbVisual" Margin="0,2,0,2" Fill="{ThemeResource AasxScrollBarThumb}" />
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="AasxScrollBarArrowUp" TargetType="RepeatButton">
+                <Grid x:Name="Root" Background="Transparent">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarButtonHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarThumbHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Polygon Points="0,4 4,0 8,4" Fill="{ThemeResource AasxScrollBarArrow}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="AasxScrollBarArrowDown" TargetType="RepeatButton">
+                <Grid x:Name="Root" Background="Transparent">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarButtonHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarThumbHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Polygon Points="0,0 8,0 4,4" Fill="{ThemeResource AasxScrollBarArrow}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="AasxScrollBarArrowLeft" TargetType="RepeatButton">
+                <Grid x:Name="Root" Background="Transparent">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarButtonHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarThumbHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Polygon Points="4,0 4,8 0,4" Fill="{ThemeResource AasxScrollBarArrow}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </ControlTemplate>
+
+            <ControlTemplate x:Key="AasxScrollBarArrowRight" TargetType="RepeatButton">
+                <Grid x:Name="Root" Background="Transparent">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal" />
+                            <VisualState x:Name="PointerOver">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarButtonHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Pressed">
+                                <VisualState.Setters>
+                                    <Setter Target="Root.Background" Value="{ThemeResource AasxScrollBarThumbHover}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <Polygon Points="0,0 4,4 0,8" Fill="{ThemeResource AasxScrollBarArrow}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </ControlTemplate>
+
+            <Style TargetType="ScrollBar">
+                <Setter Property="MinWidth" Value="{StaticResource AasxScrollBarSize}" />
+                <Setter Property="MinHeight" Value="{StaticResource AasxScrollBarSize}" />
+                <Setter Property="Background" Value="{ThemeResource AasxScrollBarTrack}" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Grid x:Name="Root">
+                                <Grid x:Name="HorizontalRoot" Height="{StaticResource AasxScrollBarSize}" Background="{TemplateBinding Background}" Visibility="Collapsed">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <RepeatButton x:Name="HorizontalSmallDecrease" Grid.Column="0" Template="{StaticResource AasxScrollBarArrowLeft}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" Width="{StaticResource AasxScrollBarSize}" />
+                                    <RepeatButton x:Name="HorizontalLargeDecrease" Grid.Column="1" Template="{StaticResource AasxScrollBarTrackPart}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" Width="0" />
+                                    <Thumb x:Name="HorizontalThumb" Grid.Column="2" Template="{StaticResource AasxScrollBarThumbHorizontal}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" MinWidth="24" AutomationProperties.AccessibilityView="Raw" />
+                                    <RepeatButton x:Name="HorizontalLargeIncrease" Grid.Column="3" Template="{StaticResource AasxScrollBarTrackPart}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" />
+                                    <RepeatButton x:Name="HorizontalSmallIncrease" Grid.Column="4" Template="{StaticResource AasxScrollBarArrowRight}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" Width="{StaticResource AasxScrollBarSize}" />
+                                </Grid>
+                                <Grid x:Name="VerticalRoot" Width="{StaticResource AasxScrollBarSize}" Background="{TemplateBinding Background}">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <RepeatButton x:Name="VerticalSmallDecrease" Grid.Row="0" Template="{StaticResource AasxScrollBarArrowUp}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" Height="{StaticResource AasxScrollBarSize}" />
+                                    <RepeatButton x:Name="VerticalLargeDecrease" Grid.Row="1" Template="{StaticResource AasxScrollBarTrackPart}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" Height="0" />
+                                    <Thumb x:Name="VerticalThumb" Grid.Row="2" Template="{StaticResource AasxScrollBarThumbVertical}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" MinHeight="24" AutomationProperties.AccessibilityView="Raw" />
+                                    <RepeatButton x:Name="VerticalLargeIncrease" Grid.Row="3" Template="{StaticResource AasxScrollBarTrackPart}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" />
+                                    <RepeatButton x:Name="VerticalSmallIncrease" Grid.Row="4" Template="{StaticResource AasxScrollBarArrowDown}" IsTabStop="False" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Interval="50" AllowFocusOnInteraction="False" Height="{StaticResource AasxScrollBarSize}" />
+                                </Grid>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- CLAUDE: end of conventional scroll bars -->
         </ResourceDictionary>
     </maui:MauiWinUIApplication.Resources>
 

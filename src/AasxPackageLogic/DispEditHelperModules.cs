@@ -1869,7 +1869,11 @@ namespace AasxPackageLogic
                             {
                                 if (i == 0)
                                 {
-                                    semElem.SemanticId = null;
+                                    // CLAUDE: was semElem.SemanticId = null, which deleted the main semanticId
+                                    if (localI < semElem.SupplementalSemanticIds?.Count)
+                                        semElem.SupplementalSemanticIds.RemoveAt(localI);
+                                    if (semElem.SupplementalSemanticIds?.Count < 1)
+                                        semElem.SupplementalSemanticIds = null;
                                     this.AddDiaryEntry(relatedReferable, new DiaryEntryStructChange());
                                     return new AnyUiLambdaActionRedrawEntity();
                                 }
