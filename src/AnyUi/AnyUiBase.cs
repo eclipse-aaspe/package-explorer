@@ -1097,6 +1097,24 @@ namespace AnyUi
     // Style pack .. packed style infos
     //
 
+    // CLAUDE
+    /// <summary>
+    /// Where to place the hint text of a headline.
+    /// </summary>
+    public enum HeadlineHintPlacement { Below, Right }
+
+    // CLAUDE
+    /// <summary>
+    /// Colors of an outer region and the cards in it, e.g. for all elements of a ConceptDescription.
+    /// </summary>
+    public class RegionColors
+    {
+        public AnyUiBrush OuterRegion = null;
+        public AnyUiBrush OuterHeadline = null;
+        public AnyUiBrush TintedCard = null;
+        public AnyUiBrush ContentCard = null;
+    }
+
     /// <summary>
     /// This (abstract) class is the base class of a combination of style
     /// infos given to a certain UI function.
@@ -1186,6 +1204,42 @@ namespace AnyUi
         /// </summary>
         public AnyUiSelectableTextBlock KeyStyleAbove = null;
 
+        // CLAUDE
+        /// <summary>
+        /// Background of the outer region, on which the cards are placed.
+        /// </summary>
+        public AnyUiBrush OuterRegion = null;
+
+        // CLAUDE
+        /// <summary>
+        /// Text color of the headline of the outer region.
+        /// </summary>
+        public AnyUiBrush OuterHeadline = null;
+
+        // CLAUDE
+        /// <summary>
+        /// Background of a card, which is the heading of a list or only gives information.
+        /// </summary>
+        public AnyUiBrush TintedCard = null;
+
+        // CLAUDE
+        /// <summary>
+        /// Background of a card, which holds edit fields.
+        /// </summary>
+        public AnyUiBrush ContentCard = null;
+
+        // CLAUDE
+        /// <summary>
+        /// Hint texts are right of the headline, if there is enough space (PC), or below (mobile).
+        /// </summary>
+        public HeadlineHintPlacement HintPlacement = HeadlineHintPlacement.Below;
+
+        // CLAUDE
+        /// <summary>
+        /// Successive buttons of <c>SafeguardAccess()</c> share one row.
+        /// </summary>
+        public bool ButtonsInRow = false;
+
         //
         // Fluent accessors
         //
@@ -1199,7 +1253,9 @@ namespace AnyUi
             AnyUiButtonPreference? buttonPreferenceHi = null,
             AnyUiTextBox textBoxStyle = null,
             AnyUiComboBox comboBoxStyle = null,
-            KeyLabelHandling? keyLabelHandling = null)
+            KeyLabelHandling? keyLabelHandling = null,
+            // CLAUDE
+            RegionColors colors = null)
         {
             var res = this.MemberwiseClone() as StylePack;
             if (buttonOverStyle != null)
@@ -1226,6 +1282,15 @@ namespace AnyUi
 
             if (keyLabelHandling.HasValue)
                 res.KeyHandling = keyLabelHandling.Value;
+
+            // CLAUDE
+            if (colors != null)
+            {
+                res.OuterRegion = colors.OuterRegion;
+                res.OuterHeadline = colors.OuterHeadline;
+                res.TintedCard = colors.TintedCard;
+                res.ContentCard = colors.ContentCard;
+            }
 
             return res;
         }
@@ -1688,6 +1753,12 @@ namespace AnyUi
         public AnyUiBrush Foreground = null;
         public AnyUiBrush BorderColor = null;
         public double? BorderWidth = null;
+
+        // CLAUDE
+        /// <summary>
+        /// Color of the border, while the control has the input focus. <c>null</c>: no change of color.
+        /// </summary>
+        public AnyUiBrush BorderColorActive = null;
         
         /// <summary>
         /// Enables a dedicated Border element, gives radius
@@ -1725,6 +1796,9 @@ namespace AnyUi
                     Foreground = s.Foreground;
                 if (s.BorderColor != null)
                     BorderColor = s.BorderColor;
+                // CLAUDE
+                if (s.BorderColorActive != null)
+                    BorderColorActive = s.BorderColorActive;
                 if (s.BorderWidth.HasValue)
                     BorderWidth = s.BorderWidth.Value;
                 if (s.BorderRadius.HasValue)
@@ -2013,6 +2087,14 @@ namespace AnyUi
     public class AnyUiStackPanel : AnyUiPanel
     {
         public AnyUiOrientation? Orientation;
+
+        // CLAUDE
+        /// <summary>
+        /// Hint for the rendering: The children are independent rows of the page, which can be created
+        /// one by one. This avoids a single large control. <c>Background</c> and the horizontal
+        /// <c>Padding</c> are to be applied to each child, <c>Margin</c> to the panel as a whole.
+        /// </summary>
+        public bool ChildrenAreRows = false;
     }
 
     public class AnyUiWrapPanel : AnyUiPanel
@@ -2139,6 +2221,11 @@ namespace AnyUi
         /// </summary>
         public double FontSizeRel = 0.8;
 
+        // CLAUDE
+        /// <summary>
+        /// The label is within the field, above the value. Else, it is placed on the upper border.
+        /// </summary>
+        public bool Inside = false;
 
         public AnyUiPlateLabelData Modify(string? text)
         {

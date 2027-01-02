@@ -836,8 +836,15 @@ namespace MauiTestTree
                    }
                 }),
 
-                new RenderRec(typeof(AnyUiHintBubble), (wts, cntl) => typeof(Label), null, (a, b, mode, rd) =>
+                // CLAUDE: with a symbol, a grid with two columns
+                new RenderRec(typeof(AnyUiHintBubble),
+                (wts, cntl) => (cntl is AnyUiHintBubble { IconSource: not null }) ? typeof(Grid) : typeof(Label),
+                null, (a, b, mode, rd) =>
                 {
+                   // CLAUDE
+                   if (a is AnyUiHintBubble withSymbol && b is Grid grid)
+                       RenderRecInit_AnyUiHintBubble_MauiGrid(withSymbol, grid, mode, rd);
+
                    // TODO IMPORTANT: For now, only LABEL, change!!
                    if (a is AnyUiHintBubble cntl && b is Label maui)
                    {
@@ -1627,23 +1634,24 @@ namespace MauiTestTree
         protected void SetPointerOverEffect(
             View maui,
             Setter normal,
-            Setter pointerOver)
+            Setter pointerOver,
+            // CLAUDE: look, while the input control has the focus
+            Setter? active = null,
+            VisualElement? input = null)
         {
             var pointer = new PointerGestureRecognizer();
 
-            pointer.PointerEnteredCommand = new Command(() =>
-                VisualStateManager.GoToState(maui, "PointerOver"));
+            // CLAUDE: an active control does not change with the pointer
+            var isActive = false;
+            void goTo(string state) => VisualStateManager.GoToState(maui, isActive ? "Active" : state);
 
-            pointer.PointerExitedCommand = new Command(() =>
-                VisualStateManager.GoToState(maui, "Normal"));
+            pointer.PointerEnteredCommand = new Command(() => goTo("PointerOver"));
 
-            pointer.PointerPressedCommand = new Command(() => {
-                VisualStateManager.GoToState(maui, "Pressed");
-            });
+            pointer.PointerExitedCommand = new Command(() => goTo("Normal"));
 
-            pointer.PointerReleasedCommand = new Command(() => {
-                VisualStateManager.GoToState(maui, "Normal");
-            });
+            pointer.PointerPressedCommand = new Command(() => goTo("Pressed"));
+
+            pointer.PointerReleasedCommand = new Command(() => goTo("Normal"));
 
             maui.GestureRecognizers.Add(pointer);
 
@@ -1674,7 +1682,95 @@ namespace MauiTestTree
                         }
                     }
                 });
+
+            // CLAUDE
+            if (active != null && input != null)
+            {
+                VisualStateManager.GetVisualStateGroups(maui)[0].States.Add(
+                    new VisualState { Name = "Active", Setters = { active } });
+                input.Focused += (s, e) => { isActive = true; goTo("Active"); };
+                input.Unfocused += (s, e) => { isActive = false; goTo("Normal"); };
+            }
         }
+
+        // CLAUDE
+        /// <summary>
+        /// Symbol and text in two columns, so that further lines start below the text.
+        /// </summary>
+        protected void RenderRecInit_AnyUiHintBubble_MauiGrid(
+            AnyUiHintBubble cntl, Grid maui, AnyUiRenderMode mode, RenderDefaults? rd)
+        {
+            if (mode == AnyUiRenderMode.All)
+            {
+                if (cntl.Background != null)
+                    maui.Background = GetMauiBrush(cntl.Background);
+                maui.ColumnSpacing = 6;
+                maui.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+                maui.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+
+                var symbol = new Label()
+                {
+                    Text = cntl.IconSource?.IconGlyph,
+                    FontSize = cntl.IconSource?.FontSize ?? 16,
+                    VerticalOptions = LayoutOptions.Start
+                };
+                if (cntl.IconSource != null
+                    && LambdaResolveImageSourceFont?.Invoke(this, cntl.IconSource) is { } font)
+                    symbol.FontFamily = font.FontAlias;
+
+                var text = new Label()
+                {
+                    LineBreakMode = LineBreakMode.WordWrap,
+                    VerticalOptions = LayoutOptions.Center,
+                    FontSize = GetFontSizeFromRelative(rd, cntl.FontSize)
+                };
+
+                var color = cntl.Foreground ?? rd?.ForegroundSelfStand;
+                if (color != null)
+                    symbol.TextColor = text.TextColor = GetMauiColor(color.Color);
+
+                maui.Add(symbol, 0);
+                maui.Add(text, 1);
+            }
+
+            if ((mode == AnyUiRenderMode.All || mode == AnyUiRenderMode.StatusToUi)
+                && maui.Children.Count > 1 && maui.Children[1] is Label label)
+                label.Text = cntl.Text;
+        }
+
+        // CLAUDE
+        // Inner space of a field with label inside: the value is below the label
+        private static readonly Thickness _insideLabelPadding = new(10, 14, 10, 2);
+
+        // CLAUDE
+        /// <summary>
+        /// Prepares label and input control (Entry, Picker), if the label is to be within the field.
+        /// The input control uses the whole field, so that each click activates it.
+        /// </summary>
+        private static void SetLabelInside(Border border, View input, Label plateLabel)
+        {
+            border.Padding = new Thickness(0);
+            plateLabel.InputTransparent = true;
+            plateLabel.LineBreakMode = LineBreakMode.TailTruncation;
+#if WINDOWS
+            input.VerticalOptions = LayoutOptions.Fill;
+            input.HandlerChanged += (s, e) =>
+            {
+                // the border is drawn by the surrounding control
+                if (input.Handler?.PlatformView is not Microsoft.UI.Xaml.Controls.Control native)
+                    return;
+                var p = _insideLabelPadding;
+                native.MinHeight = 0;
+                native.Padding = new Microsoft.UI.Xaml.Thickness(p.Left, p.Top, p.Right, p.Bottom);
+                native.BorderThickness = new Microsoft.UI.Xaml.Thickness(0);
+                if (native is Microsoft.UI.Xaml.Controls.TextBox)
+                    native.Resources["TextControlBorderThemeThicknessFocused"] = new Microsoft.UI.Xaml.Thickness(0);
+            };
+#else
+            input.Margin = _insideLabelPadding;
+#endif
+        }
+
 
         #endregion
 
@@ -1769,6 +1865,10 @@ namespace MauiTestTree
                         plateLabel.TextColor = GetMauiColor(cntl.PlateLabel.Foreground?.Color);
                     if (cntl.PlateLabel.Background != null)
                         plateLabel.BackgroundColor = GetMauiColor(cntl.PlateLabel.Background?.Color);
+
+                    // CLAUDE
+                    if (cntl.PlateLabel.Inside)
+                        SetLabelInside(border, entry, plateLabel);
                 }
 
                 // callbacks
@@ -1801,7 +1901,14 @@ namespace MauiTestTree
                     {
                         Property = Border.StrokeProperty,
                         Value = GetMauiColor(AnyUiColor.Overlay(normalStrokeColor, new AnyUiColor(0x40000000)))
-                    });
+                    },
+                    // CLAUDE
+                    active: (cntl.BorderColorActive == null) ? null : new Setter
+                    {
+                        Property = Border.StrokeProperty,
+                        Value = GetMauiColor(cntl.BorderColorActive.Color)
+                    },
+                    input: entry);
             }
 
             if (mode == AnyUiRenderMode.All || mode == AnyUiRenderMode.StatusToUi)
@@ -2164,6 +2271,10 @@ namespace MauiTestTree
                         plateLabel.TextColor = GetMauiColor(cntl.PlateLabel.Foreground?.Color);
                     if (cntl.PlateLabel.Background != null)
                         plateLabel.BackgroundColor = GetMauiColor(cntl.PlateLabel.Background?.Color);
+
+                    // CLAUDE
+                    if (cntl.PlateLabel.Inside)
+                        SetLabelInside(border, picker, plateLabel);
                 }
 
                 // callbacks
@@ -2216,7 +2327,14 @@ namespace MauiTestTree
                     {
                         Property = Border.StrokeProperty,
                         Value = GetMauiColor(AnyUiColor.Overlay(normalStrokeColor, new AnyUiColor(0x40000000)))
-                    });
+                    },
+                    // CLAUDE
+                    active: (cntl.BorderColorActive == null) ? null : new Setter
+                    {
+                        Property = Border.StrokeProperty,
+                        Value = GetMauiColor(cntl.BorderColorActive.Color)
+                    },
+                    input: picker);
 
             }
 

@@ -65,5 +65,9 @@ namespace AasxPackageLogic
 
         public static AnyUiImageSourceFont ContextMenuDropDown = new("uc", "\u25bd", AnyUiIconColor.Normal);
 
+        // CLAUDE: symbols in front of hint texts, for recommendations and errors
+        public static AnyUiImageSourceFont HintNotice = new("uc", "\u24d8", AnyUiIconColor.Normal);
+        public static AnyUiImageSourceFont HintHigh = new("uc", "\u26a1", AnyUiIconColor.Normal);
+
     }
 }

@@ -42,7 +42,18 @@ public partial class DispEditAasxEntityMaui : ContentView
     public class ViewWrapper
     {
         public VisualElement? Content { get; set; }
+
+        // CLAUDE
+        public Thickness Margin { get; set; } = new();
+        public Thickness Padding { get; set; } = PanelRow.DefaultPadding;
+        public Color? BackgroundColor { get; set; } = null;
     }
+
+    // CLAUDE
+    /// <summary>
+    /// Hint texts are to be placed below the headlines, as the screen is small.
+    /// </summary>
+    public bool HintsBelowHeadlines { get; set; } = false;
 
     public class DispMauiRows : ObservableCollection<ViewWrapper>
     {
@@ -453,6 +464,15 @@ public partial class DispEditAasxEntityMaui : ContentView
         _helper!.levelColors.HintSeverityHigh.Fg = AnyUiDisplayContextMaui.GetAnyUiBrush(XamlHelpers.GetDynamicRessource("ErrorDark", Colors.Red));
         _helper!.levelColors.HintSeverityHigh.Bg = AnyUiBrushes.Transparent;
 
+        // CLAUDE
+        // new look only with floating labels. Other values as before.
+        _renderDefaults.ControlSizeBordered = floatingLabelsMode ? 38 : 36;
+        _helper.LayoutHints.HintsWithSymbol = floatingLabelsMode;
+        IconPool.HintNotice
+                .Modify("mat-out", UraniumUI.Icons.MaterialSymbols.MaterialOutlined.Info);
+        IconPool.HintHigh
+                .Modify("mat-out", UraniumUI.Icons.MaterialSymbols.MaterialOutlined.Offline_bolt);
+
         // layout for MAUI
         _helper.LayoutHints.PlacementAdd = UILayoutHints.PosOfControl.Bottom;
         _helper.LayoutHints.ExplicitMultiLineEdit = false;
@@ -532,15 +552,21 @@ public partial class DispEditAasxEntityMaui : ContentView
             // enable outer Border
             BorderRadius = 8,
             BorderPadding = new AnyUiThickness(0,-4,0,0),
-            BorderColor = AnyUiBrushes.LightGray,
+            // CLAUDE
+            BorderColor = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                XamlHelpers.GetDynamicRessource("EditFieldBorder", Colors.LightGray)),
+            BorderColorActive = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                XamlHelpers.GetDynamicRessource("EditFieldBorderActive", Colors.Blue)),
             BorderWidth = 1.0,
-            Background = new AnyUiBrush(0xffF2F5FF),
+            Background = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                XamlHelpers.GetDynamicRessource("EditFieldBackground", Colors.White)),
             PlateLabel = new()
             {
-                Margin = new AnyUiThickness(10, -5, 0, 0),
-                Padding = new AnyUiThickness(3,0,3,0),
-                Background = AnyUiBrushes.White,
-                Foreground = AnyUiDisplayContextMaui.GetAnyUiBrush(XamlHelpers.GetDynamicRessource("Primary", Colors.Blue))
+                // CLAUDE
+                Inside = true,
+                Margin = new AnyUiThickness(11, 4, 11, 0),
+                Foreground = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                    XamlHelpers.GetDynamicRessource("EditFieldLabel", Colors.Blue))
             }
         };
         
@@ -566,14 +592,20 @@ public partial class DispEditAasxEntityMaui : ContentView
             // enable outer Border
             BorderRadius = 8,
             BorderPadding = new AnyUiThickness(0, -4, 0, 0),
-            BorderColor = AnyUiBrushes.LightGray,
-            Background = new AnyUiBrush(0xffF2F5FF),
+            // CLAUDE
+            BorderColor = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                XamlHelpers.GetDynamicRessource("EditFieldBorder", Colors.LightGray)),
+            BorderColorActive = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                XamlHelpers.GetDynamicRessource("EditFieldBorderActive", Colors.Blue)),
+            Background = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                XamlHelpers.GetDynamicRessource("EditFieldBackground", Colors.White)),
             PlateLabel = new()
             {
-                Margin = new AnyUiThickness(10, -5, 0, 0),
-                Padding = new AnyUiThickness(3, 0, 3, 0),
-                Background = AnyUiBrushes.White,
-                Foreground = AnyUiDisplayContextMaui.GetAnyUiBrush(XamlHelpers.GetDynamicRessource("Primary", Colors.Blue))
+                // CLAUDE
+                Inside = true,
+                Margin = new AnyUiThickness(11, 4, 11, 0),
+                Foreground = AnyUiDisplayContextMaui.GetAnyUiBrush(
+                    XamlHelpers.GetDynamicRessource("EditFieldLabel", Colors.Blue))
             }
         };
 
@@ -637,6 +669,9 @@ public partial class DispEditAasxEntityMaui : ContentView
             Background = AnyUiBrushes.White,
             Padding = new AnyUiThickness(10, 8, 10, 8)
         };
+
+        // CLAUDE
+        SetStylesForRegionsAndCards(_helper.LayoutHints);
 
         _helper.NeedsReScroll = async () =>
         {
@@ -913,10 +948,17 @@ public partial class DispEditAasxEntityMaui : ContentView
             }
             else
             {
-                foreach (var el in stack.Children)
+                // CLAUDE: was stack.Children
+                foreach (var row in PanelRow.AllOf(stack))
                 {
-                    var x = displayContext.GetOrCreateMauiElement(el, renderDefaults: _renderDefaults);
-                    _collectionRows.Add(new ViewWrapper() { Content = x });
+                    var x = displayContext.GetOrCreateMauiElement(row.Element, renderDefaults: _renderDefaults);
+                    _collectionRows.Add(new ViewWrapper()
+                    {
+                        Content = x,
+                        Margin = row.Margin,
+                        Padding = row.Padding,
+                        BackgroundColor = row.BackgroundColor
+                    });
                 }
                 // spwpf = displayContext.GetOrCreateMauiElement(stack, renderDefaults: _renderDefaults);
             }
@@ -964,6 +1006,66 @@ public partial class DispEditAasxEntityMaui : ContentView
 
     // CLAUDE
     /// <summary>
+    /// Colors are defined in Resources/Styles/Colors.xaml.
+    /// </summary>
+    private void SetStylesForRegionsAndCards(UILayoutHints hints)
+    {
+        static AnyUiBrush brush(string name) => AnyUiDisplayContextMaui.GetAnyUiBrush(
+            XamlHelpers.GetDynamicRessource(name, Colors.Magenta));
+        static RegionColors regionColors(string kind, string headline = "HeadlineText") => new()
+        {
+            OuterRegion = brush(kind + "OuterRegion"),
+            OuterHeadline = brush(headline),
+            TintedCard = brush(kind + "TintedCard"),
+            ContentCard = brush("ContentCard")
+        };
+
+        hints.ColorsEnvironment = regionColors("Environment");
+        hints.ColorsAas = regionColors("Aas");
+        hints.ColorsSubmodel = regionColors("Submodel");
+        hints.ColorsReferable = regionColors("Referable");
+        hints.ColorsCd = regionColors("Cd", headline: "CdHeadlineText");
+
+        hints.HintPlacement = HintsBelowHeadlines ? HeadlineHintPlacement.Below : HeadlineHintPlacement.Right;
+
+        // white stripe between two regions
+        hints.StyleOuterRegion = new()
+        {
+            Margin = new AnyUiThickness(0, 6, 0, 0),
+            Padding = new AnyUiThickness(8, 0, 8, 0)
+        };
+        hints.StyleOuterHeadline = new()
+        {
+            Margin = new AnyUiThickness(2, 8, 0, 6),
+            FontSize = 1.2,
+            FontWeight = AnyUiFontWeight.Bold
+        };
+        hints.StyleCard = new()
+        {
+            BorderBrush = AnyUiBrushes.Transparent,
+            BorderThickness = new AnyUiThickness(0),
+            CornerRadius = 8,
+            Margin = new AnyUiThickness(0, 0, 0, 6),
+            Padding = new AnyUiThickness(10, 6, 10, 8)
+        };
+        hints.StyleCardHeadline = new()
+        {
+            Margin = new AnyUiThickness(0, 0, 0, 3),
+            FontSize = 1.04,
+            FontWeight = AnyUiFontWeight.Bold,
+            Foreground = brush("HeadlineText")
+        };
+        hints.StyleCardHint = new()
+        {
+            Margin = new AnyUiThickness(0, 0, 0, 3),
+            FontSize = 0.75,
+            Foreground = brush("HeadlineHintText")
+        };
+        hints.MarginInnerHeadline = new AnyUiThickness(0, 14, 0, 0);
+    }
+
+    // CLAUDE
+    /// <summary>
     /// The options are not available before the first display.
     /// </summary>
     private void PrepareKeptRows()
@@ -1003,7 +1105,7 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         _keptRows!.Show(stack, key,
             (el) => displayContext.GetOrCreateMauiElement(el, renderDefaults: _renderDefaults), timing);
-        timing?.WatchUntilVisible(_keptRows.CurrentLayout, entities, editMode, stack.Children.Count, layoutDone: true);
+        timing?.WatchUntilVisible(_keptRows.CurrentLayout, entities, editMode, PanelRow.AllOf(stack).Count, layoutDone: true);
         _ = _keptRows.FillRemainingAsync(timing);
     }
 

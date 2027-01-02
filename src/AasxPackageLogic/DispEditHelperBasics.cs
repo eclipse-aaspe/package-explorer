@@ -302,6 +302,63 @@ namespace AasxPackageLogic
         /// </summary>
         public AnyUiThickness BodyInfoText = null;
 
+        // CLAUDE
+        //
+        // Outer regions and cards. Only used, if keys are not in the first column.
+        //
+
+        /// <summary>
+        /// Colors for all elements, which have no own colors
+        /// </summary>
+        public RegionColors ColorsEnvironment = null;
+        public RegionColors ColorsAas = null;
+        public RegionColors ColorsSubmodel = null;
+
+        /// <summary>
+        /// Colors for SubmodelElements
+        /// </summary>
+        public RegionColors ColorsReferable = null;
+        public RegionColors ColorsCd = null;
+
+        /// <summary>
+        /// Hint texts right of or below the headline
+        /// </summary>
+        public HeadlineHintPlacement HintPlacement = HeadlineHintPlacement.Below;
+
+        /// <summary>
+        /// Recommendations and errors are shown with a symbol in an own column
+        /// </summary>
+        public bool HintsWithSymbol = false;
+
+        /// <summary>
+        /// Margin and horizontal padding of the outer region
+        /// </summary>
+        public AnyUiStackPanel StyleOuterRegion = null;
+
+        /// <summary>
+        /// Headline of the outer region. The color is given by the StylePack.
+        /// </summary>
+        public AnyUiSelectableTextBlock StyleOuterHeadline = null;
+
+        /// <summary>
+        /// Shape of a card. The background is given by the StylePack.
+        /// </summary>
+        public AnyUiBorder StyleCard = null;
+
+        /// <summary>
+        /// Headline of a card
+        /// </summary>
+        public AnyUiSelectableTextBlock StyleCardHeadline = null;
+
+        /// <summary>
+        /// Hint text of the headlines of outer region and card
+        /// </summary>
+        public AnyUiSelectableTextBlock StyleCardHint = null;
+
+        /// <summary>
+        /// Space around a further headline within a card
+        /// </summary>
+        public AnyUiThickness MarginInnerHeadline = null;
     }
 
     //
@@ -512,6 +569,8 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
+        // CLAUDE
+        [Obsolete("use AddOuterRegion(), AddCard() or AddCardHeadline()")]
         public AnyUiStackPanel AddHeadline(AnyUiStackPanel view, // *D* KeyLabelHandling keyHandling,
             string heading,
             AnyUiSelectableTextBlock headingStyle = null,
@@ -595,6 +654,8 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
+        // CLAUDE
+        [Obsolete("use AddCard() or AddCardHeadline()")]
         public AnyUiStackPanel AddHeadlineForIdtaSpec(AnyUiStackPanel view, // *D* KeyLabelHandling keyHandling,
             string heading,
             AasxPredefinedConcepts.IdtaSpecs.Part part,
@@ -640,6 +701,8 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
+        // CLAUDE
+        [Obsolete("use AddOuterRegion() or AddCard()")]
         public AnyUiStackPanel AddBorderedGroup(AnyUiStackPanel parentView, // *D* KeyLabelHandling keyHandling,
             string heading,
             AnyUiSelectableTextBlock headingStyle = null,
@@ -789,6 +852,8 @@ namespace AasxPackageLogic
         /// Returns a child view to be used by sub-ordinate controls. 
         /// Depending on the keyHandling, this could be the original view!
         /// </summary>
+        // CLAUDE
+        [Obsolete("use AddOuterRegion() or AddCard()")]
         public AnyUiStackPanel AddBorderedGroupForIdtaSpec(AnyUiStackPanel parentView, // *D* KeyLabelHandling keyHandling,
             string heading,
             AasxPredefinedConcepts.IdtaSpecs.Part part,
@@ -829,6 +894,226 @@ namespace AasxPackageLogic
 
                     return new AnyUiLambdaActionDisplayContentFile(url, mimeType: "text/html");
                 });
+        }
+
+        //
+        // CLAUDE
+        // Outer regions and cards
+        //
+
+        /// <summary>
+        /// <c>Content</c>: holds edit fields. <c>Tinted</c>: heading of a list or only information.
+        /// </summary>
+        public enum CardKind { Content, Tinted }
+
+        /// <summary>
+        /// The new look with regions and cards is not available, if keys are in the first column.
+        /// </summary>
+        protected static bool HasCards(StylePack stylePack)
+            => stylePack != null && stylePack.KeyHandling == KeyLabelHandling.Above_LabelPlate;
+
+        /// <summary>
+        /// Opens the specification of the concept. Gives <c>null</c>, if there is no concept.
+        /// </summary>
+        protected Func<object, Task<AnyUiLambdaActionBase>> LambdaShowIdtaSpec(
+            AasxPredefinedConcepts.IdtaSpecs.Part? part,
+            AasxPredefinedConcepts.IdtaSpecs.Concept? concept)
+        {
+            if (!part.HasValue || !concept.HasValue)
+                return null;
+            return async (o) =>
+            {
+                await Task.Yield();
+                NeedsReScroll?.Invoke();
+                var url = AasxPredefinedConcepts.IdtaSpecs.ResolveIdtaSpecs.Static.Resolve(
+                    concept.Value, part.Value, null);
+                if (url == null)
+                    return new AnyUiLambdaActionNone();
+                return new AnyUiLambdaActionDisplayContentFile(url, mimeType: "text/html");
+            };
+        }
+
+        /// <summary>
+        /// Headline with link, hint text and context menu. The hint text is placed right of or below
+        /// the headline.
+        /// </summary>
+        private AnyUiGrid CreateCardHeadline(
+            string heading,
+            AnyUiSelectableTextBlock headingStyle,
+            string hint,
+            StylePack stylePack,
+            AnyUiThickness margin,
+            Func<object, Task<AnyUiLambdaActionBase>> headingLinkLambda,
+            AnyUiButtonHeader auxContextButtonHeader = null,
+            AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
+            Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null)
+        {
+            // heading, link, hint, context menu
+            var g = AddSmallGrid(2, 4, new[] { "#", "#", "*", "#" }, margin: margin);
+
+            var label = AddSmallLabelTo(g, 0, 0, content: heading, labelStyle: headingStyle, verticalCenter: true);
+
+            if (headingLinkLambda != null)
+                AnyUiUIElement.RegisterControl(
+                    AddSmallLabelTo(g, 0, 1, content: null,
+                        imageSourceFont: IconPool.Link.Modify(color: AnyUiIconColor.Intense),
+                        margin: new AnyUiThickness(8, headingStyle?.Margin?.Top ?? 0, 0, 0),
+                        labelStyle: headingStyle, textAsHyperLink: true, verticalCenter: true),
+                    setValueAsync: headingLinkLambda);
+
+            if (hint?.HasContent() == true)
+            {
+                if (stylePack.HintPlacement == HeadlineHintPlacement.Right)
+                    AddSmallLabelTo(g, 0, 2, content: hint, labelStyle: LayoutHints.StyleCardHint,
+                        margin: new AnyUiThickness(8, headingStyle?.Margin?.Top ?? 0, 8, headingStyle?.Margin?.Bottom ?? 0),
+                        wrapping: AnyUiTextWrapping.Wrap, verticalCenter: true);
+                else
+                {
+                    // the space below the heading moves below the hint
+                    var m = headingStyle?.Margin ?? new AnyUiThickness();
+                    label.Margin = new AnyUiThickness(m.Left, m.Top, m.Right, 0);
+                    Set(AddSmallLabelTo(g, 1, 0, content: hint, labelStyle: LayoutHints.StyleCardHint,
+                        margin: new AnyUiThickness(m.Left, 0, 0, m.Bottom),
+                        wrapping: AnyUiTextWrapping.Wrap), colSpan: 3);
+                }
+            }
+
+            if (auxContextButtonHeader != null && auxContextMenuHeaders != null && auxContextLambdaAsync != null)
+                Set(AddSmallContextMenuItemTo(
+                        g, 0, 3,
+                        header: auxContextButtonHeader,
+                        menuHeaders: auxContextMenuHeaders,
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                        menuItemLambdaAsync: auxContextLambdaAsync),
+                    rowSpan: 2);
+
+            return g;
+        }
+
+        /// <summary>
+        /// Adds a colored region, on which the cards for one element are placed. Returns the view for the
+        /// cards. If keys are in the first column, a normal group is added and <c>view</c> is returned.
+        /// </summary>
+        public AnyUiStackPanel AddOuterRegion(AnyUiStackPanel view,
+            string heading,
+            AasxPredefinedConcepts.IdtaSpecs.Part? part = null,
+            AasxPredefinedConcepts.IdtaSpecs.Concept? concept = null,
+            string hint = null,
+            StylePack stylePack = null)
+        {
+            if (!HasCards(stylePack))
+                return AddCard(view, CardKind.Content, heading, part, concept, hint, stylePack);
+
+            var region = new AnyUiStackPanel() { ChildrenAreRows = true, Background = stylePack.OuterRegion };
+            if (LayoutHints.StyleOuterRegion != null)
+            {
+                region.Margin = LayoutHints.StyleOuterRegion.Margin;
+                region.Padding = LayoutHints.StyleOuterRegion.Padding;
+            }
+            view?.Add(region);
+
+            var headingStyle = LayoutHints.StyleOuterHeadline?.Copy() ?? new AnyUiSelectableTextBlock();
+            if (stylePack.OuterHeadline != null)
+                headingStyle.Foreground = stylePack.OuterHeadline;
+            region.Add(CreateCardHeadline(
+                heading, headingStyle, hint, stylePack, margin: null,
+                headingLinkLambda: LambdaShowIdtaSpec(part, concept)));
+
+            return region;
+        }
+
+        /// <summary>
+        /// Adds a card to the region. Cards are not to be nested. Returns the view for the content of the
+        /// card. If keys are in the first column, a normal group is added and <c>view</c> is returned.
+        /// </summary>
+        /// <param name="heading">Optional. Without, also the context menu is not available.</param>
+        /// <param name="auxContextMenuHeaders">If <c>null</c>, no context menu is shown</param>
+        /// <param name="headingStyle">Only for first column. Default: as for a bordered group</param>
+        /// <param name="bodyMargin">Only for first column. Default: as for a bordered group</param>
+        /// <param name="simpleHeadline">Only for first column. Headline without line.</param>
+        public AnyUiStackPanel AddCard(AnyUiStackPanel view,
+            CardKind kind,
+            string heading = null,
+            AasxPredefinedConcepts.IdtaSpecs.Part? part = null,
+            AasxPredefinedConcepts.IdtaSpecs.Concept? concept = null,
+            string hint = null,
+            StylePack stylePack = null,
+            AnyUiButtonHeader auxContextButtonHeader = null,
+            AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
+            Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null,
+            AnyUiSelectableTextBlock headingStyle = null,
+            AnyUiThickness bodyMargin = null,
+            bool simpleHeadline = false)
+        {
+            if (!HasCards(stylePack))
+            {
+                if (heading == null)
+                    return view;
+
+#pragma warning disable CS0618 // the old functions define the look with first column
+                if (simpleHeadline)
+                    return AddHeadline(view, heading,
+                        headingStyle ?? LayoutHints.StyleHeadline2AboveHints,
+                        hint, LayoutHints.StyleHeadlineHints,
+                        bodyMargin: bodyMargin ?? LayoutHints.BodyMarginOrdOrd,
+                        stylePack: stylePack,
+                        auxContextButtonHeader: auxContextButtonHeader,
+                        auxContextMenuHeaders: auxContextMenuHeaders,
+                        auxContextLambdaAsync: auxContextLambdaAsync,
+                        headingLinkLambda: LambdaShowIdtaSpec(part, concept));
+
+                return AddBorderedGroup(view, heading,
+                    headingStyle ?? LayoutHints.StyleHeadlineAboveHints,
+                    hint, LayoutHints.StyleHeadlineHints,
+                    bodyMargin: bodyMargin ?? LayoutHints.BodyMarginLargeLarge,
+                    borderStyle: LayoutHints.StyleBorderedBox,
+                    stylePack: stylePack,
+                    auxContextButtonHeader: auxContextButtonHeader,
+                    auxContextMenuHeaders: auxContextMenuHeaders,
+                    auxContextLambdaAsync: auxContextLambdaAsync,
+                    headingLinkLambda: LambdaShowIdtaSpec(part, concept));
+#pragma warning restore CS0618
+            }
+
+            var card = new AnyUiBorder();
+            card.ApplyAsStyle(LayoutHints.StyleCard);
+            card.Background = (kind == CardKind.Tinted) ? stylePack.TintedCard : stylePack.ContentCard;
+            view?.Add(card);
+
+            var content = new AnyUiStackPanel();
+            card.Child = content;
+
+            if (heading != null)
+                content.Add(CreateCardHeadline(
+                    heading, LayoutHints.StyleCardHeadline, hint, stylePack, margin: null,
+                    LambdaShowIdtaSpec(part, concept),
+                    auxContextButtonHeader, auxContextMenuHeaders, auxContextLambdaAsync));
+
+            return content;
+        }
+
+        /// <summary>
+        /// Adds a further headline within a card, in order to have two parts in it.
+        /// </summary>
+        /// <param name="headingStyle">Only for first column</param>
+        /// <param name="bodyMargin">Only for first column</param>
+        public void AddCardHeadline(AnyUiStackPanel view,
+            string heading,
+            AasxPredefinedConcepts.IdtaSpecs.Part? part = null,
+            AasxPredefinedConcepts.IdtaSpecs.Concept? concept = null,
+            string hint = null,
+            StylePack stylePack = null,
+            AnyUiSelectableTextBlock headingStyle = null,
+            AnyUiThickness bodyMargin = null)
+        {
+            if (!HasCards(stylePack))
+                AddCard(view, CardKind.Content, heading, part, concept, hint, stylePack,
+                    headingStyle: headingStyle, bodyMargin: bodyMargin, simpleHeadline: true);
+            else
+                view?.Add(CreateCardHeadline(
+                    heading, LayoutHints.StyleCardHeadline, hint, stylePack,
+                    margin: LayoutHints.MarginInnerHeadline,
+                    headingLinkLambda: LambdaShowIdtaSpec(part, concept)));
         }
 
         /// <summary>
@@ -3707,6 +3992,15 @@ namespace AasxPackageLogic
                 bubble.FontSize = 0.8f;
                 bubble.Margin = new AnyUiThickness(2, 4, 2, 8);
                 bubble.Text = tts.Item1;
+                // CLAUDE
+                if (LayoutHints.HintsWithSymbol)
+                {
+                    bubble.IconSource = (tts.Item2 == HintCheck.Severity.High)
+                        ? IconPool.HintHigh : IconPool.HintNotice;
+                    bubble.FontSize = 0.875;
+                    bubble.Margin = new AnyUiThickness(4, 3, 2, 5);
+                }
+                else
                 if (context is AnyUiContextPlusDialogs cpd && cpd.HasCapability(AnyUiContextCapability.MAUI))
                 {
                     bubble.Text = "\u25bc " + bubble.Text;

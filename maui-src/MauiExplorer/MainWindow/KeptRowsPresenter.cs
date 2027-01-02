@@ -110,7 +110,7 @@ public class KeptRowsPresenter
     }
 
     /// <summary>
-    /// Shows the children of <c>root</c> as rows.
+    /// Shows the children of <c>root</c> and of its outer regions as rows.
     /// </summary>
     /// <param name="key">If <c>null</c>, the controls are not kept</param>
     public void Show(
@@ -281,10 +281,10 @@ public class KeptRowsPresenter
             return false;
         }
 
-        foreach (var el in stack.Children)
+        foreach (var row in PanelRow.AllOf(stack))
         {
-            CollectTouched(_page.Reconciler, el);
-            updateStatus(el);
+            CollectTouched(_page.Reconciler, row.Element);
+            updateStatus(row.Element);
         }
         return true;
     }
@@ -320,11 +320,11 @@ public class KeptRowsPresenter
         var old = page.Rows;
         rec.ResetCounters();
 
-        var update = root.Children;
+        var update = PanelRow.AllOf(root);
         var match = AnyUiMauiReconciler.Match(old.Count, update.Count,
             (o, n) => old[o].Filled
-                ? rec.CanKeep(old[o].Element, update[n])
-                : old[o].Element.GetType() == update[n].GetType());
+                ? rec.CanKeep(old[o].Element, update[n].Element)
+                : old[o].Element.GetType() == update[n].Element.GetType());
 
         for (int o = old.Count - 1; o >= 0; o--)
             if (!match.Contains(o))
@@ -344,9 +344,10 @@ public class KeptRowsPresenter
 
             var row = old[match[n]];
             if (row.Filled)
-                rec.Keep(row.Element, update[n]);
+                rec.Keep(row.Element, update[n].Element);
             else
-                row.Element = update[n];
+                row.Element = update[n].Element;
+            update[n].ApplyTo(row.View);
             rows.Add(row);
         }
         page.Rows = rows;
@@ -361,9 +362,10 @@ public class KeptRowsPresenter
     /// </summary>
     private Page NewPage(AnyUiStackPanel root, PageKey? key, Func<AnyUiUIElement, VisualElement?> create)
     {
+        var panelRows = PanelRow.AllOf(root);
         var known = FindHeights(key);
         if (known != null
-            && (known.Heights.Count != root.Children.Count || known.Options != key!.Options
+            && (known.Heights.Count != panelRows.Count || known.Options != key!.Options
                 || Math.Abs(known.Width - _scroll.Width) > 0.5))
             known = null;
 
@@ -374,8 +376,8 @@ public class KeptRowsPresenter
             CanReuse = key != null,
             HeightsKnown = known != null
         };
-        page.Rows = root.Children
-            .Select((el, i) => NewRow(el, known?.Heights[i] ?? EstimatedRowHeight)).ToList();
+        page.Rows = panelRows
+            .Select((row, i) => NewRow(row, known?.Heights[i] ?? EstimatedRowHeight)).ToList();
         foreach (var row in page.Rows)
             page.Layout.Children.Add(row.View);
         return page;
@@ -450,12 +452,13 @@ public class KeptRowsPresenter
         }
     }
 
-    private static Row NewRow(AnyUiUIElement el, double? height)
+    private static Row NewRow(PanelRow row, double? height)
     {
-        var view = new MeasuredRowView() { Padding = new Thickness(0, 0, 16, 0) };
+        var view = new MeasuredRowView();
+        row.ApplyTo(view);
         if (height.HasValue)
             view.HeightRequest = height.Value;
-        return new Row() { Element = el, View = view };
+        return new Row() { Element = row.Element, View = view };
     }
 
     private static void FillRow(Page page, Row row)

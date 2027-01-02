@@ -31,6 +31,33 @@
     
     <Color x:Key="ThinCntlBorder">#C0C0C0</Color>
 
+    <!-- CLAUDE: content panel -->
+    <!-- background of the page region for each kind of element. "Environment" is for all without own colors -->
+    <Color x:Key="EnvironmentOuterRegion">#EFEFF1</Color>
+    <Color x:Key="AasOuterRegion">#ECE9F7</Color>
+    <Color x:Key="SubmodelOuterRegion">#E3F1F2</Color>
+    <Color x:Key="ReferableOuterRegion">#E9EEFC</Color>
+    <Color x:Key="CdOuterRegion">#F3ECE5</Color>
+    <!-- cards, which are the heading of a list or only give information -->
+    <Color x:Key="EnvironmentTintedCard">#F7F7F8</Color>
+    <Color x:Key="AasTintedCard">#F5F4FB</Color>
+    <Color x:Key="SubmodelTintedCard">#F1F8F8</Color>
+    <Color x:Key="ReferableTintedCard">#F4F6FD</Color>
+    <Color x:Key="CdTintedCard">#F9F5F2</Color>
+    <!-- cards with edit fields, same for all kinds of elements -->
+    <Color x:Key="ContentCard">#FFFFFF</Color>
+    <!-- texts -->
+    <Color x:Key="HeadlineText">#404040</Color>
+    <Color x:Key="CdHeadlineText">#7A5C45</Color>
+    <Color x:Key="HeadlineHintText">#6E6E6E</Color>
+    <!-- edit fields and buttons -->
+    <Color x:Key="EditFieldBackground">#F2F5FF</Color>
+    <Color x:Key="EditFieldBorder">#D3D8E8</Color>
+    <Color x:Key="EditFieldBorderActive">#0035D5</Color>
+    <Color x:Key="EditFieldLabel">#0035D5</Color>
+    <Color x:Key="ButtonBackground">#F4F4F5</Color>
+    <Color x:Key="ButtonActionBackground">#E3EAFF</Color>
+
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
     <Color x:Key="Magenta">#D600AA</Color>

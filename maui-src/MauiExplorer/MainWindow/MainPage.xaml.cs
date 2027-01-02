@@ -55,6 +55,9 @@ namespace MauiTestTree
             if (Options.Curr.ScreenIdiom.Equals("Desktop", StringComparison.InvariantCultureIgnoreCase))
                 _viewModel.ScreenIdiom = MainViewModel.ScreenIdiomEnum.Desktop;
 
+            // CLAUDE
+            DispEditEntityPanel.HintsBelowHeadlines = _viewModel.IsScreenIdiomPhone;
+
             if (Options.Curr.AppTheme.Equals("Light", StringComparison.InvariantCultureIgnoreCase))
                 Application.Current!.UserAppTheme = AppTheme.Light;
 

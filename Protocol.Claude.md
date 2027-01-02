@@ -386,3 +386,49 @@ Effect on the idea for `SafeguardAccess`: simpler than in round 2. A button is a
 * Page heights, PC width, same data as in the picture: hints on 1961 (today 2695), hints off 1544 (today 2359).
 * Checked in Edge for all 40 combinations of data, list entries, width and hints: indent is exactly 6 units, nothing cut except long URLs on the phone.
 * For the app: "joined block" needs different radii per corner, AnyUI has only one radius per border today. "Coloured edge" needs one more element per card.
+
+### New look, phase a) MAUI on Windows, step 1: foundation (2027-01-02)
+
+Plan approved by the user: six steps, OK of the user after each step. Nothing visible changes in step 1.
+
+* `Resources/Styles/Colors.xaml`: 20 new colours (outer regions, tinted cards, content card, headline texts, edit fields, buttons). The colours for edit fields and buttons are not used yet, this comes with steps 2 and 3.
+* `AnyUiBase.cs`: `StylePack` has `OuterRegion`, `OuterHeadline`, `TintedCard`, `ContentCard`, `HintPlacement` and `ButtonsInRow` (not used yet). New class `RegionColors`, set by `With(colors: ..)`. `AnyUiStackPanel.ChildrenAreRows`: children are independent rows of the page.
+* `DispEditHelperBasics.cs`: `UILayoutHints` has one colour set per kind of element. New functions `AddOuterRegion`, `AddCard` (content or tinted) and `AddCardHeadline`. With keys in the first column or without StylePack, they draw what the old functions draw.
+* `AddHeadline`, `AddHeadlineForIdtaSpec`, `AddBorderedGroup`, `AddBorderedGroupForIdtaSpec` are marked `[Obsolete]`: 32 new warnings CS0618, which go away with the next steps.
+* `DispEditHelperEntities.cs`: colours are set in `DisplayOrEditCommonEntity` (Environment) and at the top of the functions for AAS, Submodel, ConceptDescription and SubmodelElement. `DisplayOrEditAasEntityAas` has a new optional parameter `stylePack`.
+* New file `PanelRow.cs`: splits regions into single rows, used by `KeptRowsPresenter` and by the display without kept rows. Each row paints the background of the region. Rows overlap by 1 unit, otherwise thin light lines were visible between them.
+* `MainPage.xaml.cs`: for ScreenIdiom Phone, hints are below the headlines, else right of them.
+
+Checks:
+
+* MAUI Release and Debug, WPF: 0 errors. Blazor: only the 3 errors known from before. New warnings: only the 32 named above; one null warning in `DispEditAasxEntityMaui.xaml.cs` changed its number (CS8602 to CS8604), same cause.
+* 238 AnyUI trees (WPF and MAUI styles, view and edit, with and without StylePack) are identical before and after. New and old functions give the same result with the first column (32 combinations).
+* MAUI render test: 100 of 100 pages as before, texts and pictures.
+* As no page uses regions yet, they were tested in a trial copy outside the repository: Property and ConceptDescription with regions and cards, PC and Phone, with and without kept rows. Adding and removing Qualifiers and semanticId, changing the value: the updated page equals a newly created one (7 cases).
+* Time until visible in ms, Release, without debugger, median of 7 (ConceptDescription before: 6), test data. Single values vary a lot (about 100 to 570), so small differences mean nothing:
+
+| Page | Before | After | Trial with regions |
+|---|---|---|---|
+| Property | 154 | 159 | 161 |
+| Submodel | 199 | 175 | 150 (no region yet) |
+| ConceptDescription | 126 | 131 | 165 |
+
+* Seen on the way, not changed: `maui-src/FunctionZero.Maui.Controls` is ignored by git, but `MauiExplorer.csproj` needs it. A fresh clone cannot be built.
+
+### New look, step 2: fields and hints (2027-01-02)
+
+Only with floating labels. Without them, MAUI draws the same as before, including the height 36.
+
+* Text and combo boxes: label inside at the top, value below, height 38, light blue background, grey-blue border. Colours from `Colors.xaml` (`EditField..`). New: `AnyUiPlateLabelData.Inside`; without it, the label is on the border as before.
+* The active field has a blue border: new `AnyUiControl.BorderColorActive`, drawn by `SetPointerOverEffect` in `AnyUiMaui_RenderRecs.cs`. A click anywhere in the field, also on the label, shall activate it.
+* Hints: symbol and text in two columns, "i" in a circle for recommendations and lightning in a circle for errors (Material Symbols `Info` and `Offline_bolt`, in `IconPool` as `HintNotice` and `HintHigh`). Switched by `UILayoutHints.HintsWithSymbol`. WPF and Blazor keep their bubbles.
+* Fields of references have no label yet and the key type is cut off as before (step 4). Multi-line text boxes have no label.
+* On other systems than Windows, the inner label uses margins instead of the padding of the native control. This is not tested, see phase b) Android.
+
+Checks:
+
+* MAUI Release and Debug, WPF: 0 errors, no new warnings. Blazor: only the 3 errors known from before. 238 AnyUI trees are identical to the state before step 1.
+* MAUI render test: all 50 pages without floating labels as before. With floating labels, 24 of 25 edit pages and 3 of 25 view pages differ as intended (fields, hints, height of buttons).
+* Test copy outside the repository: border is blue only for the active field (text and combo box), typing changes the value, field keeps control and focus after a redisplay. Updated pages equal newly created ones (6 cases). Mouse clicks were not tested.
+* Time until visible in ms, Release, median of 7, test data: Property 159 to 163, Submodel 175 to 176, ConceptDescription 131 to 154. The single values of both runs overlap widely (ConceptDescription 102-528 and 117-504). A hint with symbol needs 3 controls instead of 1.
+* Property page is 3 percent higher than before (3459 to 3555 pixels), because of height 38. Space is saved in steps 3 and 4.

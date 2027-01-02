@@ -1545,8 +1545,13 @@ namespace AasxPackageLogic
             Aas.IEnvironment env,
             Aas.IAssetAdministrationShell aas,
             bool editMode, AnyUiStackPanel stack, bool hintMode = false,
-            AasxMenu superMenu = null)
+            AasxMenu superMenu = null,
+            // CLAUDE
+            StylePack stylePack = null)
         {
+            // CLAUDE
+            stylePack = stylePack?.With(colors: LayoutHints.ColorsAas);
+
             this.AddGroup(stack, "AssetAdministrationShell (according IEC63278)", this.levelColors.MainSection);
             if (aas == null)
                 return;
@@ -2274,6 +2279,9 @@ namespace AasxPackageLogic
             StylePack stylePack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
+            // CLAUDE
+            stylePack = stylePack?.With(colors: LayoutHints.ColorsSubmodel);
+
             // check, if Submodel is sitting in Repo
             var sideInfo = OnDemandListIdentifiable<Aas.ISubmodel>
                     .FindSideInfoInListOfIdentifiables(
@@ -3332,6 +3340,9 @@ namespace AasxPackageLogic
             StylePack stylePack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
+            // CLAUDE
+            stylePack = stylePack?.With(colors: LayoutHints.ColorsCd);
+
             // info about sideInfo
             var sideInfo = OnDemandListIdentifiable<Aas.IConceptDescription>
                 .FindSideInfoInListOfIdentifiables(
@@ -3977,6 +3988,9 @@ namespace AasxPackageLogic
             StylePack stylePack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
+            // CLAUDE
+            stylePack = stylePack?.With(colors: LayoutHints.ColorsReferable);
+
             // prepare widget containers for ACTION BUTTONS
             var actionsButtons = new List<AnyUiControl>();
             var actionStack1 = new AnyUiStackPanel() { Orientation = AnyUiOrientation.Horizontal };
@@ -6407,10 +6421,14 @@ namespace AasxPackageLogic
                     ButtonOverStyleActionDropDown = LayoutHints.StyleButtonStandard.Copy().Modify(preference: AnyUiButtonPreference.Both),
                     ButtonOverStyleSafeguardAddAction = LayoutHints.StyleButtonAction.Copy().Modify(preference: AnyUiButtonPreference.Both),
                     ButtonOverStyleSafeguardAddStandard = LayoutHints.StyleButtonStandard.Copy().Modify(preference: AnyUiButtonPreference.Both),
-                    KeyStyleAbove = LayoutHints.StyleLabelAboveComplexWidget
+                    KeyStyleAbove = LayoutHints.StyleLabelAboveComplexWidget,
+                    // CLAUDE
+                    HintPlacement = LayoutHints.HintPlacement
             }).With(
                     buttonOverStyle: LayoutHints.StyleButtonStandard,
-                    keyLabelHandling: keyHandling);
+                    keyLabelHandling: keyHandling,
+                    // CLAUDE: default for all elements without own colors
+                    colors: LayoutHints.ColorsEnvironment);
 
             if (entity is VisualElementEnvironmentItem veei)
             {
@@ -6424,7 +6442,9 @@ namespace AasxPackageLogic
                     packages, veaas.thePackage, veaas.theEnv, 
                     veaas.theAas, 
                     editMode, stack, hintMode: hintMode,
-                    superMenu: superMenu);
+                    superMenu: superMenu,
+                    // CLAUDE
+                    stylePack: stylePack);
             }
             else if (entity is VisualElementAsset veas)
             {

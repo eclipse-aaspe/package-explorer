@@ -40,7 +40,8 @@
             <BindableLayout.ItemTemplate>
                 <DataTemplate>
                     <!-- CLAUDE: was ContentView -->
-                    <local:MeasuredRowView Content="{Binding Content}" Padding="0,0,16,0"/>
+                    <local:MeasuredRowView Content="{Binding Content}" Margin="{Binding Margin}"
+                                           Padding="{Binding Padding}" BackgroundColor="{Binding BackgroundColor}"/>
                 </DataTemplate>
             </BindableLayout.ItemTemplate>
 
