@@ -5200,7 +5200,8 @@ namespace AasxPackageLogic
                     // CLAUDE
                     this.AddGroup(stack, "ValueId:", this.levelColors.SubSection, stylePack);
 
-                    if (hintMode)
+                    // CLAUDE: with cards, the key of the reference is sufficient
+                    if (hintMode && !HasCards(stylePack))
                     {
                         // *D* AddHeadline(valStack, keyHandling,
                             // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard)); // CLAUDE
@@ -6465,7 +6466,8 @@ namespace AasxPackageLogic
                     ButtonOverStyleSafeguardAddStandard = LayoutHints.StyleButtonStandard.Copy().Modify(preference: AnyUiButtonPreference.Both),
                     KeyStyleAbove = LayoutHints.StyleLabelAboveComplexWidget,
                     // CLAUDE
-                    HintPlacement = LayoutHints.HintPlacement
+                    HintPlacement = LayoutHints.HintPlacement,
+                    ButtonsInRow = keyHandling == KeyLabelHandling.Above_LabelPlate
             }).With(
                     buttonOverStyle: LayoutHints.StyleButtonStandard,
                     keyLabelHandling: keyHandling,

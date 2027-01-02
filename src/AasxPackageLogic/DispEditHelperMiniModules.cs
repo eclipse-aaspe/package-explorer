@@ -450,7 +450,7 @@ namespace AasxPackageLogic
                             addExistingEntities: "All",
                             showRefSemId: false,
                             relatedReferable: relatedReferable,
-                            stylePack: stylePack,
+                            stylePack: HasCards(stylePack) ? StyleForReference(stylePack) : stylePack, // CLAUDE
                             // *D* keyHandling: keyHandling,
                             // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
                             // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,
@@ -594,7 +594,7 @@ namespace AasxPackageLogic
                         addExistingEntities: "All",
                         showRefSemId: false,
                         relatedReferable: relatedReferable,
-                        stylePack: stylePack?.With( // CLAUDE
+                        stylePack: HasCards(stylePack) ? StyleForReference(stylePack) : stylePack?.With( // CLAUDE
                             buttonOverStyleHi: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Image),
                             buttonOverStyleLo: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
                             buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1264,7 +1264,9 @@ namespace AasxPackageLogic
                                 return new AnyUiLambdaActionRedrawEntity();
                             }))
                     {
-                        AddVerticalSpace(substack);
+                        // CLAUDE: with cards, part of the margins
+                        if (!HasCards(stylePack))
+                            AddVerticalSpace(substack);
                         AddKeyReference(
                             substack, "semanticId",
                             extension.SemanticId, () => extension.SemanticId = null,
@@ -1288,7 +1290,9 @@ namespace AasxPackageLogic
                             // *D* keyStyleAbove: LayoutHints.StyleHeadingItems,
                             // *D* comboBoxStyle: LayoutHints.StyleComboBoxFor(keyHandling),
                             // *D* textBoxStyle: LayoutHints.StyleTextBoxFor(keyHandling),
-                            bodyMargin: LayoutHints.BodyMarginLargeOrd,
+                            // CLAUDE
+                            bodyMargin: HasCards(stylePack)
+                                ? LayoutHints.BodyMarginLargeLarge : LayoutHints.BodyMarginLargeOrd,
                             auxContextHeader: new AnyUiContextMenuHeaderList(new[] {
                                 new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete semanticId"),
                             }),
@@ -1302,7 +1306,9 @@ namespace AasxPackageLogic
                                 }
                                 return new AnyUiLambdaActionNone();
                             });
-                        AddVerticalSpace(substack);
+                        // CLAUDE
+                        if (!HasCards(stylePack))
+                            AddVerticalSpace(substack);
                     }
 
                     // Name 
@@ -1399,6 +1405,8 @@ namespace AasxPackageLogic
                     if (this.SafeguardAccess(
                             substack, this.repo, extension.RefersTo, "refersTo:", // *D* keyHandling: keyHandling,
                             actionStr: "Create refersTo Reference!",
+                            // CLAUDE
+                            stylePack: HasCards(stylePack) ? StyleForAddButton(stylePack) : null,
                             actionAsync: async (v) =>
                             {
                                 await Task.Yield();
@@ -1419,7 +1427,7 @@ namespace AasxPackageLogic
                                 // *D* keyHandling: keyHandling,
                                 // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                                 ticketMenu: new AasxMenu()
-                                    .AddAction("refers-to-add", "Add refersTo",
+                                    .AddAction("refers-to-add", HasCards(stylePack) ? "refersTo" : "Add refersTo", // CLAUDE
                                         icon: IconPool.Add,
                                         help: "Adds a further refersTo Reference.")
                                     .AddAction("refers-to-add-del", "Delete last",
@@ -1559,7 +1567,9 @@ namespace AasxPackageLogic
                         new AnyUiThickness(2, -1, 0, -1),
                         AnyUiContextCapability.Blazor, new AnyUiThickness(2, 1, 2, 3)),
                     text: "" + Aas.Stringification.ToString(refkeys.Type),
-                    minWidth: 120,
+                    // CLAUDE
+                    minWidth: HasCards(stylePack) ? MinWidthReferenceType : 120,
+                    plateLabelText: HasCards(stylePack) ? "type" : null,
                     items: Enum.GetValues(typeof(Aas.ReferenceTypes)).OfType<Aas.ReferenceTypes>().Select((rt) => Aas.Stringification.ToString(rt)).ToArray(),
                     isEditable: false,
                     verticalContentAlignment: AnyUiVerticalAlignment.Center,
@@ -1607,8 +1617,28 @@ namespace AasxPackageLogic
                     Background = AnyUiBrushes.LightGray
                 };
 
+                // CLAUDE: with cards, button and reference look like all others
+                if (HasCards(stylePack))
+                {
+                    footerPanel.Background = null;
+                    footerPanel.Margin = new AnyUiThickness(0);
+                    footerPanel.Padding = null;
+                }
+
                 if (refkeys.ReferredSemanticId == null)
                 {
+                    // CLAUDE
+                    if (HasCards(stylePack))
+                        SafeguardAccess(footerPanel, repo, refkeys.ReferredSemanticId, "referredSemanticId:",
+                            "Add referredSemanticId",
+                            stylePack: StyleForAddButton(stylePack),
+                            actionAsync: async (o) =>
+                            {
+                                await Task.Yield();
+                                refkeys.ReferredSemanticId = Options.Curr.GetDefaultEmptyReference();
+                                return new AnyUiLambdaActionRedrawEntity();
+                            });
+                    else
                     if (repo != null)
                     {
                         var gx = AddSmallGrid(1, 3, new[] { "*", "#", "*" }, margin: new AnyUiThickness(2, 2, 0, 0));
@@ -2019,6 +2049,8 @@ namespace AasxPackageLogic
                 if (SafeguardAccess(
                         substack, repo, vp.ValueId, "valueId:", // *D* keyHandling: keyHandling,
                         actionStr: "Create data element!",
+                        // CLAUDE
+                        stylePack: HasCards(stylePack) ? StyleForAddButton(stylePack) : null,
                         actionAsync: async (v) =>
                         {
                             await Task.Yield();
@@ -2037,7 +2069,7 @@ namespace AasxPackageLogic
                         addExistingEntities: Aas.Stringification.ToString(Aas.KeyTypes.ConceptDescription),
                         showRefSemId: false,
                         relatedReferable: relatedReferable,
-                        stylePack: stylePack,
+                        stylePack: HasCards(stylePack) ? StyleForReference(stylePack) : stylePack, // CLAUDE
                         // *D* keyHandling: keyHandling,
                         // *D* buttonOverStyleHi: LayoutHints.StyleButtonAction,
                         // *D* buttonOverStyleLo: LayoutHints.StyleButtonStandard,

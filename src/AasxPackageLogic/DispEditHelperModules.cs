@@ -585,6 +585,7 @@ namespace AasxPackageLogic
                 stack, repo, extensions, "extensions:", // *D* keyHandling: keyHandling,
                 stylePack: stylePack,
                 actionStr: "Create an extension!",
+                actionShort: "Extension", // CLAUDE
                 actionAsync: async (v) =>
                 {
                     await Task.Yield();
@@ -999,6 +1000,7 @@ namespace AasxPackageLogic
                     stack, this.repo, hasDataSpecification, "DataSpecification:", // *D* keyHandling: keyHandling,
                     stylePack: StyleForAddButton(stylePack, onOuterRegion: true), // CLAUDE
                     actionStr: "Add data specification IDs",
+                    actionShort: "data specification IDs", // CLAUDE
                     helpText: "Add identification of data specification, which are not part of the metamodel.",
                     actionAsync: async (v) =>
                     {
@@ -1025,11 +1027,11 @@ namespace AasxPackageLogic
                     this.AddActionPanel(
                         stack, "Data specs.:",
                         repo: repo, superMenu: superMenu,
-                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
+                        stylePack: StyleForListButtons(stylePack), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                         ticketMenu: new AasxMenu()
-                            .AddAction("add-reference", "Add",
+                            .AddAction("add-reference", HasCards(stylePack) ? "data specification ID" : "Add", // CLAUDE
                                 icon: IconPool.Add,
                                 help: "Adds a reference to a data spec.")
                             .AddAction("add-preset", "Add Preset",
@@ -1127,6 +1129,7 @@ namespace AasxPackageLogic
                                 return new AnyUiLambdaActionRedrawEntity();
                             },
                             // CLAUDE
+                            actionShort: "dataSpecification",
                             stylePack: HasCards(stylePack) ? StyleForAddButton(stylePack) : null))
                         {
                             this.AddKeyReference(
@@ -1345,6 +1348,7 @@ namespace AasxPackageLogic
                         // *D* keyHandling: keyHandling,
                         stylePack: stylePack,
                         actionStr: "Create (inner) data element!",
+                        actionShort: "dataSpecification", // CLAUDE
                         actionAsync: async (v) =>
                         {
                             await Task.Yield();
@@ -1354,7 +1358,8 @@ namespace AasxPackageLogic
                         }))
                     {
                         AddKeyReference(
-                            childStack, String.Format("dataSpec.[{0}]", i),
+                            // CLAUDE: was not shown for first column
+                            childStack, HasCards(stylePack) ? "dataSpec." : String.Format("dataSpec.[{0}]", i),
                             hasDataSpecification[i].DataSpecification,
                             () =>
                             {
@@ -1367,7 +1372,8 @@ namespace AasxPackageLogic
                             relatedReferable: relatedReferable,
                             showRefSemId: false,
                             stylePack: stylePack?.With( // CLAUDE
-                                keyLabelHandling: KeyLabelHandling.No,
+                                // *D* keyLabelHandling: KeyLabelHandling.No,
+                                keyLabelHandling: HasCards(stylePack) ? null : KeyLabelHandling.No,
                                 buttonOverStyleHi: LayoutHints.StyleButtonAction,
                                 buttonOverStyleLo: LayoutHints.StyleButtonStandard,
                                 buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -1427,6 +1433,7 @@ namespace AasxPackageLogic
                             // *D* keyHandling: keyHandling,
                             stylePack: stylePack,
                             actionStr: "Create (reset) content data element!",
+                            actionShort: "content", // CLAUDE
                             actionAsync: async (v) =>
                             {
                                 await Task.Yield();
@@ -1533,7 +1540,7 @@ namespace AasxPackageLogic
                         // *D* keyHandling: keyHandling,
                         // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                         ticketMenu: new AasxMenu()
-                            .AddAction("add-reference", "Add reference",
+                            .AddAction("add-reference", HasCards(stylePack) ? "reference" : "Add reference", // CLAUDE
                                 icon: IconPool.Add, 
                                 help: "Adds a reference to the list.")
                             .AddAction("delete-reference", "Delete last",
@@ -1856,6 +1863,7 @@ namespace AasxPackageLogic
                     childStack, this.repo, semElem.SupplementalSemanticIds, "supplementalSem.Id:", // *D* keyHandling: keyHandling, 
                     stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                     actionStr: "Add supplemental Semantic IDs",
+                    actionShort: "suppl. semanticId", // CLAUDE
                     actionAsync: async (v) =>
                     {
                         await Task.Yield();
@@ -1865,8 +1873,9 @@ namespace AasxPackageLogic
                     }))
             {
                 // *D* AddHeadline(childStack, keyHandling,
-                // CLAUDE
-                AddCardHeadline(childStack,
+                // CLAUDE: with cards, the keys of the references are sufficient
+                if (!HasCards(stylePack))
+                    AddCardHeadline(childStack,
                     "Supplemental Semantic IDs",
                     stylePack: stylePack,
                     headingStyle: Set(LayoutHints.StyleHeadingItems, margin: new AnyUiThickness(0)),
@@ -1879,10 +1888,10 @@ namespace AasxPackageLogic
                         childStack, "supplementalSem.Id:",
                         repo: repo,
                         superMenu: superMenu,
-                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
+                        stylePack: StyleForListButtons(stylePack), // CLAUDE
                         // *D* keyHandling: keyHandling,
                         ticketMenu: new AasxMenu()
-                            .AddAction("add-suppl", "Add", icon: IconPool.Add, 
+                            .AddAction("add-suppl", HasCards(stylePack) ? "suppl. semanticId" : "Add", icon: IconPool.Add, 
                                 help: "Add further supplemantalSemanticId element.")
                             .AddAction("delete-last-suppl", "Delete last", icon: IconPool.Delete, 
                                 help: "Delete last supplemantalSemanticId element."),
@@ -1973,7 +1982,8 @@ namespace AasxPackageLogic
                             });
 
                         // small vertical space
-                        if (i < semElem.SupplementalSemanticIds.Count - 1)
+                        // CLAUDE: with cards, already part of the reference
+                        if (!HasCards(stylePack) && i < semElem.SupplementalSemanticIds.Count - 1)
                             AddVerticalSpace(childStack);
                     }
                 }
@@ -2048,6 +2058,7 @@ namespace AasxPackageLogic
                 childStack, repo, qualifiers, "Qualifiers:", // *D* keyHandling: keyHandling,
                 stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
                 actionStr: "Add a Qualifier",
+                actionShort: "Qualifier", // CLAUDE
                 helpText: "Add additional information to the value, concept or meta data of the element.",
                 actionAsync: async (v) =>
                 {
@@ -2416,7 +2427,7 @@ namespace AasxPackageLogic
                     highlightButton: AddKeyListKeys_Button.Existing,
                     addExistingEntities: Aas.Stringification.ToString(Aas.KeyTypes.GlobalReference),
                     relatedReferable: relatedReferable,
-                    stylePack: stylePack?.With( // CLAUDE
+                    stylePack: HasCards(stylePack) ? StyleForReference(stylePack) : stylePack?.With( // CLAUDE
                         buttonOverStyleHi: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Image),
                         buttonOverStyleLo: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Image),
                         buttonPreferenceLo: AnyUiButtonPreference.Image),
@@ -2454,6 +2465,7 @@ namespace AasxPackageLogic
                 stack, repo, dsiec.SourceOfDefinition, "sourceOfDef.:", // *D* keyHandling: keyHandling, 
                 stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleSafeguardAddStandard),
                 actionStr: "Add sourceOfDefinition",
+                actionShort: "sourceOfDefinition", // CLAUDE
                 helpText: "Informal link to a document source defining the concept.",
                 actionAsync: async (v) =>
                 {
@@ -2875,6 +2887,10 @@ namespace AasxPackageLogic
                     }))
             {
                 var isFirstCol = (stylePack == null) || stylePack.HasKeyColumn(); // *D* keyHandling == KeyLabelHandling.FirstColumn;
+                // CLAUDE
+                if (HasCards(stylePack))
+                    AddSmallLabelTo(stack.Add(AddSmallGrid(1, 1, new[] { "*" })), 0, 0,
+                        content: "levelType", labelStyle: stylePack.KeyStyleAbove);
                 var subg = AddSubGrid(stack, isFirstCol ? "levelType:" : "",
                     1, 6, new[] { "#", "#", "#", "#", "*", "#" },
                     paddingCaption: new AnyUiThickness(5, 0, 0, 0),

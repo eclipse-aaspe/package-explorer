@@ -582,7 +582,8 @@ public partial class DispEditAasxEntityMaui : ContentView
         // Text blocks
         _helper.LayoutHints.StyleLabelAboveComplexWidget = new()
         {
-            Margin = new AnyUiThickness(0, 8, 0, 8),
+            // CLAUDE
+            Margin = floatingLabelsMode ? new AnyUiThickness(0, 4, 0, 3) : new AnyUiThickness(0, 8, 0, 8),
             Background = AnyUiBrushes.Transparent,
             Foreground = AnyUiDisplayContextMaui.GetAnyUiBrush(XamlHelpers.GetDynamicRessource("Primary", Colors.Blue))
         };

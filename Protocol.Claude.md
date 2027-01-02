@@ -524,3 +524,19 @@ No code changed. Measured in a trial copy, Windows.
 * New class `ComboBoxLayout` (`maui-src/MauiExplorer/CustomControls/ComboBoxLayout.cs`), used in `AnyUiMaui_RenderRecs.cs` instead of `AbsoluteLayout`. It reports the width of the combo box. Therefore, "valueType" and the floating labels stay as they are. Effective with and without floating labels.
 * Measured on Windows: all combo boxes of Property and MultiLanguageProperty are complete (ExternalReference 155, GlobalReference 145, language 67, valueType 252 as before). When selecting "AnnotatedRelationshipElement", the field gets wider (227), and smaller again afterwards.
 * Open: same width for both type fields of a reference (step 4). Arrow and width on Android (phase b), not tested.
+
+### New look, step 4: references and row of "+" buttons (2027-01-02)
+
+Only with floating labels. With first column, nothing changes: 188 AnyUI trees are identical to the state before.
+
+* `SafeguardAccess` (both variants with a single action): successive "+" buttons share one row (`AddSafeguardButton`, switched by `StylePack.ButtonsInRow`). A recommendation or a field in between starts a new row. The order of the source code is not changed.
+* Short texts without "Add": by default the key ("displayName", "semanticId", "kind"). Otherwise the new parameter `actionShort` ("suppl. semanticId", "Qualifier", "data specification IDs", "sourceOfDefinition").
+* References (`AddKeyListKeys`, `AddKeyReference`): key on its own line, labels "type", "key 1", "value" within the fields, both type fields have the same width (164, longer names need more), distance of 9 before a further reference. The headlines "ValueId" and "Supplemental Semantic IDs" are dropped.
+* Texts in multiple languages: labels "language" and "text" within the fields, button "+ language" in grey.
+* Blue buttons are grey now: adding and deleting of supplemental semanticIds and data specification IDs. "Delete last" is kept, although not in the mock-up.
+* References of Qualifiers, `unitId` and value list pairs have the same buttons as all other references (`StyleForReference`). Before: symbols only, or "More" with text.
+* `referredSemanticId`: "+" button and normal reference instead of the grey bar. `levelType` has a key. `refersTo` and `valueId` of value list pairs had a button without style and only the text "Add".
+
+Checks: MAUI Release and WPF 0 errors, no new warnings in MAUI. Blazor: only the 3 errors known from before. MAUI Debug not built, as Visual Studio was open. Render test: 100 pages without errors, in PC and Phone look. In a trial copy outside the repository: 20 "+" buttons were triggered by program and created the right data, all updated pages equal newly created ones. Not tested: mouse clicks, Android.
+
+Time until visible in ms, Release, median of 7, measured alternately before / after, two rounds: Property 238 / 309 and 328 / 260, Submodel 156 / 164 and 162 / 148, ConceptDescription 170 / 131 and 200 / 449. The values vary a lot (ConceptDescription 139 to 514 in the last run), no clear difference. Number of controls is slightly lower (Property 454 to 448), largest row is unchanged (72).

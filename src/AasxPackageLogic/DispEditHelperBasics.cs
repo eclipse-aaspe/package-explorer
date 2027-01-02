@@ -1168,6 +1168,24 @@ namespace AasxPackageLogic
                 : stylePack.ButtonOverStyleActionDropDown);
 
         /// <summary>
+        /// Style for the buttons above the entries of a list. With cards, the action style is only for
+        /// recommended actions.
+        /// </summary>
+        protected StylePack StyleForListButtons(StylePack stylePack)
+            => stylePack?.With(buttonOverStyle:
+                (HasCards(stylePack) ? LayoutHints.StyleButtonStandard : LayoutHints.StyleButtonAction)
+                    .Modify(preference: AnyUiButtonPreference.Both));
+
+        /// <summary>
+        /// Style for references: "Add existing" is recommended, menus only show the symbol.
+        /// </summary>
+        protected StylePack StyleForReference(StylePack stylePack)
+            => stylePack?.With(
+                buttonOverStyleHi: LayoutHints.StyleButtonAction,
+                buttonOverStyleLo: LayoutHints.StyleButtonStandard,
+                buttonPreferenceLo: AnyUiButtonPreference.Image);
+
+        /// <summary>
         /// Display the key and some buttons in a wrap panel
         /// </summary>
         public AnyUiWrapPanel AddKeyButtons(
@@ -2176,7 +2194,8 @@ namespace AasxPackageLogic
                         setNoWrap: true,
                         verticalCenter: true,
                         labelStyle: stylePack?.KeyStyleAbove,
-                        content: "" + key + ":"),
+                        // CLAUDE: same as for references
+                        content: "" + key + (HasCards(stylePack) ? "" : ":")),
                     colSpan: 2);
 
             // contents?
@@ -2216,7 +2235,9 @@ namespace AasxPackageLogic
                                         AnyUiContextCapability.Blazor, new AnyUiThickness(0, 4, 0, 4),
                                         AnyUiContextCapability.MAUI, new AnyUiThickness(0, 0, 0, 0)),
                                     text: "" + langStr[currentI].Language,
-                                    minWidth: 60,
+                                    // CLAUDE
+                                    minWidth: HasCards(stylePack) ? 84 : 60,
+                                    plateLabelText: HasCards(stylePack) ? "language" : null,
                                     items: AasxLanguageHelper.Languages.GetAllLanguages(nullForAny: true).ToArray(),
                                     isEditable: true,
                                     comboBoxStyle: stylePack?.ComboBoxStyle),
@@ -2251,6 +2272,8 @@ namespace AasxPackageLogic
                             verticalAlignment: AnyUiVerticalAlignment.Center,
                             verticalContentAlignment: AnyUiVerticalAlignment.Center,
                             textBoxStyle: stylePack?.TextBoxStyle,
+                            // CLAUDE
+                            plateLabelText: HasCards(stylePack) ? "text" : null,
                             text: "" + langStr[currentI].Text);
                         AnyUiUIElement.RegisterControl(
                             tbStr,
@@ -2393,13 +2416,17 @@ namespace AasxPackageLogic
                             col: (LayoutHints.PlacementAdd == UILayoutHints.PosOfControl.Bottom) ? 1 : 3,
                             margin: new AnyUiThickness(0, 2, 4, 2),
                             padding: new AnyUiThickness(5, 0, 5, 0),
-                            header: new AnyUiButtonHeader(IconPool.Add, "Add", "Add language string"), 
+                            // CLAUDE
+                            header: new AnyUiButtonHeader(IconPool.Add, HasCards(stylePack) ? "language" : "Add", "Add language string"), 
                             // *D* preference: stylePack?.pref buttonPreferenceHi),
-                            stylePack: stylePack?.With(buttonOverStyle:stylePack.ButtonOverStyleHi)),
+                            // *D* stylePack: stylePack?.With(buttonOverStyle:stylePack.ButtonOverStyleHi)),
+                            stylePack: HasCards(stylePack) ? StyleForListButtons(stylePack)
+                                : stylePack?.With(buttonOverStyle:stylePack.ButtonOverStyleHi)),
                             // *D* buttonOverStyle: buttonOverStyleHi),
                         verticalCenter: true,
                         horizontalAlignment: AnyUiHorizontalAlignment.Left,
-                        colSpan: 1),
+                        // CLAUDE: button shall not influence the width of the language field
+                        colSpan: HasCards(stylePack) ? 2 : 1),
                         async (o) =>
                         {
                             await Task.Yield();
@@ -2585,6 +2612,12 @@ namespace AasxPackageLogic
             return null;
         }
 
+        // CLAUDE
+        /// <summary>
+        /// Both type fields of a reference (reference, key) have the same width. Longer names need more.
+        /// </summary>
+        protected const int MinWidthReferenceType = 164;
+
         public enum AddKeyListKeys_Button { 
             None = 0x0,
             Blank = 0x01,
@@ -2708,10 +2741,21 @@ namespace AasxPackageLogic
             else if (key != null
                 && (stylePack.KeyHandling == KeyLabelHandling.Above || stylePack.KeyHandling == KeyLabelHandling.Above_LabelPlate))
             {
-                AddSmallLabelTo(g, 0, 1,
-                    verticalAlignment: AnyUiVerticalAlignment.Center,
-                    content: "" + key,
-                    labelStyle: stylePack?.KeyStyleAbove);
+                // CLAUDE: does not influence the width of the type field
+                var klb = Set(
+                    AddSmallLabelTo(g, 0, 1,
+                        verticalAlignment: AnyUiVerticalAlignment.Center,
+                        content: HasCards(stylePack) ? key.TrimEnd(':') : "" + key,
+                        labelStyle: stylePack?.KeyStyleAbove),
+                    colSpan: 5);
+                // CLAUDE: distance to fields or further references above, but not to headline and hints
+                if (HasCards(stylePack) && view.Children.Count > 1
+                    && view.Children.Last() is AnyUiFrameworkElement above && !(above is AnyUiHintBubble))
+                {
+                    var m = klb.Margin ?? new AnyUiThickness();
+                    klb.Margin = new AnyUiThickness(
+                        m.Left, m.Top + Math.Max(0, 9 - (above.Margin?.Bottom ?? 0)), m.Right, m.Bottom);
+                }
             }
 
             // presets?
@@ -3139,7 +3183,9 @@ namespace AasxPackageLogic
                                     new AnyUiThickness(2, -1, 0, -1),
                                     AnyUiContextCapability.Blazor, new AnyUiThickness(2, 4, 0, 4)),
                                 text: "" + keys[currentI].Type,
-                                minWidth: 100,
+                                // CLAUDE
+                                minWidth: HasCards(stylePack) ? MinWidthReferenceType : 100,
+                                plateLabelText: HasCards(stylePack) ? $"key {1 + currentI}" : null,
                                 items: Enum.GetNames(typeof(Aas.KeyTypes)),
                                 isEditable: false,
                                 verticalContentAlignment: AnyUiVerticalAlignment.Center,
@@ -3167,6 +3213,8 @@ namespace AasxPackageLogic
                                 new AnyUiThickness(2, 2, 2, 2),
                                 AnyUiContextCapability.Blazor, new AnyUiThickness(6, 1, 2, 1)),
                             text: "" + keys[currentI].Value,
+                            // CLAUDE
+                            plateLabelText: HasCards(stylePack) ? "value" : null,
                             verticalAlignment: AnyUiVerticalAlignment.Center,
                             verticalContentAlignment: AnyUiVerticalAlignment.Center,
                             stylePack: stylePack);
@@ -3265,6 +3313,75 @@ namespace AasxPackageLogic
         // Safeguarding functions (checking if something is null and doing ..)
         //
 
+        // CLAUDE
+        /// <summary>
+        /// Row of buttons, which was added last. Further buttons are placed there, if nothing is in between.
+        /// </summary>
+        private AnyUiWrapPanel _lastSafeguardRow = null;
+
+        // CLAUDE
+        /// <summary>
+        /// Adds the button, which creates missing data. With <c>StylePack.ButtonsInRow</c>, successive buttons
+        /// share one row and only name the attribute.
+        /// </summary>
+        /// <param name="actionShort">Name of the attribute for the button. Default: <c>key</c></param>
+        private void AddSafeguardButton(
+            AnyUiStackPanel view, string key, string actionStr, string actionShort,
+            ModifyRepo repo,
+            Func<int, Task<AnyUiLambdaActionBase>> actionAsync,
+            StylePack stylePack,
+            string helpText,
+            FirstColumnWidth firstColumnWidth)
+        {
+            var inRow = stylePack?.ButtonsInRow == true && !stylePack.HasKeyColumn();
+            var item = new AasxMenuItem(
+                IconPool.Add,
+                name: AdminShellUtil.FilterFriendlyName("add-" + key, fixMoreBlanks: true).ToLower(),
+                header: ((stylePack == null) || stylePack.HasKeyColumn()) ? "Add"
+                        : inRow ? (actionShort ?? key?.Trim().TrimEnd(':')) : actionStr,
+                helpText: helpText);
+
+            if (!inRow)
+            {
+                AddActionPanel(view, key,
+                    superMenu: null,
+                    ticketMenu: new AasxMenu(new[] { item }),
+                    // *D* buttonOverStyle: LayoutHints.StyleButtonAction,
+                    repo: repo, actionAsync: actionAsync,
+                    stylePack: stylePack,
+                    // *D* keyHandling: keyHandling, 
+                    firstColumnWidth: firstColumnWidth);
+                return;
+            }
+
+            if (view == null)
+                return;
+
+            if (_lastSafeguardRow == null || view.Children.LastOrDefault() != _lastSafeguardRow)
+                _lastSafeguardRow = view.Add(new AnyUiWrapPanel()
+                {
+                    Orientation = AnyUiOrientation.Horizontal,
+                    // on the outer region, same distance as between cards
+                    Margin = (stylePack.ButtonOverStyle == LayoutHints.StyleButtonOuterRegion)
+                        ? new AnyUiThickness(0, 0, 0, 6) : new AnyUiThickness(0, 1, 0, 1)
+                });
+
+            var but = new AnyUiButton()
+            {
+                Margin = new AnyUiThickness(0, 2, 4, 2),
+                Padding = new AnyUiThickness(5, 0, 5, 0)
+            };
+            but.ApplyHeader(item.ToButtonHeader());
+            if (stylePack.ButtonOverStyle?.Style != null)
+                but.ApplyAsStyle(stylePack.ButtonOverStyle.Style);
+            // the symbol alone does not tell, what is added
+            but.Preference = AnyUiButtonPreference.Both;
+            _lastSafeguardRow.Add(but);
+
+            AnyUiUIElement.RegisterControl(but,
+                setValueAsync: async (o) => await actionAsync?.Invoke(0));
+        }
+
         public bool SafeguardAccess(
             AnyUiStackPanel view, ModifyRepo repo, object data, string key, 
             string actionStr,
@@ -3272,22 +3389,15 @@ namespace AasxPackageLogic
             StylePack stylePack = null,
             string helpText = "Add empty attribute data",
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
-            FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard)
+            FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard,
+            // CLAUDE
+            string actionShort = null)
         {
             if (repo != null && data == null)
             {
-                AddActionPanel(view, key,
-                    superMenu: null,
-                    ticketMenu: new AasxMenu(new[] { new AasxMenuItem(
-                                        IconPool.Add,
-                                        name: AdminShellUtil.FilterFriendlyName("add-" + key, fixMoreBlanks: true).ToLower(),
-                                        header: ((stylePack == null) || stylePack.HasKeyColumn()) ? "Add" : actionStr,
-                                        helpText: helpText) }),
-                    // *D* buttonOverStyle: LayoutHints.StyleButtonAction,
-                    repo: repo, actionAsync: actionAsync, 
-                    stylePack: stylePack,
-                    // *D* keyHandling: keyHandling, 
-                    firstColumnWidth: firstColumnWidth);
+                // CLAUDE: text and placement depend on style pack
+                AddSafeguardButton(view, key, actionStr, actionShort, repo, actionAsync,
+                    stylePack, helpText, firstColumnWidth);
             }
             return (data != null);
         }
@@ -3300,22 +3410,15 @@ namespace AasxPackageLogic
             StylePack stylePack = null,
             string helpText = "Add empty attribute data",
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
-            FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard)
+            FirstColumnWidth firstColumnWidth = FirstColumnWidth.Standard,
+            // CLAUDE
+            string actionShort = null)
         {
             if (repo != null && lambdaIsNone != null && lambdaIsNone.Invoke() == true)
             {
-                AddActionPanel(view, key,
-                    superMenu: null,
-                    ticketMenu: new AasxMenu(new[] { new AasxMenuItem(
-                                        IconPool.Add,
-                                        name: AdminShellUtil.FilterFriendlyName("add-" + key, fixMoreBlanks: true).ToLower(),
-                                        header: ((stylePack == null) || stylePack.HasKeyColumn()) ? "Add" : actionStr,
-                                        helpText: helpText) }),
-                    // *D* buttonOverStyle: LayoutHints.StyleButtonAction,
-                    repo: repo, actionAsync: actionAsync,
-                    stylePack: stylePack,
-                    // *D* keyHandling: keyHandling, 
-                    firstColumnWidth: firstColumnWidth);
+                // CLAUDE: text and placement depend on style pack
+                AddSafeguardButton(view, key, actionStr, actionShort, repo, actionAsync,
+                    stylePack, helpText, firstColumnWidth);
             }
             
             return (lambdaIsNone != null && lambdaIsNone.Invoke() == false);
