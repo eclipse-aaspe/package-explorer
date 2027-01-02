@@ -1111,7 +1111,8 @@ namespace MauiTestTree
                         return typeof(TransparentPicker);
 
                     if (cntl is AnyUiComboBox cb && cb.BorderRadius.HasValue)
-                        return typeof(AbsoluteLayout);
+                        // CLAUDE: was AbsoluteLayout, arrow was cut off
+                        return typeof(ComboBoxLayout);
                     else
                         return typeof(Picker /* Border */);
                 },

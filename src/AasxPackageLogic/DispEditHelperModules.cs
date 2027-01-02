@@ -129,7 +129,9 @@ namespace AasxPackageLogic
             DispEditInjectAction injectToIdShort = null,
             bool hideExtensions = false,
             AasxMenu superMenu = null,
-            StylePack stylePack = null)
+            StylePack stylePack = null,
+            // CLAUDE
+            AnyUiUIElement elementBelowHeadline = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
@@ -137,16 +139,20 @@ namespace AasxPackageLogic
                 return;
 
             // members
-            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
-                $"{prefix}Referable",
+            // *D* AddHeadlineForIdtaSpec(stack, keyHandling,
+            // CLAUDE
+            stack = AddCard(stack, CardKind.Content,
+                "Referable",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.Referable,
-                LayoutHints.StyleHeadline2AboveHints,
-                "Referables add hierarchical names and descriptions", LayoutHints.StyleHeadlineHints,
-                hintMode: true,
-                bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                stylePack: stylePack);
-                // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
+                // *D* "Referables add hierarchical names and descriptions", LayoutHints.StyleHeadlineHints,
+                // *D* hintMode: true,
+                "Referables add hierarchical names and descriptions",
+                stylePack: stylePack,
+                simpleHeadline: true);
+            if (elementBelowHeadline != null)
+                stack.Add(elementBelowHeadline);
+            // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
                 
             // special case SML ..
             if (parentContainer?.IsIndexed() == true)
@@ -417,17 +423,18 @@ namespace AasxPackageLogic
             // this.AddGroup(stack, "Referable (continue):", levelColors.SubSection);
 
             // members
-            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                $"{prefix}Extensions",
+            // *D* var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            // CLAUDE: entries are placed below the heading card
+            var childStack = AddCard(stack, CardKind.Tinted,
+                $"Extensions ({prefix?.Trim()})",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.HasExtensions,
-                LayoutHints.StyleHeadlineAboveHints,
+                // *D* LayoutHints.StyleHeadlineAboveHints,
                 "Add keyed properietary information to the element.",
-                LayoutHints.StyleHeadlineHints,
-                hintMode: true,
-                bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                borderStyle: LayoutHints.StyleBorderedBox,
-                stylePack: stylePack?.With(LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image))); // CLAUDE
+                // *D* hintMode: true,
+                // *D* borderStyle: LayoutHints.StyleBorderedBox,
+                // *D* stylePack: stylePack?.With(LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image))); // CLAUDE
+                stylePack: stylePack);
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
 
             var allowAddBlank = true;
@@ -438,7 +445,9 @@ namespace AasxPackageLogic
                 (v) => { referable.Extensions = v; },
                 relatedReferable: referable,
                 allowAddBlank: allowAddBlank,
-                stylePack: stylePack);
+                stylePack: stylePack,
+                // CLAUDE
+                entryStack: stack);
             // *D* keyHandling: keyHandling);
 
             // Extensions (at the end to make them not so much impressive!)
@@ -447,7 +456,9 @@ namespace AasxPackageLogic
                 setOutput: (v) => { referable.Extensions = v; },
                 withoutActionPanel: allowAddBlank,
                 relatedReferable: referable, superMenu: superMenu,
-                stylePack: stylePack);
+                stylePack: stylePack,
+                // CLAUDE
+                entryStack: stack);
                 // *D* keyHandling: keyHandling);
 
 		}
@@ -457,20 +468,29 @@ namespace AasxPackageLogic
             Aas.IReferable referable,
             AasIdentifiableSideInfo si,
             string key,
-            AasxMenu superMenu = null)
+            AasxMenu superMenu = null,
+            // CLAUDE
+            StylePack stylePack = null)
         {
             // access
             if (stack == null || si == null)
                 return;
 
-            this.AddGroup(stack, $"{key} is provided by an Endpoint of dynamic fetch environment",
-                    this.levelColors.SubSection);
+            // CLAUDE
+            var infoText = $"{key} is provided by an Endpoint of dynamic fetch environment";
+            if (HasCards(stylePack))
+                stack = AddCard(stack, CardKind.Content, "Endpoint", hint: infoText, stylePack: stylePack);
+            else
+            {
+                stylePack = null;
+                this.AddGroup(stack, infoText, this.levelColors.SubSection);
+            }
 
-            AddKeyValue(stack, "StubLevel", "" + si.StubLevel.ToString(), repo: null);
-            AddKeyValue(stack, "IdShort", "" + si.IdShort, repo: null);
-            AddKeyValue(stack, "Id", "" + si.Id, repo: null);
+            AddKeyValue(stack, "StubLevel", "" + si.StubLevel.ToString(), repo: null, stylePack: stylePack);
+            AddKeyValue(stack, "IdShort", "" + si.IdShort, repo: null, stylePack: stylePack);
+            AddKeyValue(stack, "Id", "" + si.Id, repo: null, stylePack: stylePack);
 
-            AddKeyValue(stack, "Id endpoint", "" + si.Id, repo: null,
+            AddKeyValue(stack, "Id endpoint", "" + si.Id, repo: null, stylePack: stylePack, // CLAUDE
                 auxButtons: new AnyUiButtonHeaderList("Copy"),
                 auxButtonLambdaAsync: async (i) => {
                     await context?.ClipboardSetAsync(new AnyUiClipboardData(
@@ -481,7 +501,7 @@ namespace AasxPackageLogic
                 },
                 auxButtonOverride: true);
 
-            AddKeyValue(stack, "Queried endpoint", "" + si.QueriedEndpoint?.ToString(), repo: null,
+            AddKeyValue(stack, "Queried endpoint", "" + si.QueriedEndpoint?.ToString(), repo: null, stylePack: stylePack, // CLAUDE
                 auxButtons: new AnyUiButtonHeaderList("Copy"),
                 auxButtonLambdaAsync: async (i) => {
                     if (si.QueriedEndpoint == null)
@@ -499,7 +519,7 @@ namespace AasxPackageLogic
                 },
                 auxButtonOverride: true);
 
-            AddKeyValue(stack, "Designated endpoint", "" + si.DesignatedEndpoint?.ToString(), repo: null,
+            AddKeyValue(stack, "Designated endpoint", "" + si.DesignatedEndpoint?.ToString(), repo: null, stylePack: stylePack, // CLAUDE
                 auxButtons: new AnyUiButtonHeaderList("Copy"),
                 auxButtonLambdaAsync: async (i) => {
                     if (si.DesignatedEndpoint == null)
@@ -520,14 +540,20 @@ namespace AasxPackageLogic
         
         public void DisplayOrEditEntityMissingSideInfo(
             AnyUiStackPanel stack, 
-            string key)
+            string key,
+            // CLAUDE
+            StylePack stylePack = null)
         {
             // access
             if (key == null)
                 return;
 
-            this.AddGroup(stack, $"{key} could be provided by an Endpoint of a dynamic fetch environment",
-                    this.levelColors.SubSection);
+            // CLAUDE
+            var infoText = $"{key} could be provided by an Endpoint of a dynamic fetch environment";
+            if (HasCards(stylePack))
+                stack = AddCard(stack, CardKind.Tinted, "Endpoint", hint: infoText, stylePack: stylePack);
+            else
+                this.AddGroup(stack, infoText, this.levelColors.SubSection);
 
             AddInfoText(stack, $"However, the {key} data is not present! Reasons could be a wrong or missing"
                 + $" Reference or a missing access information.");
@@ -543,7 +569,9 @@ namespace AasxPackageLogic
             Aas.IReferable relatedReferable = null,
             bool withoutActionPanel = false,
             AasxMenu superMenu = null,
-            StylePack stylePack = null)
+            StylePack stylePack = null,
+            // CLAUDE
+            AnyUiStackPanel entryStack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
@@ -571,7 +599,9 @@ namespace AasxPackageLogic
                         extensions,
                         setOutput,
                         relatedReferable: relatedReferable, superMenu: superMenu,
-                        stylePack: stylePack);
+                        stylePack: stylePack,
+                        // CLAUDE
+                        entryStack: entryStack);
                         // *D* keyHandling: keyHandling);
             }
         }
@@ -598,15 +628,18 @@ namespace AasxPackageLogic
             var idReadOnly = isDynEnv && identifiable.Id?.HasContent() == true;
 
             // members
-            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
-                $"{prefix}Identifiable",
+            // *D* AddHeadlineForIdtaSpec(stack, keyHandling,
+            // CLAUDE
+            var region = stack;
+            stack = AddCard(region, CardKind.Content,
+                "Identifiable",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.Identifiable,
-                LayoutHints.StyleHeadline2AboveHints,
-                "Identifiables have a worldwide unique id and are the head of Referable hierarchies", LayoutHints.StyleHeadlineHints,
-                hintMode: true,
-                bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                stylePack: stylePack);
+                // *D* "Identifiables have a worldwide unique id and are the head of Referable hierarchies", LayoutHints.StyleHeadlineHints,
+                // *D* hintMode: true,
+                "Identifiables have a worldwide unique id and are the head of Referable hierarchies",
+                stylePack: stylePack,
+                simpleHeadline: true);
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             // id
@@ -642,7 +675,9 @@ namespace AasxPackageLogic
                         identifiable.Id = "";
                         this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
                         return new AnyUiLambdaActionRedrawEntity();
-                    }))
+                    },
+                    // CLAUDE
+                    stylePack: HasCards(stylePack) ? StyleForAddButton(stylePack) : null))
             {
                 AddKeyValue(
                     stack, "id", identifiable.Id, null, 
@@ -737,6 +772,34 @@ namespace AasxPackageLogic
 
             // Administration
 
+            // CLAUDE: own card, which also exists without data. With first column, only with data.
+            // Allow administrative information to be deleted again
+            Func<AnyUiStackPanel> addAdministrationCard = () => AddCard(region, CardKind.Content,
+                "Administrative information",
+                AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
+                AasxPredefinedConcepts.IdtaSpecs.Concept.AdministrativeInformation,
+                "Provide some information about the state and creation of the Identifiable data.",
+                stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
+                    "More options in context menu.", preference: AnyUiButtonPreference.None),
+                auxContextMenuHeaders: (identifiable.Administration == null) ? null
+                    : new AnyUiContextMenuHeaderList(new[] {
+                        new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
+                    }),
+                auxContextLambdaAsync: async (o) =>
+                {
+                    await Task.Yield();
+                    if (o is int i && i == 0)
+                    {
+                        identifiable.Administration = null;
+                        this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
+                        return new AnyUiLambdaActionRedrawEntity();
+                    }
+                    return new AnyUiLambdaActionNone();
+                });
+            if (HasCards(stylePack))
+                stack = addAdministrationCard();
+
             this.AddHintBubble(stack, hintMode, new[] {
                 new HintCheck(
                     () => { return identifiable.Administration == null; },
@@ -766,37 +829,28 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
-                // Allow administrative information to be deleted again
-                var childStack2 = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,                    
-                    "AdministrativeInformation",
-                    AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
-                    AasxPredefinedConcepts.IdtaSpecs.Concept.AdministrativeInformation,
-                    LayoutHints.StyleHeadlineAboveHints,
-                    "Provide some information about the state and creation of the Identifiable data.", LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop), // CLAUDE
+                // *D* var childStack2 = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                    // *D* LayoutHints.StyleHeadlineAboveHints,
+                    // *D* "Provide some information about the state and creation of the Identifiable data.", LayoutHints.StyleHeadlineHints,
+                    // *D* hintMode: true,
+                    // *D* borderStyle: LayoutHints.StyleBorderedBox,
+                    // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop), // CLAUDE
                     // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
-                    auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
-                        "More options in context menu.", preference: AnyUiButtonPreference.None),
-                    auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
-                        new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
-                    }),
-                    auxContextLambdaAsync: async (o) =>
-                    {
-                        await Task.Yield();
-                        if (o is int i && i == 0)
-                        {
-                            identifiable.Administration = null;
-                            this.AddDiaryEntry(identifiable, new DiaryEntryStructChange());
-                            return new AnyUiLambdaActionRedrawEntity();
-                        }
-                        return new AnyUiLambdaActionNone();
-                    });
+                // CLAUDE
+                var childStack2 = HasCards(stylePack) ? stack : addAdministrationCard();
+
+                // version and revision side by side
+                AnyUiStackPanel versionStack = childStack2, revisionStack = childStack2;
+                if (HasCards(stylePack))
+                {
+                    var g = AddSmallGrid(1, 2, new[] { "*", "*" });
+                    childStack2.Add(g);
+                    versionStack = g.AddAt(new AnyUiStackPanel(), 0, 0);
+                    revisionStack = g.AddAt(new AnyUiStackPanel(), 0, 1);
+                }
 
                 AddKeyValue(
-                    childStack2, "version", identifiable.Administration.Version,
+                    versionStack, "version", identifiable.Administration.Version,
                     null, repo,
                     containingObject: identifiable.Administration,
                     stylePack: stylePack,
@@ -813,7 +867,7 @@ namespace AasxPackageLogic
                     keyVertCenter: true);
 
                 AddKeyValue(
-                    childStack2, "revision", identifiable.Administration.Revision,
+                    revisionStack, "revision", identifiable.Administration.Revision,
                     null, repo,
                     containingObject: identifiable.Administration,
                     stylePack: stylePack,
@@ -920,6 +974,12 @@ namespace AasxPackageLogic
             // members
             // this.AddGroup(stack, "HasDataSpecification (Reference):", levelColors.SubSection);
 
+            // CLAUDE: with data, a card of its own. Without data, only a button on the outer region.
+            if (HasCards(stylePack) && hasDataSpecification != null)
+                stack = AddCard(stack, CardKind.Content, "Data specification IDs",
+                    hint: "Identification of data specifications, which are not part of the metamodel.",
+                    stylePack: stylePack);
+
             // hasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
             this.AddHintBubble(stack, hintMode, new[] {
                 new HintCheck(
@@ -937,7 +997,7 @@ namespace AasxPackageLogic
                     severityLevel: HintCheck.Severity.Notice) });
             if (this.SafeguardAccess(
                     stack, this.repo, hasDataSpecification, "DataSpecification:", // *D* keyHandling: keyHandling,
-                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+                    stylePack: StyleForAddButton(stylePack, onOuterRegion: true), // CLAUDE
                     actionStr: "Add data specification IDs",
                     helpText: "Add identification of data specification, which are not part of the metamodel.",
                     actionAsync: async (v) =>
@@ -951,7 +1011,9 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
-                AddHeadline(stack, // *D* keyHandling,
+                // CLAUDE
+                if (!HasCards(stylePack))
+                    AddCardHeadline(stack,
                     "Data specification IDs",
                     stylePack: stylePack,
                     headingStyle: Set(LayoutHints.StyleHeadingItems, margin: new AnyUiThickness(0)),
@@ -1063,7 +1125,9 @@ namespace AasxPackageLogic
                                     hasDataSpecification[currentI].DataSpecificationContent = 
                                         new DataSpecificationBlank();
                                 return new AnyUiLambdaActionRedrawEntity();
-                            }))
+                            },
+                            // CLAUDE
+                            stylePack: HasCards(stylePack) ? StyleForAddButton(stylePack) : null))
                         {
                             this.AddKeyReference(
                                 stack, String.Format("dataSpec.[{0}]", i),
@@ -1122,7 +1186,9 @@ namespace AasxPackageLogic
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
             bool suppressNoEdsWarning = false,
-            StylePack stylePack = null)
+            StylePack stylePack = null,
+            // CLAUDE
+            AnyUiStackPanel entryStack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
@@ -1241,27 +1307,39 @@ namespace AasxPackageLogic
             {
                 for (int i = 0; i < hasDataSpecification.Count; i++)
                 {
-                    // Make a border around each (lengthy) data spec
-                    var childStack = AddBorderedGroup(stack, // *D* keyHandling,                    
-                        $"Reference for the data specification #{1 + i}",
-                        LayoutHints.StyleHeadlineAboveHints,
-                        "References and attributes for data template outside the meta-model.", LayoutHints.StyleHeadlineHints,
-                        hintMode: true,
-                        bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                        borderStyle: LayoutHints.StyleBorderedBox,
-                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop), // CLAUDE
+                    // *D* var childStack = AddBorderedGroup(stack, keyHandling,
+                        // *D* LayoutHints.StyleHeadlineAboveHints,
+                        // *D* "References and attributes for data template outside the meta-model.", LayoutHints.StyleHeadlineHints,
+                        // *D* hintMode: true,
+                        // *D* borderStyle: LayoutHints.StyleBorderedBox,
+                        // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop), // CLAUDE
                         // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
+                    // Make a card for each (lengthy) data spec
+                    // CLAUDE
+                    int currentI = i;
+                    var childStack = AddCard(entryStack ?? stack, CardKind.Content,
+                        $"Reference for data specification #{1 + i}",
+                        hint: "References and attributes for data template outside the meta-model.",
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                        // was not shown before, as there was no button. Therefore no change for the first column.
+                        auxContextButtonHeader: !HasCards(stylePack) ? null
+                            : new AnyUiButtonHeader(IconPool.MoreVert, "More", "More options in context menu."),
                         auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
-                        new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
+                            new AnyUiContextMenuHeaderIconSource(0, IconPool.Delete, "Delete"),
                         }),
                         auxContextLambdaAsync: async (o) =>
                         {
                             await Task.Yield();
-                            return new AnyUiLambdaActionNone();
+                            if (!(o is int ti && ti == 0) || currentI >= hasDataSpecification.Count)
+                                return new AnyUiLambdaActionNone();
+                            hasDataSpecification.RemoveAt(currentI);
+                            if (hasDataSpecification.Count < 1)
+                                setOutput?.Invoke(null);
+                            this.AddDiaryEntry(relatedReferable, new DiaryEntryStructChange());
+                            return new AnyUiLambdaActionRedrawEntity();
                         });
 
                     // Reference
-                    int currentI = i;
                     if (SafeguardAccess(
                         childStack, this.repo, hasDataSpecification[i].DataSpecification, "DataSpecification:", 
                         // *D* keyHandling: keyHandling,
@@ -1328,7 +1406,8 @@ namespace AasxPackageLogic
                                         hasDataSpecification[i].DataSpecificationContent) != cntByDs;
 
                         this.AddHintBubble(
-                            stack, hintMode,
+                            // CLAUDE
+                            childStack, hintMode,
                             new[] {
                             new HintCheck(
                                 () => cntNone,
@@ -1387,12 +1466,14 @@ namespace AasxPackageLogic
                     // Display something
                     if (!foundContent)
                     {
-                        AddHeadline(childStack, // *D* keyHandling,
+                        // *D* AddHeadline(childStack, keyHandling,
+                        // CLAUDE
+                        AddCardHeadline(childStack,
                             "No further content available!",
-                            LayoutHints.StyleHeadlineAboveHints,
-                            "For external reference, no attribute template is supported.",
-                            LayoutHints.StyleHeadlineHints,
-                            hintMode: true,
+                            // *D* LayoutHints.StyleHeadlineAboveHints,
+                            // *D* hintMode: true,
+                            hint: "For external reference, no attribute template is supported.",
+                            headingStyle: LayoutHints.StyleHeadlineAboveHints,
                             stylePack: stylePack,
                             bodyMargin: LayoutHints.BodyMarginLargeOrd);
                     }
@@ -1418,10 +1499,16 @@ namespace AasxPackageLogic
             if (stack == null)
                 return;
 
+            // CLAUDE: with data, a card of its own. Without data, only a button on the outer region.
+            if (HasCards(stylePack) && references != null)
+                stack = AddCard(stack, CardKind.Content, entityName,
+                    hint: "Reference to an external definition the concept is compatible to or was derived from.",
+                    stylePack: stylePack);
+
             // hasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
             if (this.SafeguardAccess(
                     stack, this.repo, references, $"{entityName}:", // *D* keyHandling: keyHandling,
-                    stylePack: stylePack?.With(buttonOverStyle: stylePack.ButtonOverStyleActionDropDown),
+                    stylePack: StyleForAddButton(stylePack, onOuterRegion: true), // CLAUDE
                     helpText: "Reference to an external definition the concept is compatible to or was derived from.",
                     actionStr: $"Add {entityName} element",
                     actionAsync: async (v) =>
@@ -1432,7 +1519,9 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
-                this.AddGroup(stack, $"{entityName}:", levelColors.SubSection);
+                // CLAUDE
+                if (!HasCards(stylePack))
+                    this.AddGroup(stack, $"{entityName}:", levelColors.SubSection);
 
                 if (editMode)
                 {
@@ -1565,17 +1654,17 @@ namespace AasxPackageLogic
                 return;
 
             // members
-            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
-                "Kind of model information",
+            // *D* AddHeadlineForIdtaSpec(stack, keyHandling,
+            // CLAUDE
+            stack = AddCard(stack, CardKind.Content,
+                "Kind",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.HasKind,
-                LayoutHints.StyleHeadline2AboveHints,
                 "Determines if the Submodel is used for a Submodel template specification or for representing " +
                     "instance date of an asset type, instance, ..",
-                LayoutHints.StyleHeadlineHints,
-                hintMode: true,
-                bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                stylePack: stylePack);
+                // *D* hintMode: true,
+                stylePack: stylePack,
+                simpleHeadline: true);
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             this.AddHintBubble(stack, hintMode, new[] {
@@ -1597,8 +1686,9 @@ namespace AasxPackageLogic
                     await Task.Yield();
                     setOutput?.Invoke(Aas.ModellingKind.Instance);
                     return new AnyUiLambdaActionRedrawEntity();
-                }
-                ))
+                },
+                // CLAUDE
+                stylePack: HasCards(stylePack) ? StyleForAddButton(stylePack) : null))
             {
                 AddKeyValue(
                     stack, "kind", Aas.Stringification.ToString(kind), null, repo,
@@ -1644,18 +1734,18 @@ namespace AasxPackageLogic
             //
 
             // members
-            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                "Semantics information",
+            // *D* var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            // CLAUDE
+            var childStack = AddCard(stack, CardKind.Content,
+                "Semantics",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.HasSemantics,
-                LayoutHints.StyleHeadlineAboveHints,
+                // *D* LayoutHints.StyleHeadlineAboveHints,
                 "Identifies the semantic definition of a Submodel or SubmodelElement by referring to an " +
                     "underlying, worldwide unique, concept of a known concept repository.",
-                LayoutHints.StyleHeadlineHints,
-                hintMode: true,
-                bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                borderStyle: LayoutHints.StyleBorderedBox,
-                stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
+                // *D* hintMode: true,
+                // *D* borderStyle: LayoutHints.StyleBorderedBox,
+                stylePack: stylePack);
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
             // hint
@@ -1774,7 +1864,9 @@ namespace AasxPackageLogic
                         return new AnyUiLambdaActionRedrawEntity();
                     }))
             {
-                AddHeadline(childStack, // *D* keyHandling,
+                // *D* AddHeadline(childStack, keyHandling,
+                // CLAUDE
+                AddCardHeadline(childStack,
                     "Supplemental Semantic IDs",
                     stylePack: stylePack,
                     headingStyle: Set(LayoutHints.StyleHeadingItems, margin: new AnyUiThickness(0)),
@@ -1906,22 +1998,24 @@ namespace AasxPackageLogic
                 return;
 
             // members
-            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                $"{prefix}Qualifier information",
+            // *D* var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            // CLAUDE: entries are placed below the heading card
+            var childStack = AddCard(stack, CardKind.Tinted,
+                $"Qualifiers ({prefix?.Trim()})",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.Qualifiable,
-                LayoutHints.StyleHeadlineAboveHints,
+                // *D* LayoutHints.StyleHeadlineAboveHints,
                 "Make additional statements on the value, concept or further meta data of the qualified element.",
-                LayoutHints.StyleHeadlineHints,
-                hintMode: true,
-                bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                borderStyle: LayoutHints.StyleBorderedBox,
+                // *D* hintMode: true,
+                // *D* borderStyle: LayoutHints.StyleBorderedBox,
                 stylePack: stylePack?.With( // CLAUDE
                     buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image)),
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
                 auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                         "More options in context menu."),
-                auxContextMenuHeaders: new AnyUiContextMenuHeaderList(new[] {
+                // CLAUDE: menu only, if there are Qualifiers. First column as before.
+                auxContextMenuHeaders: (HasCards(stylePack) && !(qualifiers?.Count > 0)) ? null
+                : new AnyUiContextMenuHeaderList(new[] {
                     new AnyUiContextMenuHeaderIconSource(0, IconPool.Migrate, "Migrate to Extensions"),
                 }),
                 auxContextLambdaAsync: async (o) =>
@@ -1967,7 +2061,9 @@ namespace AasxPackageLogic
                     childStack, repo,
                     qualifiers, () => setOutput(null),
                     relatedReferable: relatedReferable, superMenu: superMenu,
-                    stylePack: stylePack);
+                    stylePack: stylePack,
+                    // CLAUDE
+                    entryStack: stack);
                     // *D* keyHandling: keyHandling);
             }
 
@@ -2032,14 +2128,16 @@ namespace AasxPackageLogic
 
             // members
             // *D* this.AddGroup(stack, "Data Specification Content IEC61360:", levelColors.SubSection);
-            AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
-                    "Content for IEC 61360 and ISO 13854 concepts",
+            // *D* AddHeadlineForIdtaSpec(stack, keyHandling,
+            // CLAUDE
+            AddCardHeadline(stack,
+                    "Content for IEC 61360",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part3a,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.IEC61360,
-                    LayoutHints.StyleHeadlineAboveHints,
+                    // *D* LayoutHints.StyleHeadlineAboveHints,
                     "Attributes defined by the data specification template for IEC 61360 properties.",
-                    LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
+                    // *D* hintMode: true,
+                    headingStyle: LayoutHints.StyleHeadlineAboveHints,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
 
@@ -2664,14 +2762,16 @@ namespace AasxPackageLogic
                     }))
             {
                 // *D* this.AddGroup(stack, "IEC61360 value list items", levelColors.SubSection);
-                AddHeadlineForIdtaSpec(stack, // *D* keyHandling,
+                // *D* AddHeadlineForIdtaSpec(stack, keyHandling,
+                // CLAUDE
+                AddCardHeadline(stack,
                     "Value list pairs",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part3a,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.ValueListAttributes,
-                    LayoutHints.StyleHeadlineAboveHints,
+                    // *D* LayoutHints.StyleHeadlineAboveHints,
                     "Value list pairs constitute an enumeration type for a IEC 61360 concept.",
-                    LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
+                    // *D* hintMode: true,
+                    headingStyle: LayoutHints.StyleHeadlineAboveHints,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
                     stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
 

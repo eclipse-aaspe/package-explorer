@@ -359,6 +359,16 @@ namespace AasxPackageLogic
         /// Space around a further headline within a card
         /// </summary>
         public AnyUiThickness MarginInnerHeadline = null;
+
+        /// <summary>
+        /// Context menu right of the headline of a card
+        /// </summary>
+        public AnyUiButtonOverStyle StyleButtonCardHeadline = new();
+
+        /// <summary>
+        /// Button, which is placed directly on the outer region
+        /// </summary>
+        public AnyUiButtonOverStyle StyleButtonOuterRegion = new();
     }
 
     //
@@ -946,16 +956,28 @@ namespace AasxPackageLogic
             Func<object, Task<AnyUiLambdaActionBase>> headingLinkLambda,
             AnyUiButtonHeader auxContextButtonHeader = null,
             AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
-            Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null)
+            Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null,
+            AnyUiFrameworkElement iconElement = null)
         {
-            // heading, link, hint, context menu
-            var g = AddSmallGrid(2, 4, new[] { "#", "#", "*", "#" }, margin: margin);
+            // heading, link, hint, context menu, icon (on the left)
+            var g = (iconElement == null)
+                ? AddSmallGrid(2, 4, new[] { "#", "#", "*", "#" }, margin: margin)
+                : AddSmallGrid(2, 5, new[] { "#", "#", "#", "*", "#" }, margin: margin);
+            var col = 0;
+            if (iconElement != null)
+            {
+                AnyUiGrid.SetRow(iconElement, 0);
+                AnyUiGrid.SetColumn(iconElement, 0);
+                AnyUiGrid.SetRowSpan(iconElement, 2);
+                g.Children.Add(iconElement);
+                col = 1;
+            }
 
-            var label = AddSmallLabelTo(g, 0, 0, content: heading, labelStyle: headingStyle, verticalCenter: true);
+            var label = AddSmallLabelTo(g, 0, col, content: heading, labelStyle: headingStyle, verticalCenter: true);
 
             if (headingLinkLambda != null)
                 AnyUiUIElement.RegisterControl(
-                    AddSmallLabelTo(g, 0, 1, content: null,
+                    AddSmallLabelTo(g, 0, col + 1, content: null,
                         imageSourceFont: IconPool.Link.Modify(color: AnyUiIconColor.Intense),
                         margin: new AnyUiThickness(8, headingStyle?.Margin?.Top ?? 0, 0, 0),
                         labelStyle: headingStyle, textAsHyperLink: true, verticalCenter: true),
@@ -964,7 +986,8 @@ namespace AasxPackageLogic
             if (hint?.HasContent() == true)
             {
                 if (stylePack.HintPlacement == HeadlineHintPlacement.Right)
-                    AddSmallLabelTo(g, 0, 2, content: hint, labelStyle: LayoutHints.StyleCardHint,
+                    // *D* AddSmallLabelTo(g, 0, 2, content: hint, labelStyle: LayoutHints.StyleCardHint,
+                    AddSmallLabelTo(g, 0, col + 2, content: hint, labelStyle: LayoutHints.StyleCardHint,
                         margin: new AnyUiThickness(8, headingStyle?.Margin?.Top ?? 0, 8, headingStyle?.Margin?.Bottom ?? 0),
                         wrapping: AnyUiTextWrapping.Wrap, verticalCenter: true);
                 else
@@ -972,7 +995,8 @@ namespace AasxPackageLogic
                     // the space below the heading moves below the hint
                     var m = headingStyle?.Margin ?? new AnyUiThickness();
                     label.Margin = new AnyUiThickness(m.Left, m.Top, m.Right, 0);
-                    Set(AddSmallLabelTo(g, 1, 0, content: hint, labelStyle: LayoutHints.StyleCardHint,
+                    // *D* Set(AddSmallLabelTo(g, 1, 0, content: hint, labelStyle: LayoutHints.StyleCardHint,
+                    Set(AddSmallLabelTo(g, 1, col, content: hint, labelStyle: LayoutHints.StyleCardHint,
                         margin: new AnyUiThickness(m.Left, 0, 0, m.Bottom),
                         wrapping: AnyUiTextWrapping.Wrap), colSpan: 3);
                 }
@@ -980,10 +1004,10 @@ namespace AasxPackageLogic
 
             if (auxContextButtonHeader != null && auxContextMenuHeaders != null && auxContextLambdaAsync != null)
                 Set(AddSmallContextMenuItemTo(
-                        g, 0, 3,
+                        g, 0, col + 3,
                         header: auxContextButtonHeader,
                         menuHeaders: auxContextMenuHeaders,
-                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
+                        stylePack: stylePack.With(buttonOverStyle: LayoutHints.StyleButtonCardHeadline),
                         menuItemLambdaAsync: auxContextLambdaAsync),
                     rowSpan: 2);
 
@@ -1023,6 +1047,15 @@ namespace AasxPackageLogic
         }
 
         /// <summary>
+        /// Adds the card for the action buttons, to be placed first in the region. If keys are in the first
+        /// column, nothing is added and <c>view</c> is returned.
+        /// </summary>
+        public AnyUiStackPanel AddActionsCard(AnyUiStackPanel view, AnyUiStackPanel region, StylePack stylePack)
+            => HasCards(stylePack)
+                ? AddCard(region, CardKind.Content, "Actions", stylePack: stylePack)
+                : view;
+
+        /// <summary>
         /// Adds a card to the region. Cards are not to be nested. Returns the view for the content of the
         /// card. If keys are in the first column, a normal group is added and <c>view</c> is returned.
         /// </summary>
@@ -1041,6 +1074,7 @@ namespace AasxPackageLogic
             AnyUiButtonHeader auxContextButtonHeader = null,
             AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
             Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null,
+            AnyUiFrameworkElement iconElement = null,
             AnyUiSelectableTextBlock headingStyle = null,
             AnyUiThickness bodyMargin = null,
             bool simpleHeadline = false)
@@ -1065,6 +1099,7 @@ namespace AasxPackageLogic
                 return AddBorderedGroup(view, heading,
                     headingStyle ?? LayoutHints.StyleHeadlineAboveHints,
                     hint, LayoutHints.StyleHeadlineHints,
+                    iconElement: iconElement,
                     bodyMargin: bodyMargin ?? LayoutHints.BodyMarginLargeLarge,
                     borderStyle: LayoutHints.StyleBorderedBox,
                     stylePack: stylePack,
@@ -1087,7 +1122,7 @@ namespace AasxPackageLogic
                 content.Add(CreateCardHeadline(
                     heading, LayoutHints.StyleCardHeadline, hint, stylePack, margin: null,
                     LambdaShowIdtaSpec(part, concept),
-                    auxContextButtonHeader, auxContextMenuHeaders, auxContextLambdaAsync));
+                    auxContextButtonHeader, auxContextMenuHeaders, auxContextLambdaAsync, iconElement));
 
             return content;
         }
@@ -1097,24 +1132,40 @@ namespace AasxPackageLogic
         /// </summary>
         /// <param name="headingStyle">Only for first column</param>
         /// <param name="bodyMargin">Only for first column</param>
+        /// <param name="simpleHeadline">Only for first column. Headline without line.</param>
         public void AddCardHeadline(AnyUiStackPanel view,
             string heading,
             AasxPredefinedConcepts.IdtaSpecs.Part? part = null,
             AasxPredefinedConcepts.IdtaSpecs.Concept? concept = null,
             string hint = null,
             StylePack stylePack = null,
+            AnyUiButtonHeader auxContextButtonHeader = null,
+            AnyUiContextMenuHeaderList auxContextMenuHeaders = null,
+            Func<object, Task<AnyUiLambdaActionBase>> auxContextLambdaAsync = null,
             AnyUiSelectableTextBlock headingStyle = null,
-            AnyUiThickness bodyMargin = null)
+            AnyUiThickness bodyMargin = null,
+            bool simpleHeadline = true)
         {
             if (!HasCards(stylePack))
                 AddCard(view, CardKind.Content, heading, part, concept, hint, stylePack,
-                    headingStyle: headingStyle, bodyMargin: bodyMargin, simpleHeadline: true);
+                    auxContextButtonHeader, auxContextMenuHeaders, auxContextLambdaAsync,
+                    headingStyle: headingStyle, bodyMargin: bodyMargin, simpleHeadline: simpleHeadline);
             else
                 view?.Add(CreateCardHeadline(
                     heading, LayoutHints.StyleCardHeadline, hint, stylePack,
                     margin: LayoutHints.MarginInnerHeadline,
-                    headingLinkLambda: LambdaShowIdtaSpec(part, concept)));
+                    LambdaShowIdtaSpec(part, concept),
+                    auxContextButtonHeader, auxContextMenuHeaders, auxContextLambdaAsync));
         }
+
+        /// <summary>
+        /// Style for a button, which adds optional data. If placed directly on the outer region, it gets
+        /// a white border.
+        /// </summary>
+        protected StylePack StyleForAddButton(StylePack stylePack, bool onOuterRegion = false)
+            => stylePack?.With(buttonOverStyle: (onOuterRegion && HasCards(stylePack))
+                ? LayoutHints.StyleButtonOuterRegion
+                : stylePack.ButtonOverStyleActionDropDown);
 
         /// <summary>
         /// Display the key and some buttons in a wrap panel
@@ -2653,7 +2704,9 @@ namespace AasxPackageLogic
                         content: "" + key + ":",
                         labelStyle: stylePack?.KeyStyleLeft);
             }
-            else if (stylePack.KeyHandling == KeyLabelHandling.Above || stylePack.KeyHandling == KeyLabelHandling.Above_LabelPlate)
+            // CLAUDE: no key, if the headline of the card is sufficient
+            else if (key != null
+                && (stylePack.KeyHandling == KeyLabelHandling.Above || stylePack.KeyHandling == KeyLabelHandling.Above_LabelPlate))
             {
                 AddSmallLabelTo(g, 0, 1,
                     verticalAlignment: AnyUiVerticalAlignment.Center,

@@ -980,7 +980,9 @@ namespace AasxPackageLogic
 			string[] addPresetNames = null, List<Aas.IKey>[] addPresetKeyLists = null,
 			Aas.IReferable relatedReferable = null,
 			AasxMenu superMenu = null,
-			StylePack stylePack = null)
+			StylePack stylePack = null,
+			// CLAUDE
+			AnyUiStackPanel entryStack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
 		{
 			// access
@@ -1180,9 +1182,16 @@ namespace AasxPackageLogic
 						};
 					}
 
-					this.AddGroup(stack, $"SAMM extension [{i + 1}]: {sammType.Name}",
-						levelColors.SubSection.Bg, levelColors.SubSection.Fg,
-						iconElement: iconElem);
+					// CLAUDE
+					var recordStack = stack;
+					if (HasCards(stylePack))
+						recordStack = AddCard(entryStack ?? stack, CardKind.Content,
+							$"SAMM extension {i + 1}: {sammType.Name}",
+							stylePack: stylePack, iconElement: iconElem);
+					else
+						this.AddGroup(stack, $"SAMM extension [{i + 1}]: {sammType.Name}",
+							levelColors.SubSection.Bg, levelColors.SubSection.Fg,
+							iconElement: iconElem);
 
 					// get instance data
 					Samm.ModelElement sammInst = null;
@@ -1192,7 +1201,7 @@ namespace AasxPackageLogic
 						sammInst = Activator.CreateInstance(sammType, new object[] { }) as Samm.ModelElement;
 						if (sammInst == null)
 						{
-							stack.Add(new AnyUiLabel() { Content = "(unable to create instance data)" });
+							recordStack.Add(new AnyUiLabel() { Content = "(unable to create instance data)" });
 							continue;
 						}
 					}
@@ -1217,7 +1226,7 @@ namespace AasxPackageLogic
 					}
 
 					SammExtensionHelperAddCompleteModelElement(
-						env, idSet, stack,
+						env, idSet, recordStack,
 						sammInst: sammInst,
 						relatedReferable: relatedReferable,
 						setValue: (si) =>

@@ -8,13 +8,17 @@ namespace MauiTestTree;
 /// A region is not created as a single control, as this would take too long. Instead, each of its rows
 /// shows the background of the region.
 /// </summary>
-public record PanelRow(AnyUiUIElement Element, AnyUiStackPanel? Region, bool IsFirst, bool IsLast)
+/// <param name="FollowsRegion">First row of a region, which directly follows another region</param>
+public record PanelRow(
+    AnyUiUIElement Element, AnyUiStackPanel? Region, bool IsFirst, bool IsLast, bool FollowsRegion = false)
 {
     // space for the scroll bar
     private const double RightSpace = 16;
 
     // Rows do not start at full pixels. Without overlap, thin light lines are visible between them.
-    private const double Overlap = 1;
+    private const double Overlap = 2;
+
+    private double TopOverlap => !IsFirst || FollowsRegion ? Overlap : 0;
 
     public static readonly Thickness DefaultPadding = new(0, 0, RightSpace, 0);
 
@@ -23,12 +27,12 @@ public record PanelRow(AnyUiUIElement Element, AnyUiStackPanel? Region, bool IsF
     /// </summary>
     public Thickness Margin => Region == null ? new Thickness() : new Thickness(
         Region.Margin?.Left ?? 0,
-        IsFirst ? Region.Margin?.Top ?? 0 : -Overlap,
+        (IsFirst ? Region.Margin?.Top ?? 0 : 0) - TopOverlap,
         RightSpace + (Region.Margin?.Right ?? 0),
         IsLast ? Region.Margin?.Bottom ?? 0 : 0);
 
     public Thickness Padding => Region == null ? DefaultPadding : new Thickness(
-        Region.Padding?.Left ?? 0, IsFirst ? 0 : Overlap, Region.Padding?.Right ?? 0, 0);
+        Region.Padding?.Left ?? 0, TopOverlap, Region.Padding?.Right ?? 0, 0);
 
     public Color? BackgroundColor => Region?.Background == null
         ? null : AnyUiDisplayContextMaui.GetMauiColor(Region.Background.Color);
@@ -44,7 +48,9 @@ public record PanelRow(AnyUiUIElement Element, AnyUiStackPanel? Region, bool IsF
             if (el is AnyUiStackPanel { ChildrenAreRows: true } region)
             {
                 var last = region.Children.Count - 1;
-                rows.AddRange(region.Children.Select((child, i) => new PanelRow(child, region, i == 0, i == last)));
+                var follows = rows.LastOrDefault()?.Region != null;
+                rows.AddRange(region.Children.Select((child, i) => new PanelRow(
+                    child, region, i == 0, i == last, FollowsRegion: i == 0 && follows)));
             }
             else
                 rows.Add(new PanelRow(el, null, false, false));

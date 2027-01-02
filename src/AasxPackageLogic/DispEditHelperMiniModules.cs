@@ -151,7 +151,9 @@ namespace AasxPackageLogic
             Action setQualifiersNull = null,
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
-            StylePack stylePack = null)
+            StylePack stylePack = null,
+            // CLAUDE
+            AnyUiStackPanel entryStack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
@@ -176,7 +178,7 @@ namespace AasxPackageLogic
                     stack, "Qualifier entities:",
                     repo: repo,
                     superMenu: superMenu,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard,
                     ticketMenu: new AasxMenu()
@@ -276,18 +278,22 @@ namespace AasxPackageLogic
             for (int i = 0; i < qualifiers.Count; i++)
             {
                 var qual = qualifiers[i];
-                var substack = AddSubStackPanel(stack, "", 
+                // CLAUDE
+                var substack = HasCards(stylePack) ? (entryStack ?? stack) : AddSubStackPanel(stack, "", 
                         minWidthFirstCol: (stylePack?.HasKeyColumn() == false) ? 0 : GetWidth(FirstColumnWidth.Small));
 
                 int storedI = i;
-                var childStack = AddBorderedGroupForIdtaSpec(substack, // *D* keyHandling,
-                    $"Qualifier {1 + i}",
+                // *D* var childStack = AddBorderedGroupForIdtaSpec(substack, keyHandling,
+                var childStack = AddCard(substack, CardKind.Content,
+                    $"Qualifier {1 + i}" + (qual.Type?.HasContent() == true
+                        ? ": " + AdminShellUtil.ShortenWithEllipses(qual.Type, 30) : ""),
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.Qualifier,
-                    LayoutHints.StyleHeadline2,
-                    "Set of attributes towards this single Qualifier.", LayoutHints.StyleHeadlineHints,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox2,
+                    // *D* LayoutHints.StyleHeadline2,
+                    // *D* "Set of attributes towards this single Qualifier.", LayoutHints.StyleHeadlineHints,
+                    // *D* borderStyle: LayoutHints.StyleBorderedBox2,
+                    HasCards(stylePack) ? null : "Set of attributes towards this single Qualifier.",
+                    headingStyle: LayoutHints.StyleHeadline2,
                     stylePack: stylePack,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image),
                     auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
@@ -386,7 +392,7 @@ namespace AasxPackageLogic
 
                 if (this.SafeguardAccess(
                     childStack, repo, qual.Kind, "kind:", // *D* keyHandling: keyHandling,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                     actionStr: "Add kind attribute",
                     helpText: "Control if the qualifier information is towards the single value or the concept.",
                     actionAsync: async (v) =>
@@ -420,7 +426,7 @@ namespace AasxPackageLogic
                     childStack, repo,
                     lambdaIsNone: () => qual.SemanticId == null || qual.SemanticId.IsEmpty(),
                     key: "semanticId:",
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
+                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                     // *D* keyHandling: keyHandling,
                     actionStr: "Add semanticId",
                     helpText: "Add worldwide unique sementic ID to the Qualifier.",
@@ -567,7 +573,7 @@ namespace AasxPackageLogic
 
                 if (SafeguardAccess(
                         childStack, repo, qual.ValueId, "valueId:", // *D* keyHandling: keyHandling,
-                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonAction.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
+                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard.Modify(preference: AnyUiButtonPreference.Both)), // CLAUDE
                         actionStr: "Add value ID",
                         helpText: "Add a worldwide unique ID to the value given by the Qualifier.",
                         actionAsync: async (v) =>
@@ -993,7 +999,9 @@ namespace AasxPackageLogic
             Action<List<Aas.IExtension>> setOutput,
             Aas.IReferable relatedReferable = null,
             AasxMenu superMenu = null,
-            StylePack stylePack = null)
+            StylePack stylePack = null,
+            // CLAUDE
+            AnyUiStackPanel entryStack = null)
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn)
         {
             // access
@@ -1129,15 +1137,17 @@ namespace AasxPackageLogic
 
                 // var substack = AddSubStackPanel(stack, "  ", minWidthFirstCol: GetWidth(FirstColumnWidth.Small));
                 int storedI = i;
-                var substack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
+                // *D* var substack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                // CLAUDE
+                var substack = AddCard(entryStack ?? stack, CardKind.Content,
                     $"Extension {1 + i}: {AdminShellUtil.ShortenWithEllipses(extension.Name, 30)}",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.HasExtensions,
-                    LayoutHints.StyleHeadlineAboveHints,
-                    "Single extention attributes data.", LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox2,
+                    // *D* LayoutHints.StyleHeadlineAboveHints,
+                    // *D* "Single extention attributes data.", LayoutHints.StyleHeadlineHints,
+                    // *D* hintMode: true,
+                    // *D* borderStyle: LayoutHints.StyleBorderedBox2,
+                    HasCards(stylePack) ? null : "Single extention attributes data.",
                     stylePack: stylePack,
                     // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop,
                     auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
@@ -1902,12 +1912,20 @@ namespace AasxPackageLogic
                 // *D* var substack = AddSubStackPanel(stack, "", minWidthFirstCol: GetWidth(FirstColumnWidth.Small));
                 int storedI = i;
                 var txt = AdminShellUtil.ShortenWithEllipses(valuePairs[i].Value, 30);
-                var substack = AddBorderedGroup(stack, // *D* keyHandling,
-                    $"Pair #{1+i}: {txt}", LayoutHints.StyleHeadlineAboveHints,
-                    "Single value list pair consting of a value and (optionally) valueId.", LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
+                // *D* var substack = AddBorderedGroup(stack, keyHandling,
+                    // *D* $"Pair #{1+i}: {txt}", LayoutHints.StyleHeadlineAboveHints,
+                    // *D* "Single value list pair consting of a value and (optionally) valueId.", LayoutHints.StyleHeadlineHints,
+                    // *D* hintMode: true,
+                // CLAUDE: no card within a card
+                var substack = stack;
+                AddCardHeadline(stack,
+                    $"Pair #{1+i}: {txt}",
+                    hint: HasCards(stylePack) ? null
+                        : "Single value list pair consting of a value and (optionally) valueId.",
+                    headingStyle: LayoutHints.StyleHeadlineAboveHints,
                     bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
+                    // *D* borderStyle: LayoutHints.StyleBorderedBox,
+                    simpleHeadline: false,
                     stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop),
                     auxContextButtonHeader: new AnyUiButtonHeader(IconPool.MoreVert, "More",
                         "More options in context menu."),

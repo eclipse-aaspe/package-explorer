@@ -33,17 +33,17 @@
 
     <!-- CLAUDE: content panel -->
     <!-- background of the page region for each kind of element. "Environment" is for all without own colors -->
-    <Color x:Key="EnvironmentOuterRegion">#EFEFF1</Color>
-    <Color x:Key="AasOuterRegion">#ECE9F7</Color>
-    <Color x:Key="SubmodelOuterRegion">#E3F1F2</Color>
-    <Color x:Key="ReferableOuterRegion">#E9EEFC</Color>
-    <Color x:Key="CdOuterRegion">#F3ECE5</Color>
+    <Color x:Key="EnvironmentOuterRegion">#F7F7F8</Color>
+    <Color x:Key="AasOuterRegion">#F2FCF4</Color>
+    <Color x:Key="SubmodelOuterRegion">#FCFAF2</Color>
+    <Color x:Key="ReferableOuterRegion">#F4F6FD</Color>
+    <Color x:Key="CdOuterRegion">#F9F5F2</Color>
     <!-- cards, which are the heading of a list or only give information -->
-    <Color x:Key="EnvironmentTintedCard">#F7F7F8</Color>
-    <Color x:Key="AasTintedCard">#F5F4FB</Color>
-    <Color x:Key="SubmodelTintedCard">#F1F8F8</Color>
-    <Color x:Key="ReferableTintedCard">#F4F6FD</Color>
-    <Color x:Key="CdTintedCard">#F9F5F2</Color>
+    <Color x:Key="EnvironmentTintedCard">#FBFBFC</Color>
+    <Color x:Key="AasTintedCard">#F8FEFA</Color>
+    <Color x:Key="SubmodelTintedCard">#FEFCF8</Color>
+    <Color x:Key="ReferableTintedCard">#F9FAFC</Color>
+    <Color x:Key="CdTintedCard">#FCFAF9</Color>
     <!-- cards with edit fields, same for all kinds of elements -->
     <Color x:Key="ContentCard">#FFFFFF</Color>
     <!-- texts -->

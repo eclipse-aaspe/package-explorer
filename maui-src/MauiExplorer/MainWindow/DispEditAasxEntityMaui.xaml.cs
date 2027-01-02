@@ -480,10 +480,19 @@ public partial class DispEditAasxEntityMaui : ContentView
         _helper.LayoutHints.ButtonPrefMediumClear = AnyUiButtonPreference.Image;
         _helper.LayoutHints.ButtonPrefLowClear = AnyUiButtonPreference.Both;
 
+        // CLAUDE
+        // button colors of the new look, only with floating labels
+        static AnyUiBrush buttonBrush(string name) => AnyUiDisplayContextMaui.GetAnyUiBrush(
+            XamlHelpers.GetDynamicRessource(name, Colors.Magenta));
+        var buttonBackground = floatingLabelsMode
+            ? buttonBrush("ButtonBackground") : new AnyUiBrush(0xfff8f8f8);
+        var buttonActionBackground = floatingLabelsMode
+            ? buttonBrush("ButtonActionBackground") : new AnyUiBrush(0xffF2F5FF);
+
         // Button Standard
         _helper.LayoutHints.StyleButtonStandard.Style = new()
         {
-            Background = new AnyUiBrush(0xfff8f8f8),
+            Background = buttonBackground, // CLAUDE
             BorderColor = AnyUiBrushes.Transparent /* AnyUiDisplayContextMaui.GetAnyUiBrush(
                 XamlHelpers.GetDynamicRessource("ThinCntlBorder", Colors.Blue)) */,
             BorderWidth = 0.0,
@@ -497,7 +506,7 @@ public partial class DispEditAasxEntityMaui : ContentView
         // Button Action
         _helper.LayoutHints.StyleButtonAction.Style = new()
         {
-            Background = new AnyUiBrush(0xffF2F5FF),
+            Background = buttonActionBackground, // CLAUDE
             BorderColor = AnyUiDisplayContextMaui.GetAnyUiBrush(XamlHelpers.GetDynamicRessource("Primary", Colors.Blue)),
             BorderWidth = 0.0,
             BorderRadius = 8,
@@ -523,7 +532,7 @@ public partial class DispEditAasxEntityMaui : ContentView
         // Bordered Box Context Menu
         _helper.LayoutHints.StyleButtonBorderBoxTop.Style = new()
         {
-            Background = new AnyUiBrush(0xfff8f8f8),
+            Background = buttonBackground, // CLAUDE
             BorderColor = AnyUiBrushes.Transparent,
             BorderWidth = 0.0,
             BorderRadius = 8,
@@ -691,9 +700,9 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         // body margins
         _helper.LayoutHints.BodyMarginOrdOrd = new AnyUiThickness(0, 1, 0, 3);
-        _helper.LayoutHints.BodyMarginOrdLarge = new AnyUiThickness(0, 1, 0, 24);
+        _helper.LayoutHints.BodyMarginOrdLarge = new AnyUiThickness(0, 1, 0, floatingLabelsMode ? 9 : 24); // CLAUDE
         _helper.LayoutHints.BodyMarginLargeOrd = new AnyUiThickness(0, 6, 0, 3);
-        _helper.LayoutHints.BodyMarginLargeLarge = new AnyUiThickness(0, 3, 0, 24);
+        _helper.LayoutHints.BodyMarginLargeLarge = new AnyUiThickness(0, 3, 0, floatingLabelsMode ? 9 : 24); // CLAUDE
 
         // some more margins
         _helper.LayoutHints.BodyInfoText = new AnyUiThickness(10, 0, 0, 0);
@@ -1028,10 +1037,10 @@ public partial class DispEditAasxEntityMaui : ContentView
 
         hints.HintPlacement = HintsBelowHeadlines ? HeadlineHintPlacement.Below : HeadlineHintPlacement.Right;
 
-        // white stripe between two regions
+        // no white stripe above and between regions
         hints.StyleOuterRegion = new()
         {
-            Margin = new AnyUiThickness(0, 6, 0, 0),
+            Margin = new AnyUiThickness(0, 0, 0, 0),
             Padding = new AnyUiThickness(8, 0, 8, 0)
         };
         hints.StyleOuterHeadline = new()
@@ -1062,6 +1071,38 @@ public partial class DispEditAasxEntityMaui : ContentView
             Foreground = brush("HeadlineHintText")
         };
         hints.MarginInnerHeadline = new AnyUiThickness(0, 14, 0, 0);
+
+        // flat, in order not to make the headline higher
+        hints.StyleButtonCardHeadline.Style = new()
+        {
+            Background = brush("ButtonBackground"),
+            BorderColor = AnyUiBrushes.Transparent,
+            BorderWidth = 0.0,
+            BorderRadius = 8,
+            Foreground = AnyUiBrushes.Black,
+            MinHeight = 26,
+            MinWidth = 38,
+            VerticalAlignment = AnyUiVerticalAlignment.Top,
+            HorizontalAlignment = AnyUiHorizontalAlignment.Center,
+            HorizontalContentAlignment = AnyUiHorizontalAlignment.Center,
+            Preference = AnyUiButtonPreference.Image,
+            Margin = new AnyUiThickness(0, 0, 0, 3),
+            Padding = new AnyUiThickness(4, 0, 4, 0)
+        };
+
+        // the white border belongs to the button, no further control
+        hints.StyleButtonOuterRegion.Style = new()
+        {
+            Background = brush("ButtonBackground"),
+            BorderColor = brush("ContentCard"),
+            BorderWidth = 4.0,
+            BorderRadius = 10,
+            Foreground = AnyUiBrushes.Black,
+            MinHeight = 38,
+            HorizontalAlignment = AnyUiHorizontalAlignment.Center,
+            Preference = AnyUiButtonPreference.Both,
+            Margin = new AnyUiThickness(0, 0, 6, 0)
+        };
     }
 
     // CLAUDE

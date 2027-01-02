@@ -1165,7 +1165,9 @@ namespace AasxPackageLogic
 			AasxMenu superMenu = null,
 			StylePack stylePack = null,
             // *D* KeyLabelHandling keyHandling = KeyLabelHandling.FirstColumn,
-			bool allowAddBlank = false)
+			bool allowAddBlank = false,
+			// CLAUDE
+			AnyUiStackPanel entryStack = null)
 		{
 			// access
 			if (stack == null)
@@ -1175,7 +1177,7 @@ namespace AasxPackageLogic
 			if (!allowAddBlank)
 			{
 				// speak specific on known Extension
-				this.AddGroup(stack, "Known extensions:", levelColors.MainSection);
+				this.AddGroup(stack, "Known extensions:", levelColors.MainSection, stylePack); // CLAUDE
 			}
 
 			// hints
@@ -1388,14 +1390,19 @@ namespace AasxPackageLogic
 					// *D* this.AddGroup(stack, $"Known extension [{exti + 1}]: {esd.GetSelfName()}",
 					// *D* 	levelColors.SubSection.Bg, levelColors.SubSection.Fg, iconElement: iconElem);
 
-					var subStack = AddBorderedGroup(stack,
-						$"Known extension {exti + 1}: {esd.GetSelfName()}", LayoutHints.StyleHeadlineAboveHints,
-						"Use provided attributes to edit extension.", LayoutHints.StyleHeadlineHints,
-						iconElement: iconElem,
-						hintMode: true,
-						bodyMargin: LayoutHints.BodyMarginLargeLarge,
-						borderStyle: LayoutHints.StyleBorderedBox,
-						stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+					// *D* var subStack = AddBorderedGroup(stack,
+						// *D* $"Known extension {exti + 1}: {esd.GetSelfName()}", LayoutHints.StyleHeadlineAboveHints,
+						// *D* "Use provided attributes to edit extension.", LayoutHints.StyleHeadlineHints,
+						// *D* hintMode: true,
+						// *D* bodyMargin: LayoutHints.BodyMarginLargeLarge,
+						// *D* borderStyle: LayoutHints.StyleBorderedBox,
+						// *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
+					// CLAUDE
+					var subStack = AddCard(entryStack ?? stack, CardKind.Content,
+						$"Known extension {exti + 1}: {esd.GetSelfName()}",
+						hint: "Use provided attributes to edit extension.",
+						stylePack: stylePack,
+						iconElement: iconElem);
 
 					// edit
 					ExtensionHelperAddEditFieldsByReflection(

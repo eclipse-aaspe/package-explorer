@@ -432,3 +432,95 @@ Checks:
 * Test copy outside the repository: border is blue only for the active field (text and combo box), typing changes the value, field keeps control and focus after a redisplay. Updated pages equal newly created ones (6 cases). Mouse clicks were not tested.
 * Time until visible in ms, Release, median of 7, test data: Property 159 to 163, Submodel 175 to 176, ConceptDescription 131 to 154. The single values of both runs overlap widely (ConceptDescription 102-528 and 117-504). A hint with symbol needs 3 controls instead of 1.
 * Property page is 3 percent higher than before (3459 to 3555 pixels), because of height 38. Space is saved in steps 3 and 4.
+
+### New look, step 3: Property, Submodel, ConceptDescription (2027-01-02)
+
+Regions and cards are visible now. Only with floating labels. With the first column (WPF, Blazor, MAUI without floating labels), only the agreed headline texts are new.
+
+* Shared functions in `DispEditHelperModules.cs`, `..MiniModules.cs`, `..SammModules.cs`, `..Extensions.cs` get the region and create their cards themselves. New optional parameter `entryStack`: Qualifiers, extensions, SAMM records and data specifications are placed below their tinted heading card, not inside.
+* Administrative information is a card of its own, also without data. Version and revision side by side. Menu "Delete" only with data.
+* Submodel: region "Submodel reference" in the colour of the AAS, if selected below an AAS. Tinted card "Value". "SMT value check" and endpoint information are cards.
+* Without data, "data specification IDs" and "isCaseOf" are buttons on the outer region with a white border (`StyleButtonOuterRegion`). With data, they are cards.
+* "ConceptDescription cannot be looked up" is a hint in a tinted card, instead of a coloured bar.
+* Pairs of a value list are headlines within the card, as there is only one level of cards.
+* `AddCard` can show an icon (SAMM, known extensions). `AddCardHeadline` can show a context menu. `StyleButtonCardHeadline`: flat menu button, so that headlines do not get higher.
+* Button colours are taken from `Colors.xaml`. Margins at the end of cards: 9 instead of 24.
+* `PanelRow.cs`: overlap of the rows is 2 units. With 1 unit, a thin line was left in some cases.
+* Replaced style arguments are kept as `// *D*` comments.
+
+Fixed on the way, only in the new look:
+
+* "Delete" for an embedded data specification: the menu was prepared, but never shown and without function. Now it deletes the record.
+
+Checks:
+
+* MAUI Release and Debug, WPF: 0 errors, no new warnings. Blazor: only the 3 errors known from before.
+* 188 AnyUI trees with first column or without StylePack: only the agreed texts differ (also "Referable" and "Identifiable" of the AAS).
+* MAUI render test: 100 pages without errors, each for PC look and for Phone look without kept rows.
+* Test copy outside the repository with full data: 20 changes (Qualifiers, extensions, supplemental semanticIds, data specifications, semanticId with and without ConceptDescription, administration, creator, IEC 61360, SAMM). Each updated page equals a newly created one.
+* Not tested: endpoint information and "SMT value check" (no repository and no SMT data in the test), Android, mouse clicks.
+* Time until visible / until complete in ms, Release, medians of 14 to 16 displays (after: 7 to 8), old and new build measured alternately, test data:
+
+| Page | Step 2 | Step 3 |
+|---|---|---|
+| Property | 160 / 586 | 281 / 480 |
+| Submodel | 156 / 203 | 159 / 269 |
+| ConceptDescription | 156 / 176 | 165 / 184 |
+
+* Property needs more time until visible: 6 rows with 243 controls are in view instead of 3 rows with 182. The card "Value" with its selection fields is now created first. One layout calculation for all visible rows was tried, but did not help, and was removed again. The largest single row is smaller (66 instead of 114 controls).
+* Height of the page in pixels (Phone look, step 2 to step 3): Property 3555 to 3103, Submodel 2105 to 1868, ConceptDescription 1660 to 1512.
+
+Open:
+
+* SAMM records have no menu, and their fields are in the old look. Some "Add" buttons of extensions have the old style.
+* Grey buttons are hardly visible on tinted cards, as in the mock-up.
+* "Migrate to Extensions" is only available with Qualifiers at the element itself, although it also works on all child elements.
+
+### New look, after step 3: lighter regions, no white line (2027-01-02)
+
+Feedback of the user on step 3.
+
+* `Colors.xaml`: outer regions are 50 percent nearer to white. They now have the former colours of the tinted cards. Therefore, the tinted cards are moved halfway to white again, otherwise they could not be seen on the region.
+* `DispEditAasxEntityMaui.xaml`: left margin of the scroll view is 0 instead of 2. This is also effective without floating labels.
+* Action buttons above the region (white background): two options are prepared in a trial copy outside the repository: own background colour, or tinted card "Actions" below the headline of the region. To be decided by the user.
+* Checks: the changes compile (MAUI Release, trial copy, 0 errors). Not yet checked in the running app, as the app was in use by the user.
+
+Decided by the user: option 2, a tinted card "Actions" as first card of the region. Tinted cards nearer to the region.
+
+* New function `AddActionsCard` in `DispEditHelperBasics.cs`, used for Submodel, ConceptDescription and SubmodelElement. Only in edit mode. Recommendations between the buttons are in the card, too. An embedded ConceptDescription has no such card, its "Copy" button stays in the card "Referable".
+* Submodel below an AAS: one region "Submodel" only, with the cards "Actions", "Submodel reference", "Kind" .. The reference has no own region in the colour of the AAS anymore and no key "submodelRef" (`AddKeyListKeys`: key `null` shows no key).
+* SubmodelElement: "SMT value check" is a card, as for the Submodel. "OperationVariables" is a card below the actions, adding annotations of an AnnotatedRelationshipElement is part of the card "Actions". Otherwise, both would be below the region.
+* Tinted cards: 30 percent from the region to white (was 50).
+* With first column, nothing changes: 188 AnyUI trees are identical to the state before.
+
+Checks: MAUI Release and Debug, WPF: 0 errors, no new warnings. Blazor: only the 3 errors known from before. Render test: 100 pages without errors. White line: in a picture of the whole window, the region starts directly at the separator. Editing with kept rows: all updated pages equal newly created ones (17 cases), deleting of a data specification and of administrative information by menu works. Not tested: "SMT value check", endpoint information, Android, mouse clicks.
+
+Time until visible / complete in ms, Release, median of 7, before and after the card "Actions", not measured alternately: Property 348 / 515 to 287 / 609, Submodel 197 / 270 to 157 / 287, ConceptDescription 144 / 163 to 149 / 167. Single values vary a lot (Property 215 to 803), so no clear difference. 3 warnings for old functions are left (4 before).
+
+* Changed by the user afterwards: `ReferableTintedCard` is `#F9FAFC` and `CdTintedCard` is `#FCFAF9`, a little nearer to white again. These values are to be kept.
+* The other tinted cards are adapted to this: `EnvironmentTintedCard` `#FBFBFC`, `AasTintedCard` `#FAFAFD`, `SubmodelTintedCard` `#F8FCFC` (50 percent from the region to white).
+
+More feedback of the user, after seeing pictures of colour proposals:
+
+* Colours: AAS `#F2FCF4`, tinted card `#F8FEFA` (light green). Submodel `#FCFAF2`, tinted card `#FEFCF8` (cream).
+* The card "Actions" is white (`CardKind.Content`), so that the buttons stand out.
+* No white bar at the top of the panel and between two regions (e.g. Property and ConceptDescription): margin of `StyleOuterRegion` is 0. In `PanelRow.cs`, the first row of a region overlaps the region before, in order to avoid a thin line.
+* Checks: MAUI Release and WPF 0 errors, no new warnings in MAUI, Blazor only the 3 known errors, 188 AnyUI trees with first column are unchanged. Pictures of the running app are still to be taken.
+* Buttons for adding in Qualifiers (list and single Qualifier) have the standard style (grey), not the action style (blue). In MAUI, also without floating labels.
+* Pictures of the running app were taken: no white bar at the top, regions touch without a line between them. MAUI render test: 100 pages without errors. MAUI Debug: 0 errors.
+* To be done in step 4: "+" buttons in one row and short texts ("+ kind", "+ semanticId").
+
+### Investigation: combo boxes are cut off at the right (2027-01-02)
+
+No code changed. Measured in a trial copy, Windows.
+
+* The combo box needs 155 units for "ExternalReference" and 145 for "GlobalReference", including the arrow. It gets only its minimum width: 120 and 100. The right part with arrow and border is cut off. Language "en": needs 67, gets 62.
+* Cause: the surrounding `AbsoluteLayout` (`RenderRecInit_AnyUiComboBox_MauiAbsoluteBorder`) does not report the width of its content, as the border is set to 100 percent of the layout. Therefore, a grid column with automatic width uses the minimum width only.
+* Trial with a `Grid` instead of the `AbsoluteLayout`: all combo boxes are complete. But "valueType" gets shorter (107 instead of 252), the border has to fill the minimum width.
+* No code was found, which hides the arrow on purpose. For Android, `MauiProgram.cs` removes the background of the picker (underline). Therefore, probably no arrow is visible there. To be checked in phase b).
+
+### Fix: combo boxes are not cut off anymore (2027-01-02)
+
+* New class `ComboBoxLayout` (`maui-src/MauiExplorer/CustomControls/ComboBoxLayout.cs`), used in `AnyUiMaui_RenderRecs.cs` instead of `AbsoluteLayout`. It reports the width of the combo box. Therefore, "valueType" and the floating labels stay as they are. Effective with and without floating labels.
+* Measured on Windows: all combo boxes of Property and MultiLanguageProperty are complete (ExternalReference 155, GlobalReference 145, language 67, valueType 252 as before). When selecting "AnnotatedRelationshipElement", the field gets wider (227), and smaller again afterwards.
+* Open: same width for both type fields of a reference (step 4). Arrow and width on Android (phase b), not tested.

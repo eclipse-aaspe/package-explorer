@@ -2295,7 +2295,23 @@ namespace AasxPackageLogic
             var actionWrapPanel = new AnyUiWrapPanel() { Orientation = AnyUiOrientation.Horizontal };
             actionWrapPanel.Add(actionStack1);
             actionWrapPanel.Add(actionStack2);
-            stack.Add(actionWrapPanel);
+
+            // CLAUDE: With cards, all is placed on the region of the Submodel: first the actions, then
+            // the reference. With first column, the headline comes later, therefore add later.
+            Func<AnyUiStackPanel> addSubmodelRegion = () => AddOuterRegion(stack,
+                "Submodel",
+                AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
+                AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
+                "Submodel looked up by the Submodel reference. Basic data attributes, e.g. for Identification",
+                stylePack: stylePack);
+            var missingSideInfo = submodel == null && packEnv is AdminShellPackageDynamicFetchEnv;
+            var region = stack;
+            if (HasCards(stylePack) && (submodel != null || smref != null || missingSideInfo))
+                region = addSubmodelRegion();
+            var actionView = (editMode && (submodel != null || smref != null))
+                ? AddActionsCard(stack, region, stylePack) : stack;
+            if (editMode || !HasCards(stylePack))
+                actionView.Add(actionWrapPanel);
 
             // entities when under AAS (smref)
             if (editMode && smref != null)
@@ -2387,8 +2403,9 @@ namespace AasxPackageLogic
             if (editMode && smref == null && submodel != null)
             {
                 this.AddGroup(
-                    stack, "Editing of entities (within environment)",
-                    this.levelColors.MainSection);
+                    actionView, "Editing of entities (within environment)",
+                    // CLAUDE
+                    this.levelColors.MainSection, stylePack);
 
                 //
                 // Up/Down Helper for Submodels themself!
@@ -2474,7 +2491,7 @@ namespace AasxPackageLogic
                     stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard)));
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard));
 
-                    this.AddHintBubble(stack, hintMode, new[] {
+                    this.AddHintBubble(actionView, hintMode, new[] {
                         new HintCheck(
                             () => { return this.packages.AuxAvailable;  },
                             "You have opened an auxiliary AASX package. You can copy elements from it!",
@@ -2545,7 +2562,7 @@ namespace AasxPackageLogic
                         env, new List<Aas.ISubmodelElement>(submodel.SubmodelElements),
                         ref targets);
                 this.AddHintBubble(
-                    stack, hintMode,
+                    actionView, hintMode,
                     new[] {
                         new HintCheck(
                             () =>
@@ -2846,7 +2863,7 @@ namespace AasxPackageLogic
                     }));
 
                 // render action buttons
-                var wp = AddKeyButtons(stack, "Actions:",
+                var wp = AddKeyButtons(actionView, "Actions:",
                         stylePack: stylePack,
                         // *D* keyHandling: keyHandling,
                         buttons: actionsButtons.Select((c) => Set(c, margin: new AnyUiThickness(0, 0, 0, 4))));
@@ -2921,17 +2938,15 @@ namespace AasxPackageLogic
                 //
                 // Section: Submodel Reference
                 // 
-                var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                    "Submodel reference listed in the AAS",
+                // *D* var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                // CLAUDE
+                var childStack = AddCard(region, CardKind.Content,
+                    "Submodel reference",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
-                    LayoutHints.StyleHeadlineAboveHints,
-                    "AAS lists multiple Submodels by means of an ordered list of References.", LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
-                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    // *D* "AAS lists multiple Submodels by means of an ordered list of References.", LayoutHints.StyleHeadlineHints,
+                    "AAS lists multiple Submodels by means of an ordered list of References.",
+                    stylePack: stylePack);
 
                 // lambda use multiple times
                 Func<List<Aas.IKey>, AnyUiLambdaActionBase> lambda = (kl) =>
@@ -2941,7 +2956,7 @@ namespace AasxPackageLogic
                  };
 
                 this.AddKeyListKeys(
-                    childStack, "submodelRef",
+                    childStack, HasCards(stylePack) ? null : "submodelRef", // CLAUDE: the card says it
                     smref.Keys, setSmRefNull,
                     repo,
                     packages, PackageCentral.PackageCentral.Selector.Main,
@@ -2964,7 +2979,11 @@ namespace AasxPackageLogic
             {               
                 // Check for cardinality
                 if (checkSmt)
-					DisplayOrEditEntityCheckValue(env, stack, _checkValueHandle, submodel,
+					// CLAUDE
+					DisplayOrEditEntityCheckValue(env, 
+					    !HasCards(stylePack) ? stack
+					        : AddCard(region, CardKind.Content, "SMT value check", stylePack: stylePack),
+					    _checkValueHandle, submodel,
 					    // CLAUDE
 					    stylePack: stylePack);
 
@@ -2973,13 +2992,16 @@ namespace AasxPackageLogic
             // info about sideInfo
             if (submodel != null)
             {
-                DisplayOrEditEntitySideInfo(env, stack, submodel, sideInfo, "Submodel", superMenu);
+                DisplayOrEditEntitySideInfo(env, region, submodel, sideInfo, "Submodel", superMenu,
+                    // CLAUDE
+                    stylePack: stylePack);
             }
             else
             {
-                if (packEnv is AdminShellPackageDynamicFetchEnv dynPack)
+                // CLAUDE
+                if (missingSideInfo)
                 {
-                    DisplayOrEditEntityMissingSideInfo(stack, "Submodel");
+                    DisplayOrEditEntityMissingSideInfo(region, "Submodel", stylePack: stylePack);
                 }
             }
 
@@ -2990,17 +3012,10 @@ namespace AasxPackageLogic
                 //
                 // Section: Basic Submodel
                 // 
-                var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                    "Submodel basic data",
-                    AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
-                    AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
-                    LayoutHints.StyleHeadlineAboveHints,
-                    "Submodel looked up by the Submodel reference. Basic data attributes, e.g. for Identification", LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
-                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                // *D* var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                    // *D* "Submodel looked up by the Submodel reference. Basic data attributes, e.g. for Identification", LayoutHints.StyleHeadlineHints,
+                // CLAUDE
+                var childStack = HasCards(stylePack) ? region : addSubmodelRegion();
 
                 // HasKind
                 this.DisplayOrEditEntityModelingKind(
@@ -3133,12 +3148,16 @@ namespace AasxPackageLogic
                 // *D* keyHandling: keyHandling);
 
                 // HasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
-                this.DisplayOrEditEntityHasDataSpecificationReferences(childStack, submodel.EmbeddedDataSpecifications,
-                    (ds) => { submodel.EmbeddedDataSpecifications = ds; },
-                    relatedReferable: submodel,
-                    superMenu: superMenu,
-                    stylePack: stylePack);
-                    // *D* keyHandling: keyHandling);
+                // CLAUDE: with cards, this is below the other cards
+                Action addDataSpecs = () =>
+                    this.DisplayOrEditEntityHasDataSpecificationReferences(childStack, submodel.EmbeddedDataSpecifications,
+                        (ds) => { submodel.EmbeddedDataSpecifications = ds; },
+                        relatedReferable: submodel,
+                        superMenu: superMenu,
+                        stylePack: stylePack);
+                        // *D* keyHandling: keyHandling);
+                if (!HasCards(stylePack))
+                    addDataSpecs();
 
                 //
                 // Submodel Value
@@ -3146,20 +3165,22 @@ namespace AasxPackageLogic
 
                 if (submodel != null)
                 {
-                    var valStack = AddBorderedGroup(stack, // *D* keyHandling,
-                        "Submodel value information",
-                        LayoutHints.StyleHeadlineAboveHints,
-                        "The value of a Submodel is its SubmodelElements.", LayoutHints.StyleHeadlineHints,
-                        hintMode: hintMode,
-                        bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                        borderStyle: LayoutHints.StyleBorderedBox,
-                        stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
-                        // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    // *D* var valStack = AddBorderedGroup(stack, keyHandling,
+                        // *D* "The value of a Submodel is its SubmodelElements.", LayoutHints.StyleHeadlineHints,
+                    // CLAUDE: tinted, as only information
+                    var valStack = AddCard(region, CardKind.Tinted,
+                        "Value",
+                        hint: "The value of a Submodel is its SubmodelElements.",
+                        stylePack: stylePack);
 
                     if (submodel.SubmodelElements != null)
-                        this.AddKeyValue(valStack, "# of elements", "" + submodel.SubmodelElements.Count);
+                        this.AddKeyValue(valStack, "# of elements", "" + submodel.SubmodelElements.Count,
+                            // CLAUDE
+                            stylePack: HasCards(stylePack) ? stylePack : null);
                     else
-                        this.AddKeyValue(valStack, "Elements", "Please add elements via editing of sub-ordinate entities");
+                        this.AddKeyValue(valStack, "Elements", "Please add elements via editing of sub-ordinate entities",
+                            // CLAUDE
+                            stylePack: HasCards(stylePack) ? stylePack : null);
                 }
 
                 //
@@ -3169,7 +3190,7 @@ namespace AasxPackageLogic
                 // Qualifiable: qualifiers are MULTIPLE structures with possible references. 
                 // That is: multiple x multiple keys!
                 this.DisplayOrEditEntityQualifierCollection(
-                    stack, "Submodel ", submodel.Qualifiers,
+                    region, "SM ", submodel.Qualifiers,
                     (q) => { submodel.Qualifiers = q; },
                     relatedReferable: submodel,
                     superMenu: superMenu,
@@ -3178,11 +3199,15 @@ namespace AasxPackageLogic
 
                 // IReferable (part 2)
                 this.DisplayOrEditEntityReferableContinue(
-                    env, stack, "Submodel ",
+                    env, region, "SM ",
                     parentContainer: null, referable: submodel, indexPosition: 0,
                     hideExtensions: true, superMenu: superMenu,
                     stylePack: stylePack);
                     // *D* keyHandling: keyHandling);
+
+                // CLAUDE
+                if (HasCards(stylePack))
+                    addDataSpecs();
 
 			}
 
@@ -3198,9 +3223,8 @@ namespace AasxPackageLogic
                 // available?
                 if (cd == null)
                 {
-                    this.AddGroup(
-                        stack, "ConceptDescription cannot be looked up within the AAS environment!",
-                        this.levelColors.MainSection);
+                    // CLAUDE
+                    AddInfoCdNotFound(stack, region, stylePack);
                 }
                 else
                 {
@@ -3212,6 +3236,21 @@ namespace AasxPackageLogic
                         // *D* keyHandling: keyHandling);
                 }
             }
+        }
+
+        // CLAUDE
+        /// <summary>
+        /// Informs, that the semanticId does not lead to a ConceptDescription. Not depending on the hint mode.
+        /// </summary>
+        protected void AddInfoCdNotFound(AnyUiStackPanel stack, AnyUiStackPanel region, StylePack stylePack)
+        {
+            var text = "ConceptDescription cannot be looked up within the AAS environment!";
+            if (HasCards(stylePack))
+                AddHintBubble(
+                    AddCard(region, CardKind.Tinted, stylePack: stylePack), hintMode: true,
+                    new HintCheck(() => true, text, severityLevel: HintCheck.Severity.Notice));
+            else
+                this.AddGroup(stack, text, this.levelColors.MainSection);
         }
 
         //
@@ -3352,17 +3391,16 @@ namespace AasxPackageLogic
             // prepare Section: Basic CD
             // (but decide later when to add!)
             // 
-            var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                "ConceptDescription basic data",
+            // *D* var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+            // CLAUDE: with cards, the action buttons are on a card of the region
+            Func<AnyUiStackPanel> addCdRegion = () => AddOuterRegion(stack,
+                "ConceptDescription",
                 AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                 AasxPredefinedConcepts.IdtaSpecs.Concept.CD,
-                LayoutHints.StyleHeadlineAboveHints,
-                "CD looked up by the semanticId. Describes the underlying semantic concept of an e.g. value information.", LayoutHints.StyleHeadlineHints,
-                hintMode: true,
-                bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                borderStyle: LayoutHints.StyleBorderedBox,
+                // *D* "CD looked up by the semanticId. Describes the underlying semantic concept of an e.g. value information.", LayoutHints.StyleHeadlineHints,
+                "CD looked up by the semanticId. Describes the underlying semantic concept of an e.g. value information.",
                 stylePack: stylePack);
-                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+            var childStack = addCdRegion();
 
             //
             // prepare widget containers for ACTION BUTTONS
@@ -3374,10 +3412,13 @@ namespace AasxPackageLogic
             var actionWrapPanel = new AnyUiWrapPanel() { Orientation = AnyUiOrientation.Horizontal };
             actionWrapPanel.Add(actionStack1);
             actionWrapPanel.Add(actionStack2);
-            if (!embedded)
-                stack.Add(actionWrapPanel);
-            else
+            // CLAUDE
+            if (!embedded && (editMode || !HasCards(stylePack)))
+                AddActionsCard(stack, childStack, stylePack).Add(actionWrapPanel);
+            // CLAUDE: with cards, placed on the card of the Referable
+            else if (embedded && !HasCards(stylePack))
                 childStack.Add(actionWrapPanel);
+            var region = HasCards(stylePack) ? childStack : stack;
 
             // Up/ down/ del
             if (editMode && !embedded)
@@ -3458,7 +3499,9 @@ namespace AasxPackageLogic
                     // *D* keyHandling: keyHandling);
             }
 
-            DisplayOrEditEntitySideInfo(env, stack, cd, sideInfo, "ConceptDescription", superMenu);
+            // CLAUDE
+            DisplayOrEditEntitySideInfo(env, region, cd, sideInfo, "ConceptDescription", superMenu,
+                stylePack: stylePack);
 
             // IReferable
             Action<bool> lambdaRf = (hideExtensions) =>
@@ -3469,6 +3512,8 @@ namespace AasxPackageLogic
                     hideExtensions: hideExtensions,
                     superMenu: superMenu,
                     stylePack: stylePack,
+                    // CLAUDE
+                    elementBelowHeadline: (HasCards(stylePack) && embedded && editMode) ? actionWrapPanel : null,
                     // *D* keyHandling: keyHandling,
                     injectToIdShort: new DispEditHelperModules.DispEditInjectAction(
                         new[] { "Sync" },
@@ -3625,19 +3670,16 @@ namespace AasxPackageLogic
                 // extra Section: Embedded Data Specifications
                 // (but decide later when to add!)
                 // 
-                var edsStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                    "CD embedded data descriptions",
+                // *D* var edsStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                // CLAUDE: entries are placed below the heading card
+                var edsStack = AddCard(region, CardKind.Tinted,
+                    "Embedded data specifications",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.DataSpecs,
-                    LayoutHints.StyleHeadlineAboveHints,
                     "Embedded data specifications provide specific attribute information for concepts from concept repositories. " +
                     "For example, using the IEC 61360 data specification, attributes for ECLASS concepts can be modelled.",
-                    LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
-                // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                    // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
+                    stylePack: stylePack);
 
                 DisplayOrEditEntityHasEmbeddedSpecification(
                     env, edsStack, cd.EmbeddedDataSpecifications,
@@ -3649,7 +3691,9 @@ namespace AasxPackageLogic
                     },
                     relatedReferable: cd, superMenu: superMenu,
                     suppressNoEdsWarning: suppressWarning,
-                    stylePack: stylePack);
+                    stylePack: stylePack,
+                    // CLAUDE
+                    entryStack: region);
                     // *D* keyHandling: keyHandling);
             };
 
@@ -3660,19 +3704,16 @@ namespace AasxPackageLogic
                 var allowAddBlank = true;
 
                 // members
-                var sammStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                    $"SAMM Extensions",
+                // *D* var sammStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                // CLAUDE: entries are placed below the heading card
+                var sammStack = AddCard(region, CardKind.Tinted,
+                    "SAMM Extensions",
                     AasxPredefinedConcepts.IdtaSpecs.Part.GuidelineSAMM,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.SammExtensions,
-                    LayoutHints.StyleHeadlineAboveHints,
-                    "Semantic aspect meta model for deeply structured Submodel templates. " +
-                    "Marked as \u00ab experimental \u00bb.",
-                    LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image))); // CLAUDE
+                    // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image))); // CLAUDE
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
+                    "Semantic aspect meta model for deeply structured Submodel templates (experimental).",
+                    stylePack: stylePack);
 
                 DisplayOrEditEntitySammExtensions(
                     env, sammStack, cd.Extensions,
@@ -3683,29 +3724,31 @@ namespace AasxPackageLogic
                     new List<Aas.IKey>(){ ExtendIDataSpecificationContent.GetKeyForPhysicalUnit() */ }
                     },
                     relatedReferable: cd, superMenu: superMenu,
-                    stylePack: stylePack);
+                    stylePack: stylePack,
+                    // CLAUDE
+                    entryStack: region);
                 // *D* keyHandling: keyHandling);
 
                 // members
-                var extStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                    $"CD Extensions",
+                // *D* var extStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                // CLAUDE
+                var extStack = AddCard(region, CardKind.Tinted,
+                    "Extensions (CD)",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.HasExtensions,
-                    LayoutHints.StyleHeadlineAboveHints,
                     "Add keyed properietary information to the element.",
-                    LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image))); // CLAUDE
+                    // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image))); // CLAUDE
                 // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop.Modify(preference: AnyUiButtonPreference.Image));
+                    stylePack: stylePack);
 
                 DisplayOrEditEntityExtensionRecords(
                     env, extStack, cd.Extensions,
                     (v) => { cd.Extensions = v; },
                     relatedReferable: cd, superMenu: superMenu,
                     allowAddBlank: allowAddBlank,
-                    stylePack: stylePack);
+                    stylePack: stylePack,
+                    // CLAUDE
+                    entryStack: region);
                     // *D* keyHandling: keyHandling);
 
                 DisplayOrEditEntityListOfExtension(
@@ -3713,7 +3756,9 @@ namespace AasxPackageLogic
                     setOutput: (v) => { cd.Extensions = v; },
                     withoutActionPanel: allowAddBlank,
                     relatedReferable: cd, superMenu: superMenu,
-                    stylePack: stylePack);
+                    stylePack: stylePack,
+                    // CLAUDE
+                    entryStack: region);
                     // *D* keyHandling: keyHandling);
 
             };
@@ -3999,7 +4044,6 @@ namespace AasxPackageLogic
             var actionWrapPanel = new AnyUiWrapPanel() { Orientation = AnyUiOrientation.Horizontal };
             actionWrapPanel.Add(actionStack1);
             actionWrapPanel.Add(actionStack2);
-            stack.Add(actionWrapPanel);
 
             // CLAUDE: no replacement, style pack may be null
             // *D* var stylePack = new StylePack();
@@ -4015,6 +4059,20 @@ namespace AasxPackageLogic
                     return;
                 sme = wrapper;
             }
+
+            // CLAUDE: With cards, the region comes first and the actions are a card on it. With first
+            // column, the headline comes later, therefore add later.
+            Func<AnyUiStackPanel> addSmeRegion = () => AddOuterRegion(stack,
+                $"{"" + sme?.GetSelfDescription().AasElementName} (SME)",
+                AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
+                AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
+                // *D* "Basic data attributes, e.g. for Identification", LayoutHints.StyleHeadlineHints,
+                "Basic data attributes, e.g. for Identification",
+                stylePack: stylePack);
+            var region = HasCards(stylePack) ? addSmeRegion() : null;
+            var actionView = editMode ? AddActionsCard(stack, region, stylePack) : stack;
+            if (editMode || !HasCards(stylePack))
+                actionView.Add(actionWrapPanel);
 
             // submodelElement is a must!
             if (sme == null)
@@ -4152,7 +4210,7 @@ namespace AasxPackageLogic
 
                 // relating to CDs
                 this.AddHintBubble(
-                    stack, hintMode,
+                    actionView, hintMode,
                     new[] {
                         new HintCheck(
                             () => { return sme.SemanticId == null || sme.SemanticId.IsEmpty(); },
@@ -4350,7 +4408,7 @@ namespace AasxPackageLogic
                 this.IdentifyTargetsForEclassImportOfCDs(
                     env, new List<Aas.ISubmodelElement>(new[] { sme }), ref targets);
                 this.AddHintBubble(
-                    stack, hintMode,
+                    actionView, hintMode,
                     new[] {
                         new HintCheck( () => { return targets.Count > 0;  },
                         "Consider importing a ConceptDescription from ECLASS for the existing SubmodelElement.",
@@ -4387,7 +4445,7 @@ namespace AasxPackageLogic
                 || sme is Aas.SubmodelElementList || sme is Aas.Entity))
             {
                 // CLAUDE
-                this.AddGroup(stack, "Editing of sub-ordinate entities", this.levelColors.MainSection, stylePack);
+                this.AddGroup(actionView, "Editing of sub-ordinate entities", this.levelColors.MainSection, stylePack);
                 // *D* keyHandling);
 
                 List<Aas.ISubmodelElement> listOfSME = null;
@@ -4417,7 +4475,7 @@ namespace AasxPackageLogic
                     stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard)));
                     // *D* buttonOverStyle: LayoutHints.StyleButtonStandard));
 
-                this.AddHintBubble(stack, hintMode, new[] {
+                this.AddHintBubble(actionView, hintMode, new[] {
                         new HintCheck(
                             () => { return this.packages.AuxAvailable;  },
                             "You have opened an auxiliary AASX package. You can copy elements from it!",
@@ -4425,7 +4483,7 @@ namespace AasxPackageLogic
                     });
 
 
-                //DispSmeListAddNewHelper(env, stack, repo,
+                //DispSmeListAddNewHelper(env, actionView, repo,
                 //    key: "SubmodelElement:",
                 //    listOfSME,
                 //    setOutput: (sml) =>
@@ -4443,7 +4501,7 @@ namespace AasxPackageLogic
                 // Copy
 
                 this.AddHintBubble(
-                    stack, hintMode,
+                    actionView, hintMode,
                     new[] {
                         new HintCheck(
                             () => { return this.packages.AuxAvailable;  },
@@ -4504,7 +4562,11 @@ namespace AasxPackageLogic
 
 				// Check for cardinality
 				if (checkSmt)
-					DisplayOrEditEntityCheckValue(env, stack, _checkValueHandle, sme,
+					DisplayOrEditEntityCheckValue(env,
+					    // CLAUDE
+					    !HasCards(stylePack) ? stack
+					        : AddCard(region, CardKind.Content, "SMT value check", stylePack: stylePack),
+					    _checkValueHandle, sme,
 					    // CLAUDE
 					    stylePack: stylePack);
 			}
@@ -4516,7 +4578,7 @@ namespace AasxPackageLogic
             if (jumpToCD != null && editMode)
             {
                 // CLAUDE
-                this.AddGroup(stack, "Navigation of entities", this.levelColors.MainSection, stylePack);
+                this.AddGroup(actionView, "Navigation of entities", this.levelColors.MainSection, stylePack);
                 // *D* keyHandling);
                 
                 actionsButtons.AddRange(GenerateActionButton(
@@ -4549,7 +4611,7 @@ namespace AasxPackageLogic
             //
             if (actionsButtons.Count > 0)
             {
-                var wp = AddKeyButtons(stack, "Actions:",
+                var wp = AddKeyButtons(actionView, "Actions:",
                             stylePack: stylePack,
                             // *D* keyHandling: keyHandling,
                             buttons: actionsButtons.Select((c) => Set(c, margin: new AnyUiThickness(0, 0, 0, 4))));
@@ -4563,16 +4625,16 @@ namespace AasxPackageLogic
 
             if (editMode && sme is Aas.Operation smo)
             {
-                var substack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
+                // CLAUDE
+                var substack = AddCard(region ?? stack, CardKind.Content, // *D* keyHandling,
                     "OperationVariables",
                     AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
                     AasxPredefinedConcepts.IdtaSpecs.Concept.OperationAttributes,
-                    LayoutHints.StyleHeadlineAboveHints,
-                    "Operations contain SubmodelElements as variable lists.", LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    // CLAUDE
+                    // *D* LayoutHints.StyleHeadlineAboveHints,
+                    "Operations contain SubmodelElements as variable lists.", // *D* LayoutHints.StyleHeadlineHints,
+                    // *D* hintMode: true,
+                    // *D* bodyMargin: LayoutHints.BodyMarginLargeLarge,
+                    // *D* borderStyle: LayoutHints.StyleBorderedBox,
                     stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
                     // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
 
@@ -4768,12 +4830,12 @@ namespace AasxPackageLogic
             if (editMode && sme is Aas.AnnotatedRelationshipElement are)
             {
                 // CLAUDE
-                this.AddGroup(stack, "Editing of sub-ordinate entities", this.levelColors.MainSection, stylePack);
+                this.AddGroup(actionView, "Editing of sub-ordinate entities", this.levelColors.MainSection, stylePack);
                 // *D* keyHandling);
 
-                var substack = this.AddSubStackPanel(stack, "  "); // just a bit spacing to the left
+                var substack = this.AddSubStackPanel(actionView, "  "); // just a bit spacing to the left
 
-                DispSmeListAddNewHelper<IDataElement>(env, stack, repo,
+                DispSmeListAddNewHelper<IDataElement>(env, actionView, repo,
                     key: "annotation:",
                     are.Annotations,
                     setOutput: (sml) => are.Annotations = sml,
@@ -4845,18 +4907,10 @@ namespace AasxPackageLogic
                 //
                 // Section: Basic SubmodelElement
                 // 
-                var childStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                    $"SME basic data ({"" + sme?.GetSelfDescription().AasElementName})",
-                    AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
-                    AasxPredefinedConcepts.IdtaSpecs.Concept.Submodel,
-                    LayoutHints.StyleHeadlineAboveHints,
-                    "Basic data attributes, e.g. for Identification", LayoutHints.StyleHeadlineHints,
-                    hintMode: true,
-                    bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                    borderStyle: LayoutHints.StyleBorderedBox,
-                    // CLAUDE
-                    stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop));
-                    // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
+                // *D* var childStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                // CLAUDE
+                var childStack = region ?? addSmeRegion();
+                region ??= stack;
 
                 // IReferable (part 1)
                 this.DisplayOrEditEntityReferable(
@@ -4921,63 +4975,53 @@ namespace AasxPackageLogic
                     var elem = sme?.GetSelfDescription()?.SmeType;
                     var concept = AasxPredefinedConcepts.IdtaSpecs.ResolveIdtaSpecs.GetConcept(elem.GetValueOrDefault());
 
-                    if (concept.HasValue)
-                    {
-                        // specific anchor point
-                        valStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                            Enum.GetName(typeof(Aas.AasSubmodelElements), elem) + " value information",
-                            AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
-                            concept.Value,
-                            LayoutHints.StyleHeadlineAboveHints,
-                            AdminShellUtil.GetAdequateElemPurpose(elem.Value),
-                            LayoutHints.StyleHeadlineHints,
-                            hintMode: hintMode,
-                            bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                            borderStyle: LayoutHints.StyleBorderedBox,
-                            stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
-                            // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
-                    }
-                    else
-                    {
-                        // basic anchor point for this
-                        valStack = AddBorderedGroupForIdtaSpec(stack, // *D* keyHandling,
-                            "SME value information",
-                            AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
-                            AasxPredefinedConcepts.IdtaSpecs.Concept.SmeGeneral,
-                            LayoutHints.StyleHeadlineAboveHints,
-                            "The value of a SubmodelElement depends on its type.", LayoutHints.StyleHeadlineHints,
-                            hintMode: true,
-                            bodyMargin: LayoutHints.BodyMarginLargeLarge,
-                            borderStyle: LayoutHints.StyleBorderedBox,
-                            stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
-                            // *D* buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop);
-                    }
+                        // *D* valStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                            // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
+                        // *D* valStack = AddBorderedGroupForIdtaSpec(stack, keyHandling,
+                            // *D* "The value of a SubmodelElement depends on its type.", LayoutHints.StyleHeadlineHints,
+                            // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonBorderBoxTop)); // CLAUDE
+                    // CLAUDE: specific or basic anchor point
+                    valStack = AddCard(region, CardKind.Content,
+                        "Value",
+                        AasxPredefinedConcepts.IdtaSpecs.Part.Part1,
+                        concept ?? AasxPredefinedConcepts.IdtaSpecs.Concept.SmeGeneral,
+                        concept.HasValue ? AdminShellUtil.GetAdequateElemPurpose(elem.Value)
+                            : "The value of a SubmodelElement depends on its type.",
+                        stylePack: stylePack);
                 }
 
                 // Qualifiable: qualifiers are MULTIPLE structures with possible references. 
                 // That is: multiple x multiple keys!
                 this.DisplayOrEditEntityQualifierCollection(
-                    stack, "SME ", sme.Qualifiers,
+                    region, "SME ", sme.Qualifiers,
                     (q) => { sme.Qualifiers = q; }, relatedReferable: sme,
                     superMenu: superMenu,
                     stylePack: stylePack);
                     // *D* keyHandling: keyHandling);
 
                 // HasDataSpecification are MULTIPLE references. That is: multiple x multiple keys!
-                this.DisplayOrEditEntityHasDataSpecificationReferences(
-                    childStack, sme.EmbeddedDataSpecifications,
-                    (ds) => { sme.EmbeddedDataSpecifications = ds; }, 
-                    relatedReferable: sme, superMenu: superMenu, 
-                    stylePack: stylePack);
-                    // *D* keyHandling: keyHandling);
+                // CLAUDE: with cards, this is below the other cards
+                Action addDataSpecs = () =>
+                    this.DisplayOrEditEntityHasDataSpecificationReferences(
+                        childStack, sme.EmbeddedDataSpecifications,
+                        (ds) => { sme.EmbeddedDataSpecifications = ds; }, 
+                        relatedReferable: sme, superMenu: superMenu, 
+                        stylePack: stylePack);
+                        // *D* keyHandling: keyHandling);
+                if (!HasCards(stylePack))
+                    addDataSpecs();
 
 				// IReferable (part 2)
 				this.DisplayOrEditEntityReferableContinue(
-					env, stack, "SME ",
+					env, region, "SME ",
 					parentContainer: null, referable: sme, indexPosition: 0,
 					hideExtensions: true, superMenu: superMenu, 
                     stylePack: stylePack);
                     // *D* keyHandling: keyHandling);
+
+                // CLAUDE
+                if (HasCards(stylePack))
+                    addDataSpecs();
 
 				//
 				// ConceptDescription <- via semantic ID ?!
@@ -4991,9 +5035,8 @@ namespace AasxPackageLogic
                     // available
                     if (cd == null)
                     {
-                        this.AddGroup(
-                            stack, "ConceptDescription cannot be looked up within the AAS environment!",
-                            this.levelColors.MainSection);
+                        // CLAUDE
+                        AddInfoCdNotFound(stack, region, stylePack);
                     }
                     else
                     {
@@ -5154,19 +5197,18 @@ namespace AasxPackageLogic
                             return new AnyUiLambdaActionRedrawEntity();
                         }))
                 {
-                    this.AddGroup(stack, "ValueId:", this.levelColors.SubSection);
+                    // CLAUDE
+                    this.AddGroup(stack, "ValueId:", this.levelColors.SubSection, stylePack);
 
                     if (hintMode)
                     {
-                        AddHeadline(valStack, // *D* keyHandling,
-                            $"ValueId",
-                            LayoutHints.StyleHeadline2AboveHints,
-                            "Reference to the global unique ID of a coded value",
-                            LayoutHints.StyleHeadlineHints,
-                            hintMode: true,
-                            bodyMargin: LayoutHints.BodyMarginOrdOrd,
-                            stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard)); // CLAUDE
-                            // *D* buttonOverStyle: LayoutHints.StyleButtonStandard);
+                        // *D* AddHeadline(valStack, keyHandling,
+                            // *D* stylePack: stylePack?.With(buttonOverStyle: LayoutHints.StyleButtonStandard)); // CLAUDE
+                        // CLAUDE
+                        AddCardHeadline(valStack,
+                            "ValueId",
+                            hint: "Reference to the global unique ID of a coded value",
+                            stylePack: stylePack);
                     }
 
                     this.AddKeyReference(
